@@ -353,7 +353,7 @@ function submitAns(e){if(e)e.preventDefault();if(!ST||ST.ph!=="q"||myAns!=null)r
  myAns=txt;$('inp').disabled=true;$('fire').disabled=true;$('wMine').textContent=`Locked in · ${plural(me.conf,"cannon")} primed`;tone(660,.08,"square",.03);
  MYEL=Math.round(now()-QAT);if(H)hostAns(ME,ST.rd,txt);else if(GR)GR.emit("ans",{rd:ST.rd,txt,el:MYEL}).catch(()=>{})}
 $('typ').addEventListener("submit",submitAns);
-function fleetAns(st){const L=st.sh.filter(s=>!s.bye&&!(st.ff&&s.out)&&(!st.tbset||st.tbset.includes(s.id)));return`${L.filter(s=>s.a).length}/${L.length} answered`}
+function fleetAns(st){const L=st.sh.filter(s=>!s.bye&&!(st.ff&&s.out)&&(!st.tbset||st.tbset.includes(s.id)));return`${L.filter(s=>s.a).length} of ${L.length} answered`}
 function refresh(st){scoreLine(st);const th=themShip();if(st.kr||st.ff){if(st.ph==="q")$('wTheirs').textContent=fleetAns(st);return}
  if(st.ph==="q"&&th)$('wTheirs').textContent=st.tb?(th.a?`${shipName(th)} has answered`:""):`${shipName(th)} bet ${th.conf}${th.a?" · answered":""}`}
 // ---- phase 3: reveal + cinematic volleys
