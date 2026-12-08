@@ -34,6 +34,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;imag
 .note{color:#a8977a;font-size:18px;margin:6px 0}
 .lh{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;text-transform:uppercase}
 .lob{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #3a2a1c;background:#120c0acc;padding:6px 6px 6px 12px;margin-top:6px;text-align:left}
+.jc{display:flex;gap:8px;justify-content:center;margin:14px 0 6px}.jc input{max-width:150px;text-transform:uppercase;text-align:center;letter-spacing:3px}
 .lob b{font-weight:400;color:#f0c890}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #2a1c12;padding:8px 0;text-align:left}
 .opt>span{color:var(--dim)}
@@ -137,10 +138,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
   <canvas id="c"></canvas>
   <div class="ov on" id="home"><div class="card">
    <div class="kicker">Broadside<small>ONE ON ONE · BET YOUR POWDER · TYPE TO FIRE</small></div>
-   <div class="btns"><button class="btn" id="bDaily">Daily duel</button><button class="btn" id="bHost">Host a duel</button></div>
+   <div class="btns"><button class="btn" id="bDaily">Daily duel</button><button class="btn" id="bHost">Host a duel</button><button class="btn" id="bJoin">Join a duel</button></div>
    <div class="row"><button class="ghost" id="bPractice">Practice vs a bot</button><button class="ghost" id="bCust">Customize</button><button class="ghost" id="bLog">Captain's log</button></div>
-   <div id="lob"></div>
    <div class="note" id="net"></div>
+  </div></div>
+  <div class="ov" id="join"><div class="card">
+   <div class="kicker sm">Join a duel</div>
+   <div class="note" id="jMsg"></div>
+   <div id="lob"></div>
+   <form class="jc" id="jForm" autocomplete="off"><input id="jCode" maxlength="4" placeholder="Duel code" aria-label="Duel code" spellcheck="false" autocapitalize="off"><button class="btn" id="jGo">Join</button></form>
+   <div class="row"><button class="ghost" id="jBack">Back</button></div>
   </div></div>
   <div class="ov" id="setup"><div class="card">
    <div class="kicker sm" id="sTitle">Host a duel</div>
