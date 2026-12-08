@@ -32,6 +32,8 @@ canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;imag
 .btn{font:24px VT323;letter-spacing:2px;background:#2a160c;color:#f0c890;border:2px solid var(--brass);padding:8px 22px;min-height:50px;cursor:pointer;text-transform:uppercase}
 .btn:hover{background:#3a1e10}.btn:disabled,.ghost:disabled{opacity:.35;cursor:not-allowed}
 .note{color:#a8977a;font-size:18px;margin:6px 0}
+.aim{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;margin:0 0 8px}.aim span{color:var(--dim);font-size:17px;margin-right:2px}.aim button{font:18px VT323;background:#120c0a;color:var(--c);border:1px solid #3a2a1c;border-left:4px solid var(--c);padding:3px 10px;min-height:38px;cursor:pointer}.aim button.on{background:#2a160c;border-color:var(--c);color:#fff2c0;box-shadow:0 0 0 1px var(--c)}.aim button:disabled:not(.on){opacity:.35;cursor:default}.aim.note{display:block;text-align:center}
+.mode{justify-content:center;gap:0;margin-top:6px}
 .bots b{font:26px VT323;color:#ffd890;font-weight:400;min-width:22px;text-align:center}.bots .ghost{min-width:44px}.bots .note{margin:0}
 .lh{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;text-transform:uppercase}
 .lob{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #3a2a1c;background:#120c0acc;padding:6px 6px 6px 12px;margin-top:6px;text-align:left}
@@ -115,6 +117,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 .res{display:grid;gap:6px}
 .res div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#120c0a;border-left:4px solid #555;font-size:21px}
 .res div.ok{border-left-color:#7ad04a}.res div.no{border-left-color:#d03a2a}.res div.ok em{color:#a8f080}.res div.no em{color:#ff8a70}
+.res div.ffr{flex-wrap:wrap;row-gap:0}.res div.ffr em{flex:1 1 auto;text-align:right}
 .res q{quotes:none;color:#f6e6c0}.res em{font-style:normal;color:var(--dim);flex:none}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
 .cats button{font:20px VT323;background:#120c0a;color:var(--ink);border:1px solid #3a2a1c;padding:8px 6px;min-height:48px;cursor:pointer}
@@ -173,6 +176,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
    <div class="note">Pick the waters you'll fight in.</div>
    <div class="cats" id="cats"></div>
    <div class="row bots" id="sBots" hidden><span class="note">Bots:</span><button class="ghost" id="sBotM" aria-label="One bot fewer">−</button><b id="sBotN">1</b><button class="ghost" id="sBotP" aria-label="One bot more">+</button><span class="note" id="sBotT"></span></div>
+   <div class="row seg mode" id="sMode" hidden><button type="button" id="sModeK">Kraken</button><button type="button" id="sModeF">Free-for-all</button></div>
    <div class="note" id="sMsg"></div>
    <div class="row"><button class="ghost" id="sBack">Back</button><button class="btn" id="sGo">Open the lobby</button></div>
   </div></div>
@@ -187,6 +191,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
    <div class="share" id="cShare" hidden><input id="cLink" readonly aria-label="Invite link" spellcheck="false"><button class="btn" id="cCopy">Copy link</button></div>
    <div class="note sm" id="cShareN" hidden>Send this link to a friend. It takes them straight into your lobby.</div>
    <div class="crew" id="cList"></div>
+   <div class="row seg mode" id="cMode" hidden><button type="button" id="cModeK">Kraken</button><button type="button" id="cModeF">Free-for-all</button></div>
 
    <div class="row" id="cHost"><button class="ghost" id="cBotM">Remove bot</button><button class="ghost" id="cBotP">Duel a bot</button><button class="btn" id="cStart">Start duel</button></div>
    <div class="row" style="margin-top:8px"><button class="ghost" id="cCust">Customize</button><button class="ghost" id="cLeave">Leave</button></div>
@@ -228,7 +233,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
     <p>Bet your powder from <b style="color:#ffd890;font-weight:400">1 to 10</b> on how sure you are. Each number can be used once per duel, so save your 10 for what you know best.</p>
     <p>Then type your answer. Small misspellings and surnames count. Right: that many cannonballs hit your rival. Wrong: a third of your guns fire and miss, the rest are duds.</p><p>Right answers in a row heat your guns: <b style="color:#ffd890;font-weight:400">×1.1, ×1.2, then ×1.3</b> damage.</p>
     <p>Every hit wrecks a little more: holes, torn sails, fire, falling masts. Sink your rival or out-shoot them over ten rounds. Either way, the loser goes to the bottom.</p>
-    <p><b style="color:#ffd890;font-weight:400">Three to six ships</b> fight a kraken instead of each other. Every right answer is a cannon hit on the kraken and points for you; a wrong one costs nothing but a lash from an arm. When the rounds are done the kraken destroys every ship but the top scorer, unless the fleet kills it first, and that takes near-perfect play from everyone.</p>
+    <p><b style="color:#ffd890;font-weight:400">Three to six ships</b> pick a mode in the lobby.</p><p><b style="color:#ffd890;font-weight:400">Kraken:</b> the fleet fights a kraken instead of each other. Every right answer is a cannon hit on the kraken and points for you; a wrong one costs nothing but a lash from an arm. When the rounds are done the kraken destroys every ship but the top scorer, unless the fleet kills it first, and that takes near-perfect play from everyone.</p><p><b style="color:#ffd890;font-weight:400">Free-for-all:</b> before each question, aim in secret at one rival. Nobody knows who aimed where until the guns go off. Volleys land in answer order, so a ship sunk by a faster rival never fires. A ship can lose at most a third of its hull in one round, so nobody sinks before round 4. Last ship afloat wins; after ten rounds, the strongest hull.</p>
    </div>
    <div class="row"><button class="ghost" id="motB">Screen shake: on</button><button class="btn" id="hClose">Aye</button></div>
   </div></div>
@@ -238,6 +243,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
   <div class="qmeta"><span id="qRd"></span><span id="qScore"></span></div>
   <div class="panel" id="pConf" hidden>
    <div class="catbig" id="cKick"></div><div class="kick" id="cCat"></div>
+   <div class="aim" id="aim" hidden></div>
    <div class="hint" id="cHint">How sure are you? Each number fires once per duel.</div>
    <div class="conf" id="conf"></div>
   </div>
