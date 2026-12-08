@@ -9,6 +9,6 @@ for l in open(B+'bank.txt').read().strip().split('\n'):
 j=json.dumps(qs,ensure_ascii=False).replace('<','\\u003c')
 parts=[open(B+f).read() for f in['part_head.html','part_pre.js','part_engine.js','part_arena.js','part_logic.js','part_dither.js']]
 g=parts[0]+'\n'.join(parts[1:])+'\n}\n</script>\n</body></html>\n'
-g=g.replace('/*QS*/[]',j,1).replace('/*JUDGE*/',judge,1).replace('/*W3*/',w,1)
+g=g.replace('/*QS*/[]',j,1).replace('/*JUDGE*/',judge,1).replace('/*W3*/',w,1).replace('/*NET*/',open(B+'vendor_realtime.js').read().strip()+'\n'+open(B+'net_sb.js').read(),1)
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'index.html'),'w').write(g)
 print(len(g),len(qs))

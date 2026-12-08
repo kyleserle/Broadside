@@ -4,7 +4,37 @@ A trivia duel at cannon range. Two ships circle each other; every right answer f
 
 ## Play
 
-`index.html` is the whole game, built and ready. It runs anywhere for the Daily duel and practice against bots. Duels with friends use the claude.ai artifact `room` capability, so they work only when the page is opened in Claude by people it is shared with (with Contributor access).
+`index.html` is the whole game, built and ready. The Daily duel and practice against bots work anywhere with no setup.
+
+Duels with friends need a live relay between the players' browsers. Nothing is stored: it only carries moves and who is in which lobby.
+
+- **In Claude** (the claude.ai artifact): Claude's built-in `room` capability carries duels. People need the page shared with them as Contributors.
+- **On the web** (Vercel or any host): duels go over [Supabase Realtime](https://supabase.com/docs/guides/realtime) broadcast and presence. No database tables, no SQL.
+
+### Turning on duels on Vercel
+
+1. Create a free project at supabase.com. No tables or setup inside it are needed.
+2. In Supabase, open Project Settings > API and copy the **Project URL** and the **anon public** key. Some projects call it the **publishable** key.
+3. In Vercel, open the project > Settings > Environment Variables and add:
+   - `SUPABASE_URL` = the Project URL
+   - `SUPABASE_ANON_KEY` = the anon or publishable key
+
+   Installing the Supabase integration from the Vercel Marketplace sets these for you.
+4. Redeploy.
+
+If the menu says "Can't reach port", open Supabase > Realtime > Settings and check that public channel access is allowed (this is the default). Broadside uses public broadcast and presence channels.
+
+The free Supabase plan allows 200 players connected at once. A paused free project (after a week with no activity) needs a click in the Supabase dashboard to wake it.
+
+`api/config.js` hands those two values to the page. The anon key is designed to be public. Never use the `service_role` key here.
+
+### How duels work
+
+- **Host a duel** opens a lobby and shows a link (`https://your-site/?duel=abcd`) with a Copy button. Whoever opens it names their ship if needed, then lands in the lobby.
+- **Join a duel** lists lobbies that are still waiting for players, and also takes a 4-letter code. Once a duel starts it leaves the list.
+- Ship, hull wood, flag and name are saved on the device and carried into every duel. Changes made in the lobby are sent to the captain straight away.
+- If a player drops for a short time, their ship is held until they reconnect. A reload rejoins the same ship. If they stay away past the grace period, they forfeit.
+- Lobby size is set by `MAXS` in `src/part_pre.js` (2 for now).
 
 ## Build
 
@@ -21,9 +51,12 @@ This joins the parts in `src/` into `index.html`:
 | `src/part_engine.js` | WebGL renderer, ship meshes, sound and music |
 | `src/part_arena.js` | Sea, sky, arenas and the Maelstrom |
 | `src/part_logic.js` | Game rules, multiplayer, questions, menus, Daily, Captain's log |
+| `api/config.js` | Vercel function: hands the page its Supabase URL and public key |
 | `src/part_dither.js` | Dither pass |
 | `src/w3.js` | Small WebGL and maths library |
 | `src/warship.js`, `src/ships.js` | The brig, Galleon, Xebec and Black Corsair, flags and hull woods |
+| `src/net_sb.js` | Web multiplayer: the room interface over Supabase Realtime |
+| `src/vendor_realtime.js` | Bundled `@supabase/realtime-js` client (MIT) |
 | `src/judge.js` | Typed-answer marking: forgiving of typos, strict about different answers |
 | `src/bank.txt` | The question bank |
 

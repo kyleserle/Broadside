@@ -1,14 +1,24 @@
 // ---------------- platform capabilities (multiplayer lights up when available)
 let ROOM=null,USER=null,SAMPLE=null,canSend=true,names={};
 const gotClaude=!!(window.claude&&window.claude.use);
-let CANJOIN=null,ROOMWHY=gotClaude?"wait":"noclaude";
-async function caps(){if(!gotClaude){netNote();return}
+let CANJOIN=null,ROOMWHY="wait";
+// inside Claude the artifact room carries duels; on the open web (Vercel) a Supabase Realtime relay does, configured by /api/config
+async function webNet(){let cfg=window.BROADSIDE_NET||null;
+ if(!cfg)try{const r=await fetch("/api/config",{cache:"no-store"});if(r.ok)cfg=await r.json()}catch(e){}
+ if(!cfg||!cfg.url||!cfg.key||typeof SBRT==="undefined"){ROOMWHY="nocfg";netNote();return}
+ try{ROOM=await sbRoom(cfg.url,cfg.key)}catch(e){ROOMWHY="down";netNote();setTimeout(webNet,15000);return}
+ ROOMWHY="ok";CANJOIN=true;MYBY=ROOM.by;const R=ROOM;R.onPeers(()=>lobbyList());R.onConnection(()=>netNote());netNote();linkJoin()}
+async function caps(){if(!gotClaude)return webNet();
  const [r,u,s]=await Promise.all(["room","user","sample"].slice(0,2).map(n=>window.claude.use(n).catch(()=>null)));ROOM=r;USER=u;SAMPLE=s;ROOMWHY=ROOM?"ok":"nogrant";netNote();MYBY=await myId();if(MYBY)resolveNames([MYBY]);
  if(ROOM){const R=ROOM;R.onPeers(()=>{lobbyList();if(ROOM)resolveNames(ROOM.peers().map(p=>p.by)).then(lobbyList)},()=>{if(ROOM===R){ROOM=null;ROOMWHY="nogrant";netNote()}});
   // one harmless lobby moment tells us up front whether this viewer may send (Contributor access) before they try to board
-  let probed=false;R.onConnection(c=>{if(!c||probed||ROOM!==R)return;probed=true;R.emit("emo",{probe:1}).then(()=>{CANJOIN=true;netNote()},e=>{if(e&&e.code==="not_permitted"){CANJOIN=false;netNote()}else probed=false})},()=>{})}}
-function accessMsg(){if(ROOMWHY==="noclaude")return "Duels with friends work when this page is opened in Claude. The daily duel and practice work anywhere.";
- if(!ROOM)return ROOMWHY==="wait"?"Looking for other sailors…":"To duel friends you need to be signed in to Claude, with this page shared to you by its owner. The daily duel and practice work for everyone.";
+  let probed=false;R.onConnection(c=>{if(!c||probed||ROOM!==R)return;probed=true;R.emit("emo",{probe:1}).then(()=>{CANJOIN=true;netNote()},e=>{if(e&&e.code==="not_permitted"){CANJOIN=false;netNote()}else probed=false})},()=>{})}
+ linkJoin()}
+function accessMsg(){if(!ROOM){if(ROOMWHY==="wait")return "Looking for other sailors…";
+  if(ROOMWHY==="nocfg")return "Duels with friends aren't switched on for this site yet. The daily duel and practice work.";
+  if(ROOMWHY==="down")return "Can't reach port right now, trying again shortly. The daily duel and practice still work.";
+  return "To duel friends you need to be signed in to Claude, with this page shared to you by its owner. The daily duel and practice work for everyone."}
+ if(!gotClaude&&!ROOM.connected())return "Reconnecting to port…";
  if(CANJOIN===false||!canSend)return "You can see duels, but to sail in one ask the owner to share this page with you as a Contributor.";return ""}
 function netNote(){const m=accessMsg();$('net').textContent=ROOMWHY==="wait"?"":m;$('bHost').disabled=!ROOM||CANJOIN===false;lobbyList()}
 async function resolveNames(ids){ids=[...new Set(ids.filter(x=>x&&!(x in names)))];if(!ids.length||!USER)return;try{const ps=await USER.profiles(ids);for(const id of ids)names[id]=(ps[id]&&ps[id].name)||""}catch(e){}}
@@ -47,7 +57,7 @@ function renderCustom(){if(!$('czShip'))return;const z=MYCZ;for(const k of["czSh
 function setName(v,msg){const n=cleanName(v);if(!n){msg.textContent=String(v).trim().length<2?"Use at least 2 letters.":"That name won't do. Try another.";return false}msg.textContent="";MYNAME=n;saveMine();return true}
 function openNaming(){$('nmIn').value=randName();$('nmMsg').textContent="";show("naming");setTimeout(()=>{try{$('nmIn').select()}catch(e){}},50)}
 $('nmRand').onclick=()=>{$('nmIn').value=randName();$('nmMsg').textContent=""};
-$('nmForm').onsubmit=e=>{e.preventDefault();if(setName($('nmIn').value,$('nmMsg')))show("home")};$('nmGo').onclick=()=>$('nmForm').requestSubmit();
+$('nmForm').onsubmit=e=>{e.preventDefault();if(setName($('nmIn').value,$('nmMsg'))){show("home");linkJoin()}};$('nmGo').onclick=()=>$('nmForm').requestSubmit();
 $('czNmF').onsubmit=e=>{e.preventDefault();$('czNm').blur()};$('czNm').onchange=()=>{if(!setName($('czNm').value,$('czNmMsg')))$('czNm').value=MYNAME};
 $('czNmR').onclick=()=>{$('czNm').value=randName();setName($('czNm').value,$('czNmMsg'))};
 let czBack="home";function openCustom(){czBack=VIEW==="crew"?"crew":"home";renderCustom();show("custom");setShot("show")}
@@ -128,7 +138,7 @@ setInterval(hostTick,100);
 function pushState(){if(!H)return;H.lastPush=now();ST.sq=++SQ;ST.left=ST.ph==="cat"||ST.ph==="q"?Math.max(0,Math.round(H.deadline-now())):ST.ph==="intro"?Math.max(0,Math.round(H.nextAt-now())):0;
  const out=ST;if(GR&&!H.solo&&JSON.stringify(out).length>3900)console.warn("state near the 4 KiB room limit");if(GR&&!H.solo)GR.emit("state",out).catch(e=>{if(e&&e.code==="not_permitted"){canSend=false;netNote()}});onState(out,true)}
 function setLobbyPresence(){if(!ROOM)return;const live=H&&!H.solo&&ST&&["intro","cat","q","rev"].includes(ST.ph);
- ROOM.presence(H&&!H.solo&&ST.ph==="lobby"?{host:{code:H.code,n:ST.sh.length,src:ST.src,label:String(ST.label||"").slice(0,60),nm:MYNAME}}:live?{host:{code:H.code,n:ST.sh.length,play:1,who:ST.sh.map(s=>s.by).filter(Boolean).slice(0,4)}}:{host:null}).catch(()=>{})}
+ ROOM.presence(H&&!H.solo&&ST.ph==="lobby"?{host:{code:H.code,n:ST.sh.length,src:ST.src,label:String(ST.label||"").slice(0,60),nm:MYNAME}}:live?{host:{code:H.code,n:ST.sh.length,play:1,nm:MYNAME,who:ST.sh.map(s=>s.by).filter(Boolean).slice(0,4)}}:{host:null}).catch(()=>{})}
 // ---------------- questions: every round a different category (Mixed) and always a different subject
 const ALLC=CATS.slice(1);
 const SEENK="bs-seen",qkey=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
@@ -200,8 +210,12 @@ function code4(){const L="abcdefghjkmnpqrstuvwxyz";let s="";for(let i=0;i<4;i++)
 async function hostLobby(set){leaveGame();const code=code4();
  try{GR=await ROOM.join("bs-"+code)}catch(e){$('sMsg').textContent="Couldn't open a lobby right now. Try again.";GR=null;return}
  const pid=await peerId(GR);if(!pid){GR.leave().catch(()=>{});GR=null;$('sMsg').textContent="Couldn't open a lobby right now. Try again.";return}ME=pid;HOSTPEER=ME;hostNew({...set,code});hostSeat(ME,null,false,mine());ST.sh[0].by=await myId();wireGame();setLobbyPresence();pushState()}
-async function myId(){try{return USER?await USER.id():null}catch(e){return null}}
+async function myId(){try{return USER?await USER.id():ROOM&&ROOM.by||null}catch(e){return null}}
 async function peerId(g){for(let i=0;i<40;i++){const p=(ROOM&&ROOM.peers().find(x=>x.sameTab))||(g&&g.peers().find(x=>x.sameTab));if(p)return p.peer;await new Promise(r=>setTimeout(r,100))}return null}
+let LINKCODE=null;try{const q=new URLSearchParams(location.search).get("duel");if(q)LINKCODE=q.toLowerCase().replace(/[^a-z]/g,"").slice(0,4)}catch(e){}
+// opened from a host's invite link: board that duel as soon as port is reachable (after the ship has a name)
+function linkJoin(){if(!LINKCODE||!ROOM||VIEW==="naming")return;const c=LINKCODE;LINKCODE=null;try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}joinLobby(c)}
+function inviteText(){const st=ST;if(!st)return"";return gotClaude?String(st.code||"").toUpperCase():location.origin+location.pathname+"?duel="+st.code}
 function joinErr(m){show("join");lobbyList();$('jMsg').textContent=m}
 async function joinLobby(code){if(!ROOM)return joinErr(accessMsg());if(!/^[a-z]{4}$/.test(code))return joinErr("A duel code is 4 letters, shown at the top of the captain's lobby.");
  leaveGame();try{GR=await ROOM.join("bs-"+code)}catch(e){GR=null;return joinErr(e&&e.code==="not_permitted"?accessMsg()||"You can't join duels from this view.":"Couldn't reach that duel. Try again.")}
@@ -324,7 +338,7 @@ function renderCrew(){const st=ST;if(!st)return;$('cTitle').textContent=`Duel ${
  $('cSub').textContent=`${st.label||"Mixed"} · ${st.sh.length}/${MAXS} ships`;
  const L=$('cList');L.innerHTML="";st.sh.forEach(s=>{const d=document.createElement("div");d.style.borderLeftColor=colOf(s);const a=document.createElement("span");a.textContent=shipName(s)+(s.id===ME&&shipName(s)!=="You"?" (you)":"")+(s.id===HOSTPEER||(H&&s.id===ME)?" · captain":"");const b=document.createElement("em");b.textContent=SHIPT[hullId(s.hull)].name+(s.bot?" · bot":"");d.append(a,b);L.append(d)});
  if(st.sh.length<2){const d=document.createElement("div");d.style.borderLeftColor="#333";const a=document.createElement("span");a.textContent="Waiting for a rival…";a.style.color="#8a7a5c";d.append(a);L.append(d)}
- $('cHost').style.display=H?"flex":"none";$('cStart').disabled=st.sh.length<2;$('cBotP').hidden=st.sh.length>=2;$('cBotM').hidden=!st.sh.some(s=>s.bot)}
+ const inv=!!H&&st.ph==="lobby";$('cShare').hidden=!inv;$('cShareN').hidden=!inv;if(inv&&$('cLink').value!==inviteText())$('cLink').value=inviteText();$('cHost').style.display=H?"flex":"none";$('cStart').disabled=st.sh.length<2;$('cBotP').hidden=st.sh.length>=2;$('cBotM').hidden=!st.sh.some(s=>s.bot)}
 // ---------------- emotes
 const EMO=["Arr!","🎯","😱","☠"];
 $('emo').innerHTML="";EMO.forEach((e,k)=>{const b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=()=>{const v=V_(ME);v.emo=e;v.emoT=rt;if(GR&&!(H&&H.solo))GR.emit("emo",{k}).catch(()=>{})};$('emo').append(b)});
@@ -682,6 +696,9 @@ $('bDaily').onclick=()=>{ambience();soloGame(true)};$('bPractice').onclick=()=>o
 $('bCust').onclick=openCustom;$('bLog').onclick=()=>{renderLog();show("log")};$('lgDone').onclick=()=>show("home");$('cCust').onclick=openCustom;$('czDone').onclick=()=>{show(czBack);setShot("demo")};$('bHost').onclick=()=>openSetup("host");$('sBack').onclick=()=>show("home");$('sGo').onclick=()=>{ambience();setupGo()};
 $('cBotP').onclick=()=>hostAddBot();$('cBotM').onclick=hostDropBot;$('cStart').onclick=()=>{ambience();hostStart()};
 $('cLeave').onclick=()=>{leaveGame();show("home");lobbyList()};
+$('cCopy').onclick=async()=>{const v=$('cLink').value;let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){}
+ if(!ok){const i=$('cLink');i.focus();i.select();try{ok=document.execCommand("copy")}catch(e){}}$('cCopy').textContent=ok?"Copied!":"Select and copy";clearTimeout(window.__cpT);window.__cpT=setTimeout(()=>{$('cCopy').textContent=gotClaude?"Copy code":"Copy link"},1800)};
+$('cLink').onfocus=()=>$('cLink').select();if(gotClaude){$('cCopy').textContent="Copy code";$('cShareN').textContent="Send this code to a friend: they tap Join a duel and type it in."}
 $('bJoin').onclick=()=>{lobbyList();show("join");if(!$('jForm').hidden&&matchMedia("(pointer:fine)").matches)$('jCode').focus()};$('jBack').onclick=()=>show("home");
 $('jForm').onsubmit=e=>{e.preventDefault();ambience();joinLobby($('jCode').value.toLowerCase().replace(/[^a-z]/g,"").slice(0,4))};
 $('oHome').onclick=()=>{leaveGame();show("home");lobbyList()};

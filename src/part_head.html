@@ -34,6 +34,14 @@ canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;imag
 .note{color:#a8977a;font-size:18px;margin:6px 0}
 .lh{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;text-transform:uppercase}
 .lob{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #3a2a1c;background:#120c0acc;padding:6px 6px 6px 12px;margin-top:6px;text-align:left}
+.share{display:flex;gap:8px;justify-content:center;margin:10px auto 2px;max-width:520px}.share input{flex:1;min-width:0;max-width:none;font-size:18px;color:#f0c890;text-overflow:ellipsis}.share .btn{min-width:0;padding:6px 16px}
+.note.sm{font-size:16px;margin-top:2px}
+.cwrap{display:inline-flex;flex-direction:column;align-items:center}
+.tip{position:relative;margin-top:10px;max-width:172px;font:15px/1.05 VT323,monospace;letter-spacing:1px;color:#ffc847;background:#1a0f08;padding:4px 7px 3px;pointer-events:none;text-align:center;
+ box-shadow:0 -2px 0 0 #a8742a,0 2px 0 0 #a8742a,-2px 0 0 0 #a8742a,2px 0 0 0 #a8742a;animation:tipb 2.4s steps(2) infinite}
+.tip::before{content:"";position:absolute;left:50%;top:-6px;width:2px;height:2px;margin-left:-1px;background:#a8742a;box-shadow:-2px 2px 0 #a8742a,0 2px 0 #1a0f08,2px 2px 0 #a8742a,-4px 4px 0 #a8742a,-2px 4px 0 #1a0f08,0 4px 0 #1a0f08,2px 4px 0 #1a0f08,4px 4px 0 #a8742a}
+#home .row{align-items:flex-start}
+@keyframes tipb{0%,70%{opacity:1}85%{opacity:.55}}
 .jc{display:flex;gap:8px;justify-content:center;margin:14px 0 6px}.jc input{max-width:150px;text-transform:uppercase;text-align:center;letter-spacing:3px}
 .lob b{font-weight:400;color:#f0c890}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #2a1c12;padding:8px 0;text-align:left}
@@ -139,7 +147,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
   <div class="ov on" id="home"><div class="card">
    <div class="kicker">Broadside<small>ONE ON ONE · BET YOUR POWDER · TYPE TO FIRE</small></div>
    <div class="btns"><button class="btn" id="bDaily">Daily duel</button><button class="btn" id="bHost">Host a duel</button><button class="btn" id="bJoin">Join a duel</button></div>
-   <div class="row"><button class="ghost" id="bPractice">Practice vs a bot</button><button class="ghost" id="bCust">Customize</button><button class="ghost" id="bLog">Captain's log</button></div>
+   <div class="row"><button class="ghost" id="bPractice">Practice vs a bot</button><span class="cwrap"><button class="ghost" id="bCust">Customize</button><span class="tip" aria-hidden="true">Customize ship before joining a duel!</span></span><button class="ghost" id="bLog">Captain's log</button></div>
    <div class="note" id="net"></div>
   </div></div>
   <div class="ov" id="join"><div class="card">
@@ -164,6 +172,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
   </div></div>
   <div class="ov" id="crew"><div class="card">
    <div class="kicker sm" id="cTitle"></div><div class="note" id="cSub"></div>
+   <div class="share" id="cShare" hidden><input id="cLink" readonly aria-label="Invite link" spellcheck="false"><button class="btn" id="cCopy">Copy link</button></div>
+   <div class="note sm" id="cShareN" hidden>Send this link to a friend. It takes them straight into your lobby.</div>
    <div class="crew" id="cList"></div>
 
    <div class="row" id="cHost"><button class="ghost" id="cBotM">Remove bot</button><button class="ghost" id="cBotP">Duel a bot</button><button class="btn" id="cStart">Start duel</button></div>
@@ -234,4 +244,5 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 <script>
 /*W3*/
 /*JUDGE*/
+/*NET*/
 {
