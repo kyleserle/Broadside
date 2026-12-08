@@ -63,6 +63,8 @@ This joins the parts in `src/` into `index.html`:
 | `src/vendor_realtime.js` | Bundled `@supabase/realtime-js` client (MIT) |
 | `src/judge.js` | Typed-answer marking: forgiving of typos, strict about different answers |
 | `src/bank.txt` | The question bank |
+| `src/flags_list.txt` | The Flags category: one country per line (`code\|Continent\|Answer;Alias\|Difficulty`) |
+| `src/flags_data.js` | 64x48 pixel flag pictures, drawn from flag-icons (MIT) |
 
 ## Questions
 

@@ -1,0 +1,167 @@
+# code|Continent|Answer;Alias|Difficulty  (flag art: flag-icons, MIT). Look-alike flags left out on purpose:
+# Chad (Romania), Monaco (Indonesia), Luxembourg (Netherlands), Guinea (Mali), Ivory Coast (Ireland), Latvia (Austria),
+# Niger (India), Ecuador (Colombia), Slovenia (Slovakia), Andorra and Moldova (Romania)
+us|North America|United States;USA;US;America;United States of America|1
+gb|Europe|United Kingdom;UK;Britain;Great Britain;United Kingdom of Great Britain and Northern Ireland|1
+ca|North America|Canada|1
+fr|Europe|France|1
+de|Europe|Germany|1
+it|Europe|Italy|1
+es|Europe|Spain|1
+jp|Asia|Japan|1
+cn|Asia|China;People's Republic of China;PRC|1
+br|South America|Brazil|1
+mx|North America|Mexico|1
+in|Asia|India|1
+au|Oceania|Australia|1
+ru|Europe|Russia;Russian Federation|1
+kr|Asia|South Korea;Republic of Korea|1
+za|Africa|South Africa|1
+ie|Europe|Ireland;Republic of Ireland;Eire|1
+gr|Europe|Greece|1
+se|Europe|Sweden|1
+ch|Europe|Switzerland|1
+nl|Europe|Netherlands;Holland|1
+pt|Europe|Portugal|1
+tr|Asia|Turkey;Turkiye|1
+ar|South America|Argentina|1
+il|Asia|Israel|1
+jm|North America|Jamaica|1
+no|Europe|Norway|1
+dk|Europe|Denmark|1
+pl|Europe|Poland|1
+be|Europe|Belgium|1
+at|Europe|Austria|1
+sa|Asia|Saudi Arabia|1
+eg|Africa|Egypt|1
+fi|Europe|Finland|1
+gb-eng|Europe|England|1
+gb-sct|Europe|Scotland|1
+gb-wls|Europe|Wales|1
+nz|Oceania|New Zealand|2
+ua|Europe|Ukraine|2
+pk|Asia|Pakistan|2
+vn|Asia|Vietnam;Viet Nam|2
+th|Asia|Thailand|2
+id|Asia|Indonesia|2
+ph|Asia|Philippines;The Philippines|2
+my|Asia|Malaysia|2
+sg|Asia|Singapore|2
+cl|South America|Chile|2
+co|South America|Colombia|2
+pe|South America|Peru|2
+ve|South America|Venezuela|2
+cu|North America|Cuba|2
+is|Europe|Iceland|2
+cz|Europe|Czechia;Czech Republic|2
+hu|Europe|Hungary|2
+ro|Europe|Romania|2
+hr|Europe|Croatia|2
+ke|Africa|Kenya|2
+ng|Africa|Nigeria|2
+gh|Africa|Ghana|2
+et|Africa|Ethiopia|2
+ma|Africa|Morocco|2
+dz|Africa|Algeria|2
+tn|Africa|Tunisia|2
+ir|Asia|Iran|2
+iq|Asia|Iraq|2
+lb|Asia|Lebanon|2
+np|Asia|Nepal|2
+bd|Asia|Bangladesh|2
+lk|Asia|Sri Lanka|2
+cy|Europe|Cyprus|2
+kp|Asia|North Korea;DPRK;Democratic People's Republic of Korea|2
+uy|South America|Uruguay|2
+ae|Asia|United Arab Emirates;UAE;Emirates|2
+kz|Asia|Kazakhstan|2
+kh|Asia|Cambodia|2
+bt|Asia|Bhutan|2
+pg|Oceania|Papua New Guinea;PNG|2
+bb|North America|Barbados|2
+va|Europe|Vatican City;Vatican;Holy See|2
+al|Europe|Albania|2
+rs|Europe|Serbia|2
+ba|Europe|Bosnia and Herzegovina;Bosnia|2
+ee|Europe|Estonia|2
+lt|Europe|Lithuania|2
+bg|Europe|Bulgaria|3
+sk|Europe|Slovakia|3
+mt|Europe|Malta|3
+sm|Europe|San Marino|3
+li|Europe|Liechtenstein|3
+by|Europe|Belarus|3
+mk|Europe|North Macedonia;Macedonia|3
+me|Europe|Montenegro|3
+ge|Asia|Georgia|3
+am|Asia|Armenia|3
+az|Asia|Azerbaijan|3
+uz|Asia|Uzbekistan|3
+kg|Asia|Kyrgyzstan|3
+tj|Asia|Tajikistan|3
+tm|Asia|Turkmenistan|3
+mn|Asia|Mongolia|3
+la|Asia|Laos|3
+mm|Asia|Myanmar;Burma|3
+mv|Asia|Maldives|3
+af|Asia|Afghanistan|3
+sy|Asia|Syria|3
+jo|Asia|Jordan|3
+kw|Asia|Kuwait|3
+qa|Asia|Qatar|3
+bh|Asia|Bahrain|3
+om|Asia|Oman|3
+ye|Asia|Yemen|3
+bn|Asia|Brunei|3
+tl|Asia|Timor-Leste;East Timor|3
+bs|North America|Bahamas;The Bahamas|3
+tt|North America|Trinidad and Tobago;Trinidad|3
+ht|North America|Haiti|3
+do|North America|Dominican Republic|3
+cr|North America|Costa Rica|3
+pa|North America|Panama|3
+gt|North America|Guatemala|3
+hn|North America|Honduras|3
+sv|North America|El Salvador|3
+ni|North America|Nicaragua|3
+bz|North America|Belize|3
+bo|South America|Bolivia|3
+py|South America|Paraguay|3
+gy|South America|Guyana|3
+sr|South America|Suriname|3
+fj|Oceania|Fiji|3
+ws|Oceania|Samoa|3
+to|Oceania|Tonga|3
+sb|Oceania|Solomon Islands|3
+vu|Oceania|Vanuatu|3
+ki|Oceania|Kiribati|3
+mh|Oceania|Marshall Islands|3
+pw|Oceania|Palau|3
+tz|Africa|Tanzania|3
+ug|Africa|Uganda|3
+rw|Africa|Rwanda|3
+sn|Africa|Senegal|3
+ml|Africa|Mali|3
+cm|Africa|Cameroon|3
+cd|Africa|DR Congo;Democratic Republic of the Congo;DRC;Congo|3
+ao|Africa|Angola|3
+mz|Africa|Mozambique|3
+zm|Africa|Zambia|3
+zw|Africa|Zimbabwe|3
+bw|Africa|Botswana|3
+na|Africa|Namibia|3
+mg|Africa|Madagascar|3
+so|Africa|Somalia|3
+sd|Africa|Sudan|3
+ss|Africa|South Sudan|3
+ly|Africa|Libya|3
+er|Africa|Eritrea|3
+lr|Africa|Liberia|3
+sl|Africa|Sierra Leone|3
+bf|Africa|Burkina Faso|3
+bj|Africa|Benin|3
+tg|Africa|Togo|3
+ga|Africa|Gabon|3
+sc|Africa|Seychelles|3
+mu|Africa|Mauritius|3
+cv|Africa|Cape Verde;Cabo Verde|3

@@ -2,7 +2,6 @@ General|Flags|Which country has a cedar tree on its flag?|Lebanon|2
 General|Flags|Which is the only country whose national flag is not a rectangle?|Nepal|2
 General|Currency|What is the currency of Switzerland?|Franc;Swiss franc|1
 General|Currency|What is the currency of South Africa?|Rand|2
-General|Currency|In which year did euro notes and coins first go into circulation?|2002|3
 General|Brands|Which company makes the PlayStation?|Sony|1
 General|Brands|In which country was IKEA founded?|Sweden|1
 General|Brands|What was Nike's original company name?|Blue Ribbon Sports|3
@@ -98,13 +97,13 @@ History|Ancient world|Which Carthaginian general crossed the Alps with elephants
 History|Ancient world|Which city-state's King Leonidas fought at Thermopylae?|Sparta|2
 History|Egypt|Whose tomb did Howard Carter open in 1922?|Tutankhamun;Tutankhamen;King Tut|1
 History|Egypt|Which stone was the key to reading Egyptian hieroglyphs?|Rosetta Stone;Rosetta|1
-History|Middle Ages|In what year was the Battle of Hastings?|1066|1
+History|Middle Ages|At which 1066 battle did William the Conqueror win the English crown?|Hastings;Battle of Hastings|1
 History|Middle Ages|Which English king agreed to the Magna Carta in 1215?|John;King John|2
 History|Middle Ages|What name is given to the plague that killed about a third of Europe in the 1340s?|Black Death;Bubonic plague|1
 History|Exploration|Which Portuguese explorer reached India by sea in 1498?|Vasco da Gama;da Gama|2
 History|Exploration|Who led the first expedition to reach the South Pole, in 1911?|Roald Amundsen;Amundsen|2
 History|Exploration|What was Captain Cook's ship on his first voyage?|Endeavour;HMS Endeavour;Endeavor|3
-History|Revolutions|In what year was the Bastille stormed?|1789|2
+History|Revolutions|Which Paris fortress-prison was stormed on 14 July 1789?|Bastille;The Bastille|1
 History|Revolutions|Who led the Bolsheviks in the 1917 Russian Revolution?|Vladimir Lenin;Lenin|1
 History|Cold War|In what year did the Berlin Wall fall?|1989|1
 History|Cold War|What was the first artificial satellite, launched in 1957?|Sputnik;Sputnik 1|1
@@ -190,7 +189,6 @@ Music|Musicals|Which musical features the song Memory?|Cats|2
 Music|Records|Which Bing Crosby song is the best-selling single of all time?|White Christmas|2
 Music|Genres|Which genre, made famous by Bob Marley, began in Jamaica in the late 1960s?|Reggae|1
 Music|Genres|Which US city is called the birthplace of jazz?|New Orleans|1
-Music|Festivals|In what year was the original Woodstock festival?|1969|2
 Music|Festivals|Which guitarist played The Star-Spangled Banner at Woodstock?|Jimi Hendrix;Hendrix|3
 Music|Shanties|In the old sea shanty, what shall we do with the what sailor?|Drunken;Drunken sailor;The drunken sailor|1
 Music|Shanties|Which whaling song did Nathan Evans turn into a viral hit in 2021?|Wellerman;Soon May the Wellerman Come|3
@@ -998,7 +996,6 @@ History|Rome|Which river did Julius Caesar cross in 49 BC, starting a civil war?
 History|Rome|What did the Romans call London?|Londinium|2
 History|Rome|Which emperor made Christianity legal in the Roman Empire?|Constantine;Constantine the Great|2
 History|Rome|Which emperor is said to have planned to make his horse a consul?|Caligula|3
-History|Rome|In what year did the Western Roman Empire traditionally fall?|476|3
 History|Middle Ages|Who conquered England in 1066?|William the Conqueror;William I;William of Normandy|1
 History|Middle Ages|What name is given to the wars fought to win Jerusalem for Christendom?|Crusades;Crusade|1
 History|Middle Ages|Which Venetian merchant wrote about his travels to Kublai Khan's court?|Marco Polo;Polo|1
@@ -1016,7 +1013,7 @@ History|Tudors|Which wife of Henry VIII was beheaded in 1536?|Anne Boleyn;Boleyn
 History|Tudors|Who was caught guarding the gunpowder under Parliament in 1605?|Guy Fawkes;Fawkes|1
 History|Tudors|Who was Henry VIII's first wife?|!Catherine of Aragon;Katherine of Aragon;Aragon|2
 History|Tudors|Which Scottish queen was executed in 1587 on Elizabeth I's orders?|Mary, Queen of Scots;Mary Queen of Scots;Mary Stuart|2
-History|Stuarts|In what year was the Great Fire of London?|1666|2
+History|Stuarts|Which city's great fire of 1666 began in a bakery on Pudding Lane?|London|1
 History|Stuarts|Which English king was beheaded in 1649?|Charles I;Charles the First|2
 History|Stuarts|Who ruled England as Lord Protector in the 1650s?|Oliver Cromwell;Cromwell|1
 History|Reformation|Which German monk published his 95 Theses in 1517?|!Martin Luther;Luther|1
@@ -1056,20 +1053,17 @@ History|Leaders|Which French king was known as the Sun King?|Louis XIV;Louis 14|
 History|Leaders|Which Soviet leader brought in glasnost and perestroika?|Mikhail Gorbachev;Gorbachev|2
 History|Leaders|Which Mongol ruler founded China's Yuan dynasty?|Kublai Khan;Kublai;Khubilai Khan|2
 History|Leaders|Which Soviet leader denounced Stalin in a secret speech in 1956?|Nikita Khrushchev;Khrushchev|3
-History|Leaders|In what year did Nelson Mandela become South Africa's president?|1994|3
 History|Leaders|Who was the British prime minister when World War I began?|H. H. Asquith;Asquith;Herbert Asquith|3
 History|America|Which president issued the Emancipation Proclamation?|Abraham Lincoln;Lincoln|1
 History|America|Which president was assassinated in Dallas in 1963?|John F. Kennedy;JFK;Kennedy;John Kennedy|1
 History|America|Whose refusal to give up her bus seat in 1955 sparked the Montgomery bus boycott?|Rosa Parks;Parks|1
-History|America|In what year did the American Civil War end?|1865|2
 History|America|Who assassinated Abraham Lincoln?|John Wilkes Booth;Booth|2
 History|America|Which 1876 battle is known as Custer's Last Stand?|Little Bighorn;Battle of the Little Bighorn|2
 History|America|Which 1803 land deal doubled the size of the United States?|Louisiana Purchase;Louisiana|2
 History|America|From which country did the US buy Alaska in 1867?|Russia|2
-History|America|In what year did the Wall Street Crash happen?|1929|2
+History|America|The Wall Street Crash of 1929 led into which long economic slump?|Great Depression;The Great Depression|2
 History|World War I|In what year did World War I begin?|1914|1
 History|World War I|Which 1916 battle had the British army's worst first day ever?|Somme;Battle of the Somme|2
-History|World War I|On what date did the World War I armistice take effect?|11 November 1918;11 November;November 11|2
 History|World War I|What was the largest sea battle of World War I, fought in 1916?|Jutland;Battle of Jutland|2
 History|World War II|In what year did World War II end?|1945|1
 History|World War II|Which attack in December 1941 brought the US into World War II?|Pearl Harbor;Pearl Harbour|1
@@ -1084,9 +1078,8 @@ History|World War II|At which English country house did Allied codebreakers crac
 History|World War II|What was the name of the plane that dropped the bomb on Hiroshima?|Enola Gay|3
 History|Cold War|What name did Churchill give to the line dividing Europe after World War II?|Iron Curtain|2
 History|Cold War|Which military alliance was founded in 1949?|NATO;North Atlantic Treaty Organization|2
-History|Cold War|In what year did the Soviet Union break up?|1991|2
 History|Cold War|Which war ended with the fall of Saigon in 1975?|Vietnam War;Vietnam|1
-History|Cold War|In what year did India gain independence?|1947|2
+History|Cold War|Which country gained independence from Britain in 1947, with Nehru as its first prime minister?|India|1
 History|Pirates|Which pirate was known as Calico Jack?|John Rackham;Jack Rackham;Rackham|2
 History|Pirates|Which woman pirate disguised as a man sailed with Anne Bonny?|Mary Read;Read|2
 History|Pirates|Which Ottoman admiral and corsair was nicknamed Redbeard?|Barbarossa;Hayreddin Barbarossa;Hayreddin|2
@@ -1305,7 +1298,6 @@ Music|Legends|Which Jamaican singer recorded No Woman, No Cry?|Bob Marley;Marley
 Music|Legends|Who was known as the Godfather of Soul?|James Brown;Brown|2
 Music|Legends|Which blind singer and pianist recorded Georgia on My Mind?|Ray Charles|2
 Music|Legends|Brian Wilson was the creative force behind which band?|The Beach Boys;Beach Boys|2
-Music|Legends|In what year did Elvis Presley die?|1977|3
 Music|Legends|Which jazz singer was nicknamed Lady Day?|Billie Holiday;Holiday|3
 Music|Legends|Which singer was called the High Priestess of Soul?|Nina Simone;Simone|3
 Music|Legends|Which Canadian singer-songwriter released the 1971 album Blue?|Joni Mitchell;Mitchell|3
@@ -1540,7 +1532,6 @@ Food & drink|At sea|Which salted, dried fish fed sailors on long voyages?|Cod;Sa
 Food & drink|At sea|Which pickled cabbage did Captain Cook carry to fight scurvy?|Sauerkraut|2
 Food & drink|At sea|Which British steamed suet pudding with currants has a famously cheeky name?|Spotted dick|2
 Food & drink|At sea|What did sailors nickname the tough salted beef in their rations?|Salt horse|3
-Food & drink|At sea|In which year did the Royal Navy end its daily rum ration?|1970|3
 Food & drink|At sea|Which sailors' stew gave the people of Liverpool their nickname?|Lobscouse;Scouse|3
 Food & drink|Pasta|Which layered pasta dish is baked with meat sauce and bechamel?|Lasagne;Lasagna|1
 Food & drink|Pasta|Which creamy Italian rice dish is cooked by slowly stirring in stock?|Risotto|1

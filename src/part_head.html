@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Broadside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=VT323&family=Pirata+One&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +72,7 @@ input{font:20px VT323;background:#120c0a;color:var(--ink);border:1px solid #3a2a
 h2{font:400 clamp(36px,8vw,58px)/1 "IM Fell English SC",serif;color:#ffc847;margin:0 0 4px;text-shadow:0 3px 0 #3a1404}
 pre{font:19px VT323;background:#120c0a;border:1px solid #3a2a1c;padding:8px 10px;text-align:left;white-space:pre-wrap;margin:8px 0 10px}
 .qp{margin-top:10px}
+.qflag{display:block;width:min(240px,46vw);aspect-ratio:4/3;margin:6px auto 8px;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #3a2a1c;box-shadow:0 0 0 3px #0d0807,0 6px 18px #0008}.qflag.sm{width:96px;margin:2px auto 4px}.qflag[hidden]{display:none}
 .tbar{height:8px;background:#1a1210;border:1px solid #3a2a1c}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c0281a,#e0782c 40%,#ffc847);transform-origin:left}
 .qmeta{display:flex;justify-content:space-between;color:var(--dim);font-size:18px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
 .qt{font-size:clamp(24px,4.4vw,34px);line-height:1.15;color:#f6e6c0;margin:4px 0 10px;min-height:2.3em}
@@ -112,7 +113,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 .truth{font-size:clamp(22px,4vw,30px);color:#e8ffd8;margin:2px 0 10px}.truth.big{font-size:clamp(30px,6.5vw,46px);color:#fff2c0;text-shadow:0 0 12px #c0620e88}.truth em{font-style:normal;color:var(--dim);font-size:.7em;margin-right:8px}
 .res{display:grid;gap:6px}
 .res div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#120c0a;border-left:4px solid #555;font-size:21px}
-.res div.ok{border-left-color:#7ad04a}.res div.no{border-left-color:#d03a2a}
+.res div.ok{border-left-color:#7ad04a}.res div.no{border-left-color:#d03a2a}.res div.ok em{color:#a8f080}.res div.no em{color:#ff8a70}
 .res q{quotes:none;color:#f6e6c0}.res em{font-style:normal;color:var(--dim);flex:none}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
 .cats button{font:20px VT323;background:#120c0a;color:var(--ink);border:1px solid #3a2a1c;padding:8px 6px;min-height:48px;cursor:pointer}
@@ -126,6 +127,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 .arenas .rand{grid-column:1/-1;min-height:40px}.arenas .rand span{width:100%;align-items:center}
 @media (max-width:560px){#arena .note{display:none}.arenas{gap:4px;margin:6px 0}.arenas button{font-size:15px;min-height:38px}.arenas button i{flex-basis:10px}.arenas button small{display:none}.arenas .rand{min-height:34px}}
 @media (max-width:560px){.conf{grid-template-columns:repeat(5,1fr)}.cats{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){#fsB{display:none}}
+/* desktop and tablets held sideways: the picture fills the window's height, the round's controls stand beside it; menus get the whole width */
+@media (min-width:980px) and (min-height:521px) and (min-aspect-ratio:4/3){.wrap{max-width:none;display:grid;--qw:clamp(310px,24vw,430px);grid-template-columns:auto var(--qw);column-gap:14px;padding:8px 14px 10px;align-items:start;justify-content:center}
+ .top{grid-column:1/-1;margin-bottom:6px;align-items:center}h1{font-size:36px}.sub{font-size:17px}.top .icon{min-height:38px;padding:4px 12px;font-size:19px}
+ .stage{grid-column:1;width:min(calc(100vw - var(--qw) - 46px),calc((100vh - 84px)*16/9))}.qp{grid-column:2;margin-top:0;max-height:calc(100vh - 78px);overflow:auto}
+ .emo{margin-top:10px;justify-content:flex-start}.typ .btn{min-width:96px}
+ .wrap:has(#qp[hidden]) .stage{grid-column:1/-1;justify-self:center;width:min(calc(100vw - 32px),calc((100vh - 84px)*16/9))}}
+/* narrower windows: the picture is as wide as the window allows but never taller than it */
+@media not all and (min-width:980px) and (min-height:521px) and (min-aspect-ratio:4/3){.wrap{max-width:max(320px,min(100%,calc((100vh - 60px)*16/9)))}}
 /* landscape phones: picture on the left at full height, the round's controls beside it; menus take the whole screen */
 @media (orientation:landscape) and (max-height:520px){.wrap{max-width:none;display:grid;grid-template-columns:auto minmax(240px,1fr);column-gap:10px;padding:4px 8px 8px;align-items:start}
  .top{grid-column:1/-1;margin-bottom:4px;align-items:center}h1{font-size:26px}.sub{display:none}.top .icon{min-height:34px;padding:2px 10px;font-size:17px}
@@ -141,7 +151,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 </style></head><body>
 <div class="wrap">
  <div class="top"><div><h1>Broadside</h1><div class="sub">A trivia duel at cannon range</div></div>
-  <div class="row"><button class="icon" id="menuB" hidden>Menu</button><button class="icon" id="help">How to play</button><button class="icon" id="mute">Sound: on</button><button class="icon" id="music">Music: on</button></div></div>
+  <div class="row"><button class="icon" id="menuB" hidden>Menu</button><button class="icon" id="fsB" hidden>Full screen</button><button class="icon" id="help">How to play</button><button class="icon" id="mute">Sound: on</button><button class="icon" id="music">Music: on</button></div></div>
  <div class="stage">
   <canvas id="c"></canvas>
   <div class="ov on" id="home"><div class="card">
@@ -229,11 +239,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
    <div class="conf" id="conf"></div>
   </div>
   <div class="panel" id="pAns" hidden>
+   <img class="qflag" id="qFlag" alt="The flag to name" hidden>
    <div class="qt" id="qT"></div>
    <form class="typ" id="typ" autocomplete="off"><input id="inp" maxlength="60" placeholder="Type your answer" aria-label="Your answer" spellcheck="false" autocapitalize="off"><button class="btn" id="fire">Fire</button></form>
    <div class="wager"><span id="wMine"></span><span id="wTheirs"></span></div>
   </div>
   <div class="panel" id="pRev" hidden>
+   <img class="qflag sm" id="rFlag" alt="" hidden>
    <div class="qt" id="rQ" style="min-height:0;font-size:22px;color:#a8977a"></div>
    <div class="truth"><em>Answer</em><span id="rA"></span></div>
    <div class="res" id="rRes"></div>
@@ -244,5 +256,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 <script>
 /*W3*/
 /*JUDGE*/
+/*FLAGS*/
 /*NET*/
 {

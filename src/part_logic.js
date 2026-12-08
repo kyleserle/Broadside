@@ -83,10 +83,10 @@ function hostSeat(id,by,bye,o){o=o||{};const{hull,cz,nm}=o;if(!H)return;let s=ST
  else{if(s.gone&&!s.bye){s.gone=0;delete H.goneAt[id]}if(hull!=null&&ST.ph==="lobby")s.hull=hullId(hull);if(cz&&ST.ph==="lobby")s.cz=cleanCz(cz);if(nm&&ST.ph==="lobby")s.nm=cleanName(nm)}
  pushState()}
 // a player who reloaded comes back as a new peer: hand them their ship
-function remapShip(s,id){const o=s.id;s.id=id;s.gone=0;for(const tb of[H.picks,H.ans,H.plan,H.goneAt])if(tb&&o in tb){tb[id]=tb[o];delete tb[o]}delete H.goneAt[id];if(ST.win===o)ST.win=id;if(ST.sunk===o)ST.sunk=id}
+function remapShip(s,id){const o=s.id;s.id=id;s.gone=0;for(const tb of[H.picks,H.ans,H.plan,H.goneAt])if(tb&&o in tb){tb[id]=tb[o];delete tb[o]}delete H.goneAt[id];if(ST.win===o)ST.win=id;if(ST.sunk===o)ST.sunk=id;if(ST.tbw===o)ST.tbw=id}
 // pause every host clock while a player is away (or the host itself has lost the room)
 function hostHold(d){H.deadline+=d;H.nextAt+=d;H.phStart+=d;if(H.turnAt)H.turnAt+=d;for(const id in H.plan)H.plan[id].pickAt+=d}
-function hostStart(){if(!H||ST.sh.length<2)return;for(const s of ST.sh)Object.assign(s,blank());ST.rd=0;ST.e=Math.floor(Math.random()*1e9);delete ST.win;delete ST.sunk;
+function hostStart(){if(!H||ST.sh.length<2)return;for(const s of ST.sh)Object.assign(s,blank());ST.rd=0;ST.e=Math.floor(Math.random()*1e9);delete ST.win;delete ST.sunk;delete ST.tb;delete ST.tbw;
  ST.ar=H.daily?dayArena():Math.floor(Math.random()*ARENAS.length);if(H.arena!=null)ST.ar=H.arena;if(window.__ar!=null)ST.ar=window.__ar;
  if(ARENAS[ST.ar].noIntro){hostNextRound();setLobbyPresence();return}ST.ph="intro";H.nextAt=now()+TI;pushState();setLobbyPresence()}
 function typo(s,r){if(s.length<6||r()>.3)return s;const i=1+Math.floor(r()*(s.length-3));if(!/[a-z]{2}/i.test(s.slice(i,i+2)))return s;return s.slice(0,i)+s[i+1]+s[i]+s.slice(i+2)}
@@ -109,18 +109,39 @@ function hostAns(id,rd,txt,el){if(!H||ST.ph!=="q"||rd!==ST.rd)return;const s=ST.
  const meas=now()-H.phStart;let ms=meas;el=Number(el);if(id!==ME&&isFinite(el))ms=Math.min(meas,Math.max(meas-2000,el));
  H.ans[id]={txt,ms:Math.max(0,ms)};s.a=1;pushState()}
 // the reveal: each ship's volley in answer order. Shared by host timing and every client's cameras.
-function revPlan(st){const order=[...st.sh].sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);let t=1700+(st.wait||0);const list=[];
+const TBV=3;// tie-breaker: full broadsides the winner fires
+function revPlan(st){let order=[...st.sh].sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);let t=1700+(st.wait||0);const list=[];
+ if(st.tb&&st.tbw){const w=st.sh.find(s=>s.id===st.tbw);if(w)return{list:[{id:w.id,at:t,n:TBV*10,dur:3000+TBV*2300,tb:1}],total:t+3000+TBV*2300+600}}
  for(const s of order){const n=s.ok?s.dmg:s.conf,dur=s.ok?3500+n*120:3100+n*90;list.push({id:s.id,at:t,n,dur});t+=dur}return{list,total:t+600}}
+// flags: typing another real country's exact name is never a typo of this one
+const normC=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[^a-z]/g,"");
+function judgeQ(txt,q){if(q.c==="Flags"&&typeof FLAGNAMES!=="undefined"){const n=normC(txt);if(FLAGNAMES.has(n)&&!String(q.a).replace(/^!/,"").split(";").some(a=>normC(a)===n))return false}return JUDGE.judge(txt,q.a)}
 function hostReveal(){const q=H.qs[ST.rd-1];if(H.daily&&!H.practice&&!dailyRes())jset(DKEY,{done:0,pts:0});ST.ph="rev";ST.q={c:q.c,s:q.s,t:q.q,a:JUDGE.display(q.a)};
- for(const s of ST.sh){const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&JUDGE.judge(A.txt,q.a)?1:0;
+ if(ST.tb){ST.wait=0;for(const s of ST.sh){const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;s.dmg=0;s.miss=0;s.slow=0;s.mult=1}
+  const right=ST.sh.filter(s=>s.ok).sort((a,b)=>a.ms-b.ms),w=right[0];
+  if(w){ST.tbw=w.id;w.dmg=TBV*10;w.pts+=w.dmg;w.hits+=w.dmg;for(const s of right.slice(1)){s.slow=1}const sunk=ST.sh.find(s=>hullOf(s)<=0);if(sunk)ST.sunk=sunk.id}
+  else for(const s of ST.sh){s.miss=3;s.duds+=s.conf}
+  const pl=revPlan(ST);H.nextAt=now()+pl.total;pushState();return}
+ for(const s of ST.sh){const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;
   if(s.ok){s.st=(s.st||0)+1;s.mult=streakMult(s.st);s.dmg=Math.round(s.conf*s.mult);s.miss=0;s.pts+=s.dmg;s.tms+=s.ms;s.hits+=s.dmg;s.lg.push(s.dmg)}
   else{s.st=0;s.mult=1;s.dmg=0;s.miss=Math.max(1,Math.round(s.conf*.3));s.duds+=s.conf;s.lg.push(-s.conf)}}
  const sunk=ST.sh.find(s=>hullOf(s)<=0);if(sunk)ST.sunk=sunk.id;
  // the ships come about into the circle once the opening broadside has landed (see turnAt); round 2's guns wait until they bear again
  ST.wait=ST.rd===2&&H.turnAt?Math.max(0,H.turnAt+TURN_CLEAR-now()-1700):0;const pl=revPlan(ST);
  if(ST.rd===1&&!ARENAS[ST.ar||0].noIntro)H.turnAt=now()+turnAt(pl);H.nextAt=now()+pl.total;pushState()}
+// ---- tie-breaker: when the duel ends level, sudden-death questions with no powder to bet. First right answer wins
+// (the faster one if both are right); the winner fires three full broadsides and the duel is theirs. Wrong all round: go again.
+function tieLevel(){const live=ST.sh.filter(s=>!s.gone);return live.length===2&&live[0].pts===live[1].pts}
+function tbQuestion(){const used=new Set(H.qs.map(q=>q.q)),r=rng(H.seed+ST.rd*7919),cats=H.sel&&H.sel.length?H.sel:null;
+ const pick=f=>{const L=QB.filter(q=>!used.has(q[2])&&f(q));return L.length?L[Math.floor(r()*L.length)]:null};
+ const q=pick(q=>(!cats||cats.includes(q[0]))&&(q[4]||2)<=2)||pick(q=>(q[4]||2)<=2)||pick(()=>true);return{c:q[0],s:q[1],q:q[2],a:q[3],d:q[4]||2}}
+function hostTieBreak(){const q=tbQuestion();ST.tb=(ST.tb||0)+1;ST.rd++;H.qs[ST.rd-1]=q;H.picks={};H.ans={};
+ for(const s of ST.sh)Object.assign(s,{c:1,a:0,conf:10,auto:0,txt:"",ok:0,ms:-1,dmg:0,miss:0,slow:0});
+ const r=rng(H.seed+ST.rd*913);H.plan={};
+ for(const s of ST.sh){const B=H.bots[s.id];if(!B)continue;const right=r()<B.acc+(2-(q.d||2))*.16;H.plan[s.id]={ansIn:3500+(1-B.spd)*9000+r()*4000,txt:botText(q,right,r)}}
+ ST.ph="q";ST.q={c:q.c,s:q.s,t:q.q};H.phStart=now();H.deadline=H.phStart+TQ;pushState()}
 function hostOver(){ST.ph="over";delete ST.hold;const live=ST.sh.filter(s=>!s.gone);let w=null;
- if(live.length===1)w=live[0];else if(ST.sunk)w=ST.sh.find(s=>s.id!==ST.sunk);else{const[a,b]=ST.sh;if(a&&b){if(a.pts!==b.pts)w=a.pts>b.pts?a:b;else if(a.tms!==b.tms)w=a.tms<b.tms?a:b}}
+ if(live.length===1)w=live[0];else if(ST.sunk)w=ST.sh.find(s=>s.id!==ST.sunk);else if(ST.tbw)w=ST.sh.find(s=>s.id===ST.tbw);else{const[a,b]=ST.sh;if(a&&b){if(a.pts!==b.pts)w=a.pts>b.pts?a:b;else if(a.tms!==b.tms)w=a.tms<b.tms?a:b}}
  ST.win=w?w.id:"";ST.forfeit=live.length===1&&ST.sh.length>1?1:0;pushState();setLobbyPresence()}
 function hostTick(){if(!H||!ST)return;const t=now(),dt=Math.max(0,t-(H.lastT||t));H.lastT=t;
  if(H.solo&&["intro","cat","q","rev"].includes(ST.ph)){if(document.hidden){hostHold(dt);H.hid=1;return}if(H.hid){H.hid=0;pushState()}}
@@ -135,7 +156,7 @@ function hostTick(){if(!H||!ST)return;const t=now(),dt=Math.max(0,t-(H.lastT||t)
   if(t>=H.deadline+grace||ST.sh.every(s=>H.picks[s.id]))hostToQ()}
  else if(ST.ph==="q"){for(const id in H.plan){const p=H.plan[id];if(p.txt&&t>=H.phStart+p.ansIn&&!H.ans[id])hostAns(id,ST.rd,p.txt)}
   if(t>=H.deadline+grace||ST.sh.every(s=>H.ans[s.id]))hostReveal()}
- else if(ST.ph==="rev"&&t>=H.nextAt){if(ST.rd>=ST.n||ST.sunk)hostOver();else hostNextRound()}
+ else if(ST.ph==="rev"&&t>=H.nextAt){if(ST.sunk||ST.tbw)hostOver();else if(ST.rd>=ST.n)tieLevel()&&(ST.tb||0)<12?hostTieBreak():hostOver();else hostNextRound()}
  if(t-(H.lastPush||0)>1500&&GR)pushState()}
 setInterval(hostTick,100);
 function pushState(){if(!H)return;H.lastPush=now();ST.sq=++SQ;ST.left=ST.ph==="cat"||ST.ph==="q"?Math.max(0,Math.round(H.deadline-now())):ST.ph==="intro"?Math.max(0,Math.round(H.nextAt-now())):0;
@@ -263,7 +284,7 @@ function meShip(){return ST&&ST.sh.find(s=>s.id===ME)}
 function themShip(){const me=meShip();return ST&&(me?rivalOf(me):ST.sh[1])}
 const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
 function panel(id){if(VIEW!=="howto")show(null);$('qp').hidden=!id;for(const k of["pConf","pAns","pRev"])$(k).hidden=k!==id}
-function scoreLine(st){const me=meShip(),th=themShip();$('qRd').textContent=st.rd?`Round ${st.rd} of ${st.n}`:"Beat to quarters";
+function scoreLine(st){const me=meShip(),th=themShip();$('qRd').textContent=st.tb?`Tie-breaker${st.tb>1?" "+st.tb:""} · first right answer wins`:st.rd?`Round ${st.rd} of ${st.n}`:"Beat to quarters";
  $('qScore').textContent=me&&th?`You ${me.pts} · ${shipName(th)} ${th.pts}`:st.sh.map(s=>`${shipName(s)} ${s.pts}`).join(" · ")}
 // ---- opening: the ships spiral in from far apart and pass on opposite headings, yardarm to yardarm, for the opening broadside
 // a new game: dress the arena and reset the battle (the Maelstrom skips the intro, so round 1 can be the entry point)
@@ -281,41 +302,55 @@ function onCat(st){if(VIEW!=="howto")show(null);enterGame(st);if(INTRO)INTRO.don
 function pick(c){if(!ST||ST.ph!=="cat"||myPick)return;const me=meShip();if(!me||me.used.includes(c))return;myPick=c;
  [...$('conf').children].forEach((b,k)=>{b.classList.toggle("pick",k+1===c);b.disabled=true});$('cHint').textContent=`${plural(c,"cannon")} loaded. Waiting for your rival…`;
  tone(300+c*60,.1,"square",.03);if(H)hostPick(ME,ST.rd,c);else if(GR)GR.emit("pick",{rd:ST.rd,c}).catch(()=>{})}
+// flag rounds carry a [flag:xx] tag at the end of the question: show the picture, not the tag
+const FLAGRX=/\s*\[flag:([a-z-]+)\]\s*$/;
+function showQ(el,img,t){t=String(t||"");const m=FLAGRX.exec(t),src=m&&typeof FLAGIMG!=="undefined"?FLAGIMG[m[1]]:null;el.textContent=t.replace(FLAGRX,"");img.hidden=!src;if(src)img.src=src;else img.removeAttribute("src")}
 // ---- phase 2: typed answer
-function onQ(st){if(INTRO)INTRO.done=1;enterGame(st);QAT=now();panel("pAns");scoreLine(st);myAns=null;const me=meShip(),th=themShip();$('qT').textContent=st.q.t;setShot("shoulder",false,{dur:1.8});
+function onQ(st){if(INTRO)INTRO.done=1;enterGame(st);QAT=now();panel("pAns");scoreLine(st);myAns=null;const me=meShip(),th=themShip();showQ($('qT'),$('qFlag'),st.q.t);setShot("shoulder",false,{dur:1.8});
+ if(st.tb){word(st.tb>1?"STILL LEVEL!":"TIE-BREAKER!","first right answer fires three full broadsides and wins","gold",42,2.4);drum()}
  const inp=$('inp');inp.value="";inp.disabled=!me;$('fire').disabled=!me;
- $('wMine').innerHTML="";$('wTheirs').textContent="";if(me){const b=document.createElement("b");const m=streakMult(me.st+1);b.textContent=plural(me.conf,"cannon")+(m>1?` · 🔥×${m.toFixed(1)}`:"");$('wMine').append("Your powder: ",b,me.auto?" (time ran out, lowest left)":"")}
- if(th)$('wTheirs').textContent=`${shipName(th)} bet ${th.conf}`;
+ $('wMine').innerHTML="";$('wTheirs').textContent="";if(me){const b=document.createElement("b");const m=streakMult(me.st+1);b.textContent=plural(me.conf,"cannon")+(m>1?` · 🔥×${m.toFixed(1)}`:"");if(st.tb)$('wMine').textContent="Sudden death: answer right before your rival to win";else $('wMine').append("Your powder: ",b,me.auto?" (time ran out, lowest left)":"")}
+ if(th)$('wTheirs').textContent=st.tb?"":`${shipName(th)} bet ${th.conf}`;
  if(me)try{inp.focus({preventScroll:true})}catch(e){}tone(523,.1,"triangle",.04);tone(784,.16,"triangle",.04,1,.08)}
 function submitAns(e){if(e)e.preventDefault();if(!ST||ST.ph!=="q"||myAns!=null)return;const me=meShip();if(!me)return;const txt=$('inp').value.trim().slice(0,60);if(!txt)return;
  myAns=txt;$('inp').disabled=true;$('fire').disabled=true;$('wMine').textContent=`Locked in · ${plural(me.conf,"cannon")} primed`;tone(660,.08,"square",.03);
  MYEL=Math.round(now()-QAT);if(H)hostAns(ME,ST.rd,txt);else if(GR)GR.emit("ans",{rd:ST.rd,txt,el:MYEL}).catch(()=>{})}
 $('typ').addEventListener("submit",submitAns);
 function refresh(st){scoreLine(st);const th=themShip();
- if(st.ph==="q"&&th)$('wTheirs').textContent=`${shipName(th)} bet ${th.conf}${th.a?" · answered":""}`}
+ if(st.ph==="q"&&th)$('wTheirs').textContent=st.tb?(th.a?`${shipName(th)} has answered`:""):`${shipName(th)} bet ${th.conf}${th.a?" · answered":""}`}
 // ---- phase 3: reveal + cinematic volleys
-function onRev(st){if(INTRO)INTRO.done=1;enterGame(st);logRound(st);if(st.q&&st.q.t)markSeen(st.q.t);panel("pRev");scoreLine(st);$('rQ').textContent=st.q.t;$('rA').textContent=st.q.a;{const me0=meShip();$('rA').parentElement.classList.toggle("big",!!(me0&&!me0.ok))}const R_=$('rRes');R_.innerHTML="";
+// ---- the director: every volley cuts to a firing shot on the shooter, then to an impact shot on the target; no swinging blends
+const FIRE_SHOTS=["f_gun","f_quarter","f_bird","f_side","f_muzzle","f_mast","f_low","f_chase"],HIT_SHOTS=["i_close","i_deck","i_low","i_tele","i_bird","i_wide"],MISS_SHOTS=["i_wide","i_miss","i_bird","i_tele","i_low"];
+// no shot again within five cuts, and the impact never repeats the firing shot's kind (low after low, overhead after overhead)
+const RECENT=[],kind=k=>k.slice(2);function pickShot(L,not){const ok=k=>!not||kind(k)!==kind(not),c=L.filter(k=>!RECENT.includes(k)&&ok(k)),P=c.length?c:L.filter(ok),k=P[Math.floor(Math.random()*P.length)];RECENT.push(k);if(RECENT.length>5)RECENT.shift();return k}
+function direct(s,t,p){const o={f:s.id,t:t.id},cut=(L,ms,own,not)=>{const k=pickShot(L,not);later(()=>setShot(k,true,{...o,own}),Math.max(0,ms));return k};
+ if(p.tb){// three broadsides: fire, impact, a wide look, the ball home, the final impact
+  cut(FIRE_SHOTS.filter(k=>k!=="f_chase"),p.at-450,s.id);cut(HIT_SHOTS,p.at+1050,t.id);cut(["f_bird","f_side","f_quarter"],p.at+2150,s.id);later(()=>setShot("f_chase",true,{...o,own:s.id}),p.at+4400);cut(HIT_SHOTS,p.at+5900,t.id);return}
+ const F=cut(FIRE_SHOTS,p.at-450,s.id);cut(s.ok?HIT_SHOTS:MISS_SHOTS,p.at+(F==="f_chase"?1500:1050),t.id,F)}
+function onRev(st){if(INTRO)INTRO.done=1;enterGame(st);logRound(st);if(st.q&&st.q.t)markSeen(st.q.t);panel("pRev");scoreLine(st);showQ($('rQ'),$('rFlag'),st.q.t);$('rA').textContent=st.q.a;{const me0=meShip();$('rA').parentElement.classList.toggle("big",!!(me0&&!me0.ok))}const R_=$('rRes');R_.innerHTML="";
  const me=meShip(),rows=me?[me,rivalOf(me)].filter(Boolean):st.sh;
  for(const s of rows){const d=document.createElement("div");d.className=s.ok?"ok":"no";const a=document.createElement("span"),q=document.createElement("q"),b=document.createElement("em");
   a.append(`${s.id===ME?"You":shipName(s)}: `);q.textContent=s.txt?`“${s.txt}”`:"no answer";a.append(q,s.ok?" ✓":" ✗");
-  if(s.ok){b.append(`🎯 ${plural(s.dmg,"hit")}`);if(s.mult>1){const k=document.createElement("b");k.textContent=` 🔥×${s.mult.toFixed(1)}`;b.append(k)}}else b.textContent="no hits";
+  if(s.ok&&s.slow){b.textContent="right, but slower";d.className="no"}else if(s.ok){b.append(st.tb?`🎯 wins the tie-breaker`:`🎯 ${plural(s.dmg,"hit")}`);if(s.mult>1){const k=document.createElement("b");k.textContent=` 🔥×${s.mult.toFixed(1)}`;b.append(k)}}else b.textContent="no hits";
   d.append(a,b);R_.append(d)}
- const plan=revPlan(st);for(const p of plan.list){const s=st.sh.find(x=>x.id===p.id),t=s&&rivalOf(s);if(s&&t){later(()=>setShot("guns",false,{f:s.id,t:t.id,dur:2.2}),Math.max(0,p.at-1500));later(()=>volley(s,t),p.at)}}
- REVN=0;later(()=>setShot("after",false,{dur:2.4}),plan.total-900);
+ const plan=revPlan(st);for(const p of plan.list){const s=st.sh.find(x=>x.id===p.id),t=s&&rivalOf(s);if(s&&t){direct(s,t,p);later(()=>volley(s,t),p.at)}}
+ REVN=0;later(()=>setShot("after",false,{dur:1.3,lin:1}),plan.total-900);
  if(st.rd===1&&NAV.mode==="line")later(()=>{if(NAV.mode==="line")navToOrbit()},turnAt(plan));
  if(st.wait>1500)setShot("est",false,{dur:2.6})}
 let REVN=0;
 // callouts are a fixed set: OPENING BROADSIDE, BROADSIDE!, INCOMING!, MISFIRE!
 function volley(s,t){const mine=s.id===ME,atMe=t.id===ME;
+ if(ST.tb&&s.id===ST.tbw){const who=mine?"You":shipName(s),whom=atMe?"you":shipName(t);if(mine)good();
+  word("TIE-BREAKER WON!",`${who} ${mine?"fire":"fires"} three full broadsides into ${whom}`,"green",44,2);
+  for(let v=0;v<TBV;v++){later(()=>{if(v)word(`BROADSIDE ${v+1} OF ${TBV}`,"","green",40,1.1)},v*2300);for(let k=0;k<10;k++)later(()=>shot(s.id,t.id,k,v===TBV-1&&k===9,10),300+v*2300+k*110)}return}
  const first=REVN++===0,open=first&&ST.rd===1&&NAV.mode==="line";
+ // who fired at whom, in words: green when the answer was right, red when it was wrong
+ const who=mine?"You":shipName(s),whom=atMe?"you":shipName(t);
  if(s.ok){const n=s.dmg;if(mine)good();
-  if(open)word("OPENING BROADSIDE!",`${mine?"You":shipName(s)} · ${plural(n,"hit")}`,atMe?"red":"gold",42,1.5);
-  else if(mine)word("BROADSIDE!",plural(n,"hit"),"gold",n>=10?46:42,1.3);
-  else if(atMe)word("INCOMING!",`${shipName(s)} · ${plural(n,"hit")}`,"red",42,1.3);
-  else word("BROADSIDE!",`${shipName(s)} · ${plural(n,"hit")}`,"gold",40,1.2);
+  word(open?"OPENING BROADSIDE!":"BROADSIDE!",`${who} ${mine?"hit":"hits"} ${whom} · ${plural(n,"hit")}`,"green",open?42:n>=10?46:42,1.5);
   const g=s.conf;for(let k=0;k<n;k++){const re=k>=g;later(()=>shot(s.id,t.id,re?k-g:k,k===n-1,n),300+k*120+(re?500:0))}}
  else{const n=s.conf,ms=s.miss;
-  if(mine)bad();word("MISFIRE!",mine?"":shipName(s),mine?"red":"dim",mine?42:36,1.3);
+  if(mine)bad();word("MISFIRE!",`${who} ${mine?"miss":"misses"} ${whom} · wrong answer`,"red",42,1.5);
   const order=shuffle([...Array(n)].map((_,k)=>k<ms));order.forEach((fires,k)=>later(()=>fires?missShot(s.id,t.id,k):dud(s.id,t.id,k),300+k*90));}}
 // ---- finale
 function onOver(st){if(INTRO)INTRO.done=1;enterGame(st);$('qp').hidden=true;const lose=st.win?st.sh.find(s=>s.id!==st.win):null;FIN={t0:time,st,win:st.win,lose:lose?lose.id:null,fired:0,fall:0,splash:0,shown:0};
@@ -323,7 +358,7 @@ function onOver(st){if(INTRO)INTRO.done=1;enterGame(st);$('qp').hidden=true;cons
  setShot("after",false);if(!lose)word("DEAD EVEN","both ships limp home","dim",40,2)}
 function gameOver(st){const me=st.sh.find(s=>s.id===ME),th=me?st.sh.find(s=>s!==me):null,w=st.sh.find(s=>s.id===st.win);logGame(st,me,th,w);
  let head,sub;if(!w)head="Dead even";else if(me)head=w===me?"Victory · sunk her!":"Sunk";else head=`${shipName(w)} wins`;
- sub=me&&th?`You landed ${me.pts} · took ${th.pts}${st.forfeit&&w===me?" · your rival fled":""}${st.sunk&&w===me?" · sent to the bottom":""}`:st.sh.map(s=>`${shipName(s)} ${s.pts}`).join(" · ");if(me&&w===me)fanfare();
+ sub=me&&th?`You landed ${me.pts} · took ${th.pts}${st.forfeit&&w===me?" · your rival fled":""}${st.sunk&&w===me?" · sent to the bottom":""}${st.tbw&&me?(w===me?" · won the tie-breaker":" · lost the tie-breaker"):""}`:st.sh.map(s=>`${shipName(s)} ${s.pts}`).join(" · ");if(me&&w===me)fanfare();
  $('oH').textContent=head;$('oS').textContent=sub;const L=$('oList');L.innerHTML="";
  const rank=[...st.sh].sort((a,b)=>(b.id===st.win)-(a.id===st.win)||b.pts-a.pts);
  rank.forEach(s=>{const d=document.createElement("div");d.style.borderLeftColor=colOf(s);const a=document.createElement("span");a.textContent=`${shipName(s)}${s.id===ME&&shipName(s)!=="You"?" (you)":""}${s.id===st.win?" ⚓":w?" ☠":""}`;
@@ -346,7 +381,7 @@ function renderCrew(){const st=ST;if(!st)return;$('cTitle').textContent=`Duel ${
 const EMO=["Arr!","🎯","😱","☠"];
 $('emo').innerHTML="";EMO.forEach((e,k)=>{const b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=()=>{const v=V_(ME);v.emo=e;v.emoT=rt;if(GR&&!(H&&H.solo))GR.emit("emo",{k}).catch(()=>{})};$('emo').append(b)});
 // ---------------- big words (real time, unaffected by slow motion)
-let WORDS=[];function word(t,sub="",col="gold",size=38,dur=1.2){WORDS.push({t,sub,col,size,dur,born:0});if(WORDS.length>3)WORDS.splice(1,1)}
+let WORDS=[];function word(t,sub="",col="gold",size=38,dur=1.2){WORDS.push({t,sub,col,size,dur,born:0,sc:col==="green"?"#b4f590":col==="red"?"#ffa590":"#f3e4c0"});if(WORDS.length>3)WORDS.splice(1,1)}
 // ---------------- motion: two ships circle each other, broadside to broadside
 const P=[],BALLS=[],FLASH=[],DEB=[],FALLS=[];let time=0,rt=0,shake=0,flash=0,hurt=0,nextBolt=8,TS=1,CALM=false;try{CALM=localStorage.getItem("bs-calm")==="1"}catch(e){}
 // NAV-BEGIN — ships are steered like real ships (turn rate and acceleration limited, never stopping) toward moving "slots":
@@ -507,10 +542,14 @@ function finSink(a){if(!FIN.fired&&a>.4){FIN.fired=1;for(let k=0;k<10;k++)later(
 // ---------------- cinematic camera: named shots joined by arcing blends (or a dip to black onto the deck)
 let SHOT={k:"demo",t0:0},BL=null,CAM=null,LB=0,FADE=null;
 function setShot(k,mode,o={}){if(mode==="fade"&&CAM){FADE={t0:rt};const go=()=>{BL=null;SHOT={k,t0:time,...o}};later(go,260);return}
- if(!mode&&CAM)BL={from:{eye:[...CAM.eye],tgt:[...CAM.tgt],fov:CAM.fov},t0:rt,dur:o.dur||2.4};else BL=null;SHOT={k,t0:time,...o}}
+ if(!mode&&CAM)BL={from:{eye:[...CAM.eye],tgt:[...CAM.tgt],fov:CAM.fov},t0:rt,dur:o.dur||2.4,lin:o.lin};else BL=null;SHOT={k,t0:time,...o}}
 const wpos=(id,y=0)=>{const p=LAY[id];return p?[p.x,y,p.z]:[0,y,0]};
 const loc=(id,q)=>{const b=shipB(id);return b?M.ap(b,q):q};
 function sceneC(){const ids=shipIds(),a=wpos(ids[0]),b=wpos(ids[1]);return V.lp(a,b,.5)}
+// shooter/target geometry for the director's shots: d points from shooter to target, n is d turned a quarter to the left
+const wet=e=>{e[1]=Math.max(e[1],waveH(e[0],e[2],time)+1.7);return e};
+function dg(){const f=SHOT.f,t=SHOT.t,pf=wpos(f),pt=wpos(t),d=V.nz(V.sub(pt,pf)),sep=Math.hypot(pt[0]-pf[0],pt[2]-pf[2]);
+ return{f,t,pf,pt,d,n:[-d[2],0,d[0]],sep,C:V.lp(pf,pt,.5),sf:sideToward(f,t),st:sideToward(t,f)}}
 function camFor(){const a=time-SHOT.t0,ids=shipIds(),A=ids[0],B=ids[1],me=ST&&ST.sh.some(s=>s.id===ME)?ME:A,them=me===A?B:A,C=sceneC(),sep=Math.hypot(wpos(A)[0]-wpos(B)[0],wpos(A)[2]-wpos(B)[2]);
  switch(SHOT.k){
   // customize: a slow turn around your own ship, framed to the right of the panel
@@ -521,10 +560,28 @@ function camFor(){const a=time-SHOT.t0,ids=shipIds(),A=ids[0],B=ids[1],me=ST&&ST
   case"shoulder":{// frame built on the line to the enemy, so it holds while the ships manoeuvre
    const pm=wpos(me),pt=wpos(them),e1=V.nz(V.sub(pt,pm)),aft=M.dir(shipB(me),[0,0,1]);let e2=[-e1[2],0,e1[0]];if(V.dot(e2,aft)<0)e2=V.sc(e2,-1);const bob=CALM?0:(V_(me).wy||0)*.6;
    return{eye:V.add(pm,[e1[0]*9+e2[0]*31,8+bob,e1[2]*9+e2[2]*31]),tgt:V.lp(V.add(pt,[0,5,0]),V.add(pm,[e1[0]*2-e2[0]*8,2,e1[2]*2-e2[2]*8]),.68),fov:58}}
-  case"guns":{const f=SHOT.f,s=sideToward(f,SHOT.t);return{eye:loc(f,[s*9,8,31-a*.7]),tgt:V.add(V.lp(wpos(f),wpos(SHOT.t),.6),[0,3.5,0]),fov:52}}
-  case"impact":{const t=SHOT.t,s=sideToward(t,SHOT.f);return{eye:loc(t,[s*13,5.5,-34+a*1.5]),tgt:loc(t,[s*1,4,-2]),fov:40}}
-  case"miss":{const t=SHOT.t,s=sideToward(t,SHOT.f);return{eye:loc(t,[s*26,8,-22+a]),tgt:loc(t,[s*3,3,0]),fov:54}}
   case"after":{const pa=wpos(A),pb=wpos(B),d=V.nz(V.sub(pb,pa)),hd=LAY[A]?LAY[A].hd:[1,0],dg=V.nz([-hd[1]*.3+d[0]*.95,0,hd[0]*.3+d[2]*.95]),side=V.nz(V.add([d[2],0,-d[0]],V.sc(dg,.0))),dir=V.nz(V.add(side,V.sc(d,.75))),r=46+sep*.5;return{eye:V.add(C,[dir[0]*r,20+sep*.08,dir[2]*r]),tgt:[C[0],5,C[2]],fov:50}}
+  // ---- the director's volley shots: all built from the shooter (f) and the target (t), so they read the same from either side
+  case"f_gun":{const g=dg();return{eye:loc(g.f,[g.sf*8,6,30-a*1.4]),tgt:V.add(V.lp(g.pf,g.pt,.6),[0,3.5,0]),fov:50}}
+  case"f_quarter":{const g=dg(),r=34-a*1.6;return{eye:V.add(g.pf,[-g.d[0]*r+g.n[0]*13,16-a*.6,-g.d[2]*r+g.n[2]*13]),tgt:V.add(V.lp(g.pf,g.pt,.55),[0,3,0]),fov:50}}
+  case"f_bird":{const g=dg(),h=64+g.sep*.55+a*2;return{eye:V.add(g.C,[-g.d[0]*g.sep*.2,h,-g.d[2]*g.sep*.2]),tgt:V.add(g.C,[g.d[0]*g.sep*.04,0,g.d[2]*g.sep*.04]),fov:52}}
+  case"f_side":{const g=dg(),r=g.sep*.72+40-a*1.2;return{eye:V.add(g.C,[g.n[0]*r,5.5+a*.3,g.n[2]*r]),tgt:V.add(g.C,[0,5,0]),fov:50}}
+  case"f_muzzle":{const g=dg();return{eye:loc(g.f,[g.sf*7,3.6,-30+a*.8]),tgt:loc(g.f,[g.sf*17,5,8]),fov:54}}
+  case"f_mast":{const g=dg();return{eye:loc(g.f,[-g.sf*3,27,6]),tgt:V.add(g.pt,[0,2,0]),fov:54}}
+  case"f_low":{const g=dg();return{eye:wet(loc(g.f,[-g.sf*30,1.5,-30+a*1.2])),tgt:loc(g.f,[0,9,0]),fov:50}}
+  case"f_chase":{const g=dg(),E0=V.add(g.pf,[-g.d[0]*20+g.n[0]*6,13,-g.d[2]*20+g.n[2]*6]),T0=V.add(g.pt,[0,4,0]);
+   if(!SHOT.ball){const b=BALLS.find(b=>b.from===g.f&&!b.sk&&!b.fin&&!b.miss)||BALLS.find(b=>b.from===g.f&&!b.sk&&!b.fin);if(b)SHOT.ball=b}
+   const b=SHOT.ball;if(!b)return{eye:E0,tgt:T0,fov:50};
+   // ride behind the first ball half the way, then let it fly on into the target
+   const u=Math.min(b.t,.5),dir=V.nz(V.sub(b.b,b.a)),bp=ballPos({...b,t:u}),k=sstep(c01(b.t*3)),E1=V.add(bp,[-dir[0]*11,2.8,-dir[2]*11]);
+   return{eye:V.lp(E0,E1,k),tgt:V.lp(T0,V.add(b.b,[0,1,0]),k),fov:lerp(50,46,k)}}
+  case"i_close":{const g=dg();return{eye:loc(g.t,[g.st*13,5.5,-34+a*1.5]),tgt:loc(g.t,[g.st*1,4,-2]),fov:40}}
+  case"i_deck":{const g=dg();return{eye:loc(g.t,[-g.st*5,13,33-a*.8]),tgt:V.add(V.lp(g.pt,g.pf,.75),[0,4,0]),fov:54}}
+  case"i_low":{const g=dg();return{eye:wet(loc(g.t,[g.st*22,1.5,-30+a*1.3])),tgt:loc(g.t,[g.st*2,6,0]),fov:48}}
+  case"i_tele":{const g=dg();return{eye:V.add(g.pf,[-g.d[0]*8+g.n[0]*44,12,-g.d[2]*8+g.n[2]*44]),tgt:V.add(g.pt,[0,5-a*.2,0]),fov:Math.max(16,30-g.sep*.12)-a*.6}}
+  case"i_bird":{const g=dg(),h=88-a*2.5;return{eye:V.add(g.pt,[-g.d[0]*12,h,-g.d[2]*12]),tgt:V.add(g.pt,[g.d[0]*2,0,g.d[2]*2]),fov:50}}
+  case"i_wide":{const g=dg(),r=40-a;return{eye:V.add(g.pt,[g.d[0]*r-g.n[0]*20,10,g.d[2]*r-g.n[2]*20]),tgt:V.add(V.lp(g.pt,g.pf,.3),[0,3,0]),fov:52}}
+  case"i_miss":{const g=dg();return{eye:loc(g.t,[g.st*26,8,-22+a]),tgt:loc(g.t,[g.st*3,3,0]),fov:54}}
   case"view":return{eye:loc(SHOT.id,SHOT.e),tgt:loc(SHOT.id,SHOT.g),fov:SHOT.fov||45};
   case"dbg":return{eye:SHOT.e,tgt:SHOT.g,fov:SHOT.fov||50};
   case"sink":{const id=FIN&&FIN.lose;if(!id||!LAY[id])break;const s=-sideToward(id,FIN.win);return{eye:loc(id,[s*36,12,-26+a*1.4]),tgt:loc(id,[0,4,0]),fov:46}}
@@ -536,7 +593,8 @@ function arcBlend(f,t,u,C,Rc){const pa=V.sub(f.eye,C),pb=V.sub(t.eye,C),ra=Math.
  return{eye:[C[0]+Math.cos(ang)*r,lerp(pa[1],pb[1],u)+C[1]+lift,C[2]+Math.sin(ang)*r],tgt:V.lp(f.tgt,t.tgt,u),fov:lerp(f.fov,t.fov,u)}}
 // keep the lens out of hulls, sails and rigging: push it to the surface of each ship's envelope
 function clearEye(eye,skip){for(const id of shipIds()){if(id===skip)continue;const m=shipM(id);if(!m)continue;const q=M.ap(M.inv(m),eye),dx=q[0]/13,dy=(q[1]-14)/21,dz=(q[2]+6)/26,r=Math.hypot(dx,dy,dz);
-  if(r<1.38){const k=1.38/Math.max(r,.05);eye=M.ap(m,[q[0]*k,14+(q[1]-14)*k,-6+(q[2]+6)*k])}}return eye}
+  // a lens low on the water slides out sideways and keeps its height, so it is never pushed under the sea
+  if(r<1.38){const hz=Math.hypot(dx,dz);if(q[1]<8&&hz>.05){const k=Math.sqrt(1.38*1.38-dy*dy)/hz;eye=M.ap(m,[q[0]*k,q[1],-6+(q[2]+6)*k])}else{const k=1.38/Math.max(r,.05);eye=M.ap(m,[q[0]*k,14+(q[1]-14)*k,-6+(q[2]+6)*k])}}}return eye}
 // ---------------- update/render
 let last=now(),NAVRAW=0;
 let QL=0,qT=0,qBad=0;
@@ -619,7 +677,7 @@ function drawShip(id){const m=shipM(id),v=V_(id);if(!m||(v.sinkT&&time-v.sinkT>9
  const S=(SHIPT[v.t]||WS),B=shipBuf(v.t,v.w);RD.draw(B.hull[band],m);if(v.scarB)RD.draw(v.scarB,m);const soot=v.lvl>=4?[1-v.lvl*.04,1-v.lvl*.05,1-v.lvl*.055]:null;
  for(let i=0;i<S.SEC.length;i++){if(!v.alive[i])continue;RD.draw(B.spar[i],m);if(soot)RD.tint(soot);if(v.sail[i])RD.draw(v.sail[i],m);RD.tint(null)}
  if(v.line)RD.draw(v.line,m,null,1e4,0,true);if(v.alive[S.FLAGSEC]){const fm=S.flags(time+band*1.3,band,flagPat(czOf(id)));if(v.flagB)RD.update(v.flagB,fm);else v.flagB=RD.upload(fm,true);RD.draw(v.flagB,m)}}
-function render(){let c=camFor();if(BL){const u=sstep(c01((rt-BL.t0)/BL.dur));{const ids=shipIds(),sep=Math.hypot(wpos(ids[0])[0]-wpos(ids[1])[0],wpos(ids[0])[2]-wpos(ids[1])[2]);c=arcBlend(BL.from,c,u,sceneC(),sep/2+30)}if(u>=1)BL=null}
+function render(){let c=camFor();if(BL&&BL.lin){const u=sstep(c01((rt-BL.t0)/BL.dur));c={eye:V.lp(BL.from.eye,c.eye,u),tgt:V.lp(BL.from.tgt,c.tgt,u),fov:lerp(BL.from.fov,c.fov,u)};if(u>=1)BL=null}else if(BL){const u=sstep(c01((rt-BL.t0)/BL.dur));{const ids=shipIds(),sep=Math.hypot(wpos(ids[0])[0]-wpos(ids[1])[0],wpos(ids[0])[2]-wpos(ids[1])[2]);c=arcBlend(BL.from,c,u,sceneC(),sep/2+30)}if(u>=1)BL=null}
  c.eye=clearEye(c.eye,BL?null:SHOT.own);CAM=c;const cam=CAM;
  VP=M.mul(M.persp(cam.fov*R,LW/LH,.3,3000),M.look(cam.eye,cam.tgt));
  const fw=V.nz([cam.tgt[0]-cam.eye[0],0,cam.tgt[2]-cam.eye[2]]),hp=project([cam.eye[0]+fw[0]*2500,0,cam.eye[2]+fw[2]*2500]),HZ=hp?hp[1]:LH*.35;
@@ -655,10 +713,10 @@ function worldText(){
  if(ARC){const k=(rt-ARC.t0);if(k>4.6)ARC=null;else{o.globalAlpha=c01(k/.6)*c01((4.6-k)/1);castText(ARC.name,LW/2,(ST&&ST.ph==="intro"?13:30)+LB*15,13,"dim");o.globalAlpha=1}}
  const w=WORDS[0];if(w&&w.born){const age=rt-w.born,pop=age<.14?lerp(1.8,1,age/.14):1+.03*Math.sin(age*18)*Math.exp(-age*2.5),al=age>w.dur-.25?c01((w.dur-age)/.25):1,px=w.size*.92;
   o.save();o.globalAlpha=al;o.translate(LW/2,LH*.6);o.rotate(Math.sin(w.t.length*7)*.025);o.font=`${px}px ${FD}`;const tw=o.measureText(w.t).width,fit=Math.min(1,LW*.88/Math.max(1,tw));o.scale(pop*fit,pop*fit);
-  castText(w.t,0,0,px,w.col);o.restore();WSUB=w.sub?{t:w.sub,y:LH*.6+px*.62*pop*fit,al}:null}else WSUB=null}
+  castText(w.t,0,0,px,w.col);o.restore();WSUB=w.sub?{t:w.sub,y:LH*.6+px*.62*pop*fit,al,c:w.sc}:null}else WSUB=null}
 let WSUB=null;
 // cast-metal lettering: dark carved depth below, a lit upper edge, a face that darkens toward its foot
-function castText(t,x,y,px,kind,al="center"){const P=kind==="red"?["#ffd8c4","#e45a3c","#7a160c","#1e0503"]:kind==="dim"?["#fbf2dc","#d6c49c","#6e5c40","#140c06"]:["#fff6cc","#f4ba42","#9c4c0c","#1a0902"];
+function castText(t,x,y,px,kind,al="center"){const P=kind==="green"?["#e4ffd0","#6fd44a","#1f6a12","#041a02"]:kind==="red"?["#ffd8c4","#e45a3c","#7a160c","#1e0503"]:kind==="dim"?["#fbf2dc","#d6c49c","#6e5c40","#140c06"]:["#fff6cc","#f4ba42","#9c4c0c","#1a0902"];
  o.font=`${px}px ${FD}`;o.textAlign=al;o.textBaseline="middle";o.lineJoin="round";const u=Math.max(.35,px/60);
  o.fillStyle=P[3];for(let d=4;d>=1;d--)o.fillText(t,x+d*u*.35,y+d*u);o.lineWidth=Math.max(1.2,px*.07);o.strokeStyle=P[3];o.strokeText(t,x,y);
  o.fillStyle=P[0];o.fillText(t,x,y-u*.8);const g=o.createLinearGradient(0,y-px*.4,0,y+px*.36);g.addColorStop(0,P[0]);g.addColorStop(.42,P[1]);g.addColorStop(1,P[2]);o.fillStyle=g;o.fillText(t,x,y)}
@@ -675,7 +733,7 @@ function hud(){
   // name tags over the mastheads in wide shots, fading out as the camera closes in
   for(const s of ST.sh){if(s===me&&SHOT.k==="shoulder")continue;const m=shipM(s.id);if(!m)continue;const top=M.ap(m,[0,31,2]),al=c01((Math.sqrt(d2(top,CAM.eye))-30)/14);if(al<.05)continue;const q=project(top);if(!q||q[1]<6)continue;
    ctx.globalAlpha=al;const x=clamp(30,q[0],LW-30);tagText(s.id===ME?"YOU":shipName(s),x,q[1],colOf(s));if(ST.ph==="cat"&&s.c&&s!==me)tagText("✓ bet",x,q[1]+9,"#ffd860");if(ST.ph==="q"&&s!==me)tagText(`bet ${s.conf}${s.a?" ✓":""}`,x,q[1]+9,"#ffb040");ctx.globalAlpha=1}}
- if(WSUB){ctx.globalAlpha=WSUB.al;T(WSUB.t,LW/2,WSUB.y,12,"#f3e4c0");ctx.globalAlpha=1}
+ if(WSUB){ctx.globalAlpha=WSUB.al;T(WSUB.t,LW/2,WSUB.y,12,WSUB.c||"#f3e4c0");ctx.globalAlpha=1}
  if(H&&H.solo&&ST&&ST.ph==="rev"&&!FIN)T("tap to skip",LW/2,LH-9,8,"#a8946c","center");
  {const m=netWait();if(m){ctx.fillStyle="#000b";ctx.fillRect((LW/2-110)*S,40*S,220*S,15*S);T(m,LW/2,47.5,9,"#ffd890","center")}}
  if(!RD)T("Broadside needs WebGL, which this browser has turned off.",LW/2,LH/2,10,"#ff9a7a")}
@@ -709,6 +767,11 @@ $('oAgain').onclick=()=>{if(!H)return;const fresh=bankSet(H.sel||ALLC,Math.floor
  if(H.solo)return soloGame(false,{src:H.src,qs:fresh,label:H.daily?"Mixed":H.label,sel:H.sel});
  H.qs=fresh;ST.ph="lobby";delete ST.win;delete ST.sunk;for(const s of ST.sh)Object.assign(s,blank());ST.sh=ST.sh.filter(s=>!s.gone);resetBattle();setLobbyPresence();pushState()};
 $('oCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('share').textContent);$('oCopy').textContent="Copied"}catch(e){$('oCopy').textContent="Select and copy"}};
+// full screen where the browser allows it (not inside every frame, not on iPhone)
+{const fe=document.documentElement,B=$('fsB'),on=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ if(document.fullscreenEnabled||document.webkitFullscreenEnabled){B.hidden=false;
+  B.onclick=()=>{try{const r=on()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(fe.requestFullscreen||fe.webkitRequestFullscreen).call(fe,{navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+  const lab=()=>{B.textContent=on()?"Exit full screen":"Full screen"};document.addEventListener("fullscreenchange",lab);document.addEventListener("webkitfullscreenchange",lab)}}
 let prevView="home";$('help').onclick=()=>{if(VIEW==="howto")return;prevView=VIEW;show("howto")};$('hClose').onclick=()=>show(prevView==="howto"?null:prevView);
 $('motB').textContent=CALM?"Screen shake: off":"Screen shake: on";$('motB').onclick=()=>{CALM=!CALM;$('motB').textContent=CALM?"Screen shake: off":"Screen shake: on";try{localStorage.setItem("bs-calm",CALM?"1":"0")}catch(e){}};
 // ---------------- music: an original shanty tune on a squeezebox, with bass and a frame drum. It plays in port and in the
