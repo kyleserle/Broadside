@@ -1,0 +1,2083 @@
+General|Flags|Which country has a cedar tree on its flag?|Lebanon|2
+General|Flags|Which is the only country whose national flag is not a rectangle?|Nepal|2
+General|Currency|What is the currency of Switzerland?|Franc;Swiss franc|1
+General|Currency|What is the currency of South Africa?|Rand|2
+General|Currency|In which year did euro notes and coins first go into circulation?|2002|3
+General|Brands|Which company makes the PlayStation?|Sony|1
+General|Brands|In which country was IKEA founded?|Sweden|1
+General|Brands|What was Nike's original company name?|Blue Ribbon Sports|3
+General|Brands|What was Google's original name in 1996?|BackRub;Back Rub|3
+General|Toys|Which Danish company makes plastic building bricks?|LEGO|1
+General|Inventions|What did Percy Spencer invent after a chocolate bar melted in his pocket near a radar set?|Microwave oven;Microwave|2
+General|Inventions|Which Scottish engineer gave the first public demonstration of television, in 1926?|John Logie Baird;Logie Baird;Baird|3
+General|Games|What is the most expensive property on a standard Monopoly board?|Mayfair;Boardwalk|2
+General|Games|How many squares are on a chessboard?|64;sixty-four|1
+General|Games|What do the opposite faces of a standard die always add up to?|7;seven|2
+General|Games|In poker, what is the highest possible hand?|Royal flush|1
+General|Landmarks|What is the official name of the tower that holds the bell Big Ben?|Elizabeth Tower|2
+General|Landmarks|The Statue of Liberty was a gift from which country?|France|1
+General|Landmarks|In which Swiss city is the Red Cross headquartered?|Geneva|2
+General|Saints|Who is the patron saint of Wales?|David;St David;Saint David|2
+General|Calendar|In which month is the summer solstice in the Southern Hemisphere?|December|2
+General|Calendar|Which wedding anniversary is the diamond one?|60;60th;sixtieth;sixty|2
+General|Zodiac|Which zodiac sign is represented by a pair of scales?|Libra|1
+General|Codes|In the NATO phonetic alphabet, what word stands for the letter X?|X-ray;Xray|1
+General|Codes|In Morse code, which letter is a single dot?|!E|3
+General|Aviation|What colour is an aircraft's so-called black box?|Orange|2
+General|Cloning|What was the name of the first mammal cloned from an adult cell, a sheep?|Dolly;Dolly the sheep|1
+General|Numbers|What is 90 in Roman numerals?|!XC|1
+General|Numbers|How many sides does a dodecagon have?|12;twelve|2
+General|Sea lore|What is the name of the ghost ship doomed to sail forever?|Flying Dutchman;The Flying Dutchman|2
+General|Sea lore|How many feet are in a fathom?|6;six|2
+General|Space|What was the name of the first dog to orbit the Earth?|Laika|2
+Geography|Capitals|What is the capital of Australia?|Canberra|1
+Geography|Capitals|What is the capital of Canada?|Ottawa|1
+Geography|Capitals|What is the capital of New Zealand?|Wellington|1
+Geography|Capitals|What is the capital of Turkey?|Ankara|2
+Geography|Capitals|What is the capital of Morocco?|Rabat|2
+Geography|Capitals|Ulaanbaatar is the capital of which country?|Mongolia|2
+Geography|Capitals|What is the capital of Kazakhstan?|Astana;Nur-Sultan|3
+Geography|Rivers|Which river flows through Baghdad?|Tigris|2
+Geography|Rivers|Which river flows through Vienna, Budapest and Belgrade?|Danube|2
+Geography|Rivers|Which river forms much of the border between the US and Mexico?|Rio Grande;Rio Bravo|2
+Geography|Rivers|What is the longest river in Europe?|Volga|3
+Geography|Mountains|What is the highest mountain in Africa?|Kilimanjaro;Mount Kilimanjaro|1
+Geography|Mountains|What is the highest mountain in South America?|Aconcagua|3
+Geography|Mountains|K2 is in which mountain range?|Karakoram|3
+Geography|Islands|What is the world's largest island?|Greenland|1
+Geography|Islands|Which island country is the only wild home of lemurs?|Madagascar|1
+Geography|Islands|Tenerife belongs to which island group?|Canary Islands;Canaries|2
+Geography|Deserts|The Atacama Desert lies mostly in which country?|Chile|2
+Geography|Lakes|What is the largest of North America's Great Lakes?|Superior;Lake Superior|2
+Geography|Lakes|Lake Titicaca lies on the border of Peru and which country?|Bolivia|2
+Geography|Borders|Which country is completely surrounded by South Africa?|Lesotho|3
+Geography|Borders|Which country shares the island of Hispaniola with Haiti?|Dominican Republic|2
+Geography|Borders|Which small country lies between Austria and Switzerland?|Liechtenstein|3
+Geography|Cities|Which city was called Constantinople until 1930?|Istanbul|1
+Geography|Cities|Which US city is nicknamed the Windy City?|Chicago|1
+Geography|Seas|Which strait separates Spain from Morocco?|Gibraltar;Strait of Gibraltar|1
+Geography|Seas|Which canal links the Mediterranean and the Red Sea?|Suez;Suez Canal|1
+Geography|Seas|Which sea lies between Italy and the Balkans?|Adriatic;Adriatic Sea|2
+Geography|Volcanoes|Which volcano buried Pompeii in 79 AD?|Vesuvius;Mount Vesuvius|1
+Geography|Countries|Which African country was formerly called Abyssinia?|Ethiopia|2
+Geography|Pirate havens|Which Jamaican pirate haven was wrecked by an earthquake in 1692?|Port Royal|3
+Science|Elements|Which element, atomic number 1, is the lightest?|Hydrogen|1
+Science|Elements|What is the chemical symbol for potassium?|!K|2
+Science|Elements|Which element has atomic number 6?|Carbon|2
+Science|Elements|Which element has the chemical symbol W?|Tungsten;Wolfram|3
+Science|Elements|Which noble gas glows orange-red in advertising signs?|Neon|1
+Science|Chemistry|What is the chemical name for table salt?|Sodium chloride;NaCl|1
+Science|Chemistry|Which gas do plants take from the air for photosynthesis?|!Carbon dioxide;CO2|1
+Science|Chemistry|What is the most abundant gas in Earth's atmosphere?|Nitrogen|2
+Science|Body|What is the longest bone in the human body?|Femur;Thigh bone;Thighbone|1
+Science|Body|How many chambers does the human heart have?|4;four|1
+Science|Body|Which organ produces insulin?|Pancreas|2
+Science|Body|Which blood type is known as the universal donor?|O negative;O neg;Type O negative|2
+Science|Body|What is the smallest bone in the human body, found in the ear?|Stapes;Stirrup|3
+Science|Medicine|Which scientist discovered penicillin in 1928?|Alexander Fleming;Fleming|2
+Science|Physics|Who set out the three laws of motion in 1687?|Isaac Newton;Newton|1
+Science|Physics|What is the SI unit of electrical resistance?|Ohm;Ohms|2
+Science|Physics|What is the unit of frequency equal to one cycle per second?|Hertz;Hz|2
+Science|Physics|Which colour of visible light has the longest wavelength?|Red|2
+Science|Space|Who was the first person in space?|Yuri Gagarin;Gagarin|1
+Science|Space|Which planet spins on its side, tilted about 98 degrees?|Uranus|2
+Science|Space|What is the hottest planet in the solar system?|Venus|2
+Science|Space|What is the nearest large spiral galaxy to the Milky Way?|Andromeda|2
+Science|Space|What is the largest volcano in the solar system?|Olympus Mons|3
+Science|Space|Which was the first space shuttle to fly into space, in 1981?|Columbia|3
+Science|Earth|What was the supercontinent that existed about 300 million years ago?|Pangaea;Pangea|1
+Science|Earth|Which layer of the Earth lies between the crust and the core?|Mantle|1
+Science|Earth|Which scale ranks the hardness of minerals from 1 to 10?|Mohs;Mohs scale|2
+Science|Biology|Which part of a cell is often called its powerhouse?|Mitochondria;Mitochondrion|1
+Science|Biology|What does DNA stand for?|Deoxyribonucleic acid;Deoxyribonucleic|2
+Science|Computing|Who invented the World Wide Web in 1989?|Tim Berners-Lee;Berners-Lee;Berners Lee|2
+Science|Navigation|Which instrument measures a star's angle above the horizon?|Sextant;Octant|2
+Science|Navigation|What did John Harrison invent to solve the longitude problem?|Marine chronometer;Chronometer;Sea clock|3
+History|Rome|Who was the first Roman emperor?|Augustus;Octavian;Caesar Augustus|2
+History|Ancient world|Which Carthaginian general crossed the Alps with elephants?|Hannibal;Hannibal Barca|2
+History|Ancient world|Which city-state's King Leonidas fought at Thermopylae?|Sparta|2
+History|Egypt|Whose tomb did Howard Carter open in 1922?|Tutankhamun;Tutankhamen;King Tut|1
+History|Egypt|Which stone was the key to reading Egyptian hieroglyphs?|Rosetta Stone;Rosetta|1
+History|Middle Ages|In what year was the Battle of Hastings?|1066|1
+History|Middle Ages|Which English king agreed to the Magna Carta in 1215?|John;King John|2
+History|Middle Ages|What name is given to the plague that killed about a third of Europe in the 1340s?|Black Death;Bubonic plague|1
+History|Exploration|Which Portuguese explorer reached India by sea in 1498?|Vasco da Gama;da Gama|2
+History|Exploration|Who led the first expedition to reach the South Pole, in 1911?|Roald Amundsen;Amundsen|2
+History|Exploration|What was Captain Cook's ship on his first voyage?|Endeavour;HMS Endeavour;Endeavor|3
+History|Revolutions|In what year was the Bastille stormed?|1789|2
+History|Revolutions|Who led the Bolsheviks in the 1917 Russian Revolution?|Vladimir Lenin;Lenin|1
+History|Cold War|In what year did the Berlin Wall fall?|1989|1
+History|Cold War|What was the first artificial satellite, launched in 1957?|Sputnik;Sputnik 1|1
+History|World War II|What was the code name for the Allied invasion of Normandy?|Overlord;Operation Overlord|2
+History|World War II|Which battle of 1942 to 1943 on the Volga turned the war in the east?|Stalingrad;Battle of Stalingrad|2
+History|Leaders|Who was the first woman to be UK prime minister?|Margaret Thatcher;Thatcher|1
+History|Leaders|Which US president resigned over Watergate?|Richard Nixon;Nixon|1
+History|Firsts|Which country first gave all women the vote in national elections, in 1893?|New Zealand|3
+History|Empires|Who founded the Mongol Empire?|Genghis Khan;Chinggis Khan;Temujin|1
+History|Empires|What was the capital of the Byzantine Empire?|Constantinople;Byzantium|2
+History|Empires|Which people built the city of Tenochtitlan?|Aztecs;Aztec;Mexica|2
+History|Empires|Which Inca citadel sits high above the Urubamba valley in Peru?|Machu Picchu|2
+History|America|In what year was the US Declaration of Independence adopted?|1776|1
+History|Pirates|Edward Teach was better known by what name?|Blackbeard|1
+History|Pirates|Which Scottish captain was hanged in 1701 and said to have buried treasure?|William Kidd;Captain Kidd;Kidd|2
+History|Pirates|Which pirate sailed with Calico Jack and Mary Read?|Anne Bonny;Bonny|2
+History|Pirates|What was the name of Blackbeard's flagship?|Queen Anne's Revenge;Queen Annes Revenge|3
+History|Pirates|Which Welsh pirate, nicknamed Black Bart, took over 400 ships?|Bartholomew Roberts;Roberts;John Roberts|3
+History|Pirates|Which woman commanded the Red Flag Fleet of Chinese pirates in the early 1800s?|Ching Shih;Zheng Yi Sao;Cheng I Sao;Zheng Shi|3
+History|Buccaneers|Which Welsh buccaneer sacked Panama in 1671?|Henry Morgan;Morgan;Captain Morgan|2
+History|Naval|At which 1805 battle was Admiral Nelson killed?|Trafalgar;Battle of Trafalgar|1
+History|Naval|Which Spanish fleet sailed against England in 1588?|Armada;Spanish Armada|1
+History|Naval|What was Nelson's flagship at Trafalgar?|HMS Victory;Victory|2
+History|Naval|What is the nickname of the frigate USS Constitution?|Old Ironsides|3
+History|Naval|Which 1571 battle was the last great clash of oared galleys?|Lepanto;Battle of Lepanto|3
+History|Shipwrecks|In what year did the Titanic sink?|1912|1
+Movies & TV|Classics|Which 1942 film features the line Here's looking at you, kid?|Casablanca|2
+Movies & TV|Classics|Which Hitchcock film features the Bates Motel?|Psycho|2
+Movies & TV|Classics|Rosebud is the last word spoken in which 1941 film?|Citizen Kane|2
+Movies & TV|Classics|Which 1939 film introduced the song Over the Rainbow?|The Wizard of Oz;Wizard of Oz|1
+Movies & TV|Quotes|Houston, we have a problem is a line from which 1995 film?|Apollo 13|1
+Movies & TV|Directors|Who directed Pulp Fiction?|Quentin Tarantino;Tarantino|1
+Movies & TV|Directors|Who directed Inception and Oppenheimer?|Christopher Nolan;Nolan|1
+Movies & TV|Oscars|Which 1997 film won 11 Oscars, tying the record?|Titanic|1
+Movies & TV|Oscars|Which 2019 film was the first not in English to win Best Picture?|Parasite|2
+Movies & TV|Oscars|Which actor is the only man to win three Best Actor Oscars?|Daniel Day-Lewis;Day-Lewis|3
+Movies & TV|Animation|Which Japanese studio made Spirited Away?|Studio Ghibli;Ghibli|2
+Movies & TV|Animation|What kind of fish is Dory in Finding Nemo?|Blue tang;Regal tang;Tang|2
+Movies & TV|Animation|What is the name of the rat who cooks in Ratatouille?|Remy|2
+Movies & TV|TV|In Breaking Bad, what alias does Walter White use?|Heisenberg|1
+Movies & TV|TV|What is the continent where most of Game of Thrones is set?|Westeros|1
+Movies & TV|TV|In Friends, what is Chandler's surname?|Bing|1
+Movies & TV|TV|Which Netflix series is set in Hawkins, Indiana?|Stranger Things|1
+Movies & TV|TV|What paper company is The Office (US) set at?|Dunder Mifflin|2
+Movies & TV|TV|What is the name of the bartender in The Simpsons?|Moe;Moe Szyslak|2
+Movies & TV|TV|In The Sopranos, what is the name of Tony's strip club?|Bada Bing;The Bada Bing|3
+Movies & TV|Sci-fi|What is the name of Han Solo's ship?|Millennium Falcon;Falcon|1
+Movies & TV|Sci-fi|What is the name of the computer in 2001: A Space Odyssey?|HAL 9000;HAL|2
+Movies & TV|Sci-fi|In Blade Runner, what are the bioengineered humans called?|Replicants;Replicant|3
+Movies & TV|Heroes|What is the name of Black Panther's home nation?|Wakanda|1
+Movies & TV|Heroes|What is the first name of Batman's butler?|Alfred|1
+Movies & TV|Bond|Who was the first actor to play James Bond in the official film series?|Sean Connery;Connery|2
+Movies & TV|Bond|Who wrote the James Bond novels?|Ian Fleming;Fleming|2
+Movies & TV|Horror|What is the name of the hotel in The Shining?|Overlook;Overlook Hotel;The Overlook|3
+Movies & TV|Fantasy|What is the full first name of Frodo's loyal gardener?|Samwise;Samwise Gamgee|2
+Movies & TV|Pirates|What is the name of Captain Jack Sparrow's ship?|Black Pearl;The Black Pearl|1
+Movies & TV|Pirates|In which 1935 film did Errol Flynn play a doctor turned pirate?|Captain Blood|3
+Music|Rock|Kurt Cobain fronted which band?|Nirvana|1
+Music|Rock|Which band released The Dark Side of the Moon?|Pink Floyd|2
+Music|Rock|Which band's 1977 album Rumours is one of the best-selling ever?|Fleetwood Mac|2
+Music|Rock|Which Beatles album shows the band walking across a zebra crossing?|Abbey Road|2
+Music|Pop|Which group won Eurovision 1974 with Waterloo?|ABBA|1
+Music|Pop|Who released Thriller, the best-selling album of all time?|Michael Jackson;Jackson|1
+Music|Pop|Who sang Rolling in the Deep?|Adele|1
+Music|Stage names|Which rapper was born Marshall Mathers?|Eminem;Slim Shady|1
+Music|Stage names|Which singer was born Stefani Germanotta?|Lady Gaga;Gaga|2
+Music|Stage names|Which singer was born Reginald Dwight?|Elton John|2
+Music|Stage names|What is Ringo Starr's real first name?|Richard|3
+Music|Legends|What was Elvis Presley's Memphis mansion called?|Graceland|2
+Music|Legends|Which jazz trumpeter was nicknamed Satchmo?|Louis Armstrong;Armstrong|2
+Music|Classical|Which composer wrote his Ninth Symphony while almost completely deaf?|Ludwig van Beethoven;Beethoven|1
+Music|Classical|Who composed The Four Seasons?|Antonio Vivaldi;Vivaldi|2
+Music|Classical|Who composed The Magic Flute?|Wolfgang Amadeus Mozart;Mozart|2
+Music|Classical|Which Russian composer wrote The Nutcracker?|Pyotr Tchaikovsky;Tchaikovsky;Tchaikovski|2
+Music|Classical|Who composed Bolero?|Maurice Ravel;Ravel|3
+Music|Instruments|Which brass instrument uses a slide instead of valves?|Trombone|1
+Music|Instruments|How many strings does a standard violin have?|4;four|2
+Music|Instruments|How many keys does a standard modern piano have?|88;eighty-eight|3
+Music|Theory|How many lines are on a musical staff?|5;five|2
+Music|Theory|Which Italian word tells a musician to play loudly?|Forte|2
+Music|Musicals|Which Lin-Manuel Miranda musical is about a US founding father?|Hamilton|1
+Music|Musicals|Which musical features the song Memory?|Cats|2
+Music|Records|Which Bing Crosby song is the best-selling single of all time?|White Christmas|2
+Music|Genres|Which genre, made famous by Bob Marley, began in Jamaica in the late 1960s?|Reggae|1
+Music|Genres|Which US city is called the birthplace of jazz?|New Orleans|1
+Music|Festivals|In what year was the original Woodstock festival?|1969|2
+Music|Festivals|Which guitarist played The Star-Spangled Banner at Woodstock?|Jimi Hendrix;Hendrix|3
+Music|Shanties|In the old sea shanty, what shall we do with the what sailor?|Drunken;Drunken sailor;The drunken sailor|1
+Music|Shanties|Which whaling song did Nathan Evans turn into a viral hit in 2021?|Wellerman;Soon May the Wellerman Come|3
+Sports|Football|Which club has won the most European Cup and Champions League titles?|Real Madrid|1
+Sports|Football|Which country has won the most men's World Cups?|Brazil|1
+Sports|Football|Who scored the Hand of God goal in 1986?|Diego Maradona;Maradona|1
+Sports|Football|Which player has won the most Ballon d'Or awards?|Lionel Messi;Messi|1
+Sports|Football|Which country won the 2010 FIFA World Cup?|Spain|2
+Sports|Football|Which English club is nicknamed The Toffees?|Everton|3
+Sports|Tennis|On what surface is the French Open played?|Clay|1
+Sports|Tennis|Who has won the most men's Grand Slam singles titles?|Novak Djokovic;Djokovic|2
+Sports|Tennis|Who won the Wimbledon women's singles a record nine times?|Martina Navratilova;Navratilova|3
+Sports|Golf|Which golf major is played every year at Augusta National?|The Masters;Masters|2
+Sports|Golf|What is a score of three under par on one hole called?|Albatross;Double eagle|3
+Sports|Basketball|With which team did Michael Jordan win all six of his NBA titles?|Chicago Bulls;Bulls|1
+Sports|Basketball|Who passed Kareem Abdul-Jabbar in 2023 to become the NBA's all-time top scorer?|LeBron James;LeBron|2
+Sports|Baseball|Which baseball legend was nicknamed the Sultan of Swat?|Babe Ruth;Ruth|2
+Sports|Baseball|What is a game called in which a pitcher allows no batter to reach base at all?|Perfect game|3
+Sports|American football|Which quarterback has won the most Super Bowls?|Tom Brady;Brady|1
+Sports|Olympics|Which city hosted the 2016 Summer Olympics?|Rio de Janeiro;Rio|1
+Sports|Olympics|Who has won the most Olympic gold medals of any athlete?|Michael Phelps;Phelps|1
+Sports|Olympics|In which French town were the first Winter Olympics held, in 1924?|Chamonix|3
+Sports|Athletics|Who set the 100 metres world record of 9.58 seconds in 2009?|Usain Bolt;Bolt|1
+Sports|Cricket|What trophy do England and Australia contest in Test cricket?|The Ashes;Ashes|2
+Sports|Cricket|How many balls are bowled in a standard over?|6;six|2
+Sports|Motorsport|Which driver shares the record of seven F1 world titles with Michael Schumacher?|Lewis Hamilton;Hamilton|2
+Sports|Motorsport|Which French town hosts the famous 24-hour sports car race?|Le Mans|2
+Sports|Rugby|Which country's rugby team performs the haka?|New Zealand|1
+Sports|Boxing|What was Muhammad Ali's birth name?|Cassius Clay;Cassius Marcellus Clay|2
+Sports|Darts|What is the highest score possible with three darts?|180|2
+Sports|Ice hockey|Which player is known as The Great One?|Wayne Gretzky;Gretzky|2
+Sports|Sailing|What is the oldest trophy in international sport, raced for by yachts?|America's Cup;Americas Cup|2
+Sports|Cycling|What pattern is the jersey of the best climber in the Tour de France?|Polka dot;Polka dots;Polka-dot|3
+Sports|Snooker|What is the maximum break in snooker without a free ball?|147|3
+Food & drink|Cheese|Which Italian cheese goes on a classic Margherita pizza?|Mozzarella|1
+Food & drink|Cheese|Which country does Manchego cheese come from?|Spain|2
+Food & drink|Cheese|Roquefort is made from which animal's milk?|Sheep;Ewe;Ewes|3
+Food & drink|Spices|What is the most expensive spice by weight?|Saffron|1
+Food & drink|Spices|Which spice gives most curries their yellow colour?|Turmeric|2
+Food & drink|Spirits|Which spirit gets its flavour from juniper berries?|Gin|1
+Food & drink|Spirits|Which spirit is distilled from sugar cane or molasses?|Rum|1
+Food & drink|Spirits|What grain is sake brewed from?|Rice|1
+Food & drink|Spirits|Which smoky Mexican agave spirit is a cousin of tequila?|Mezcal;Mescal|3
+Food & drink|Cocktails|Which cocktail mixes rum, mint, lime, sugar and soda?|Mojito|1
+Food & drink|Cocktails|Which spirit is in a Moscow Mule?|Vodka|2
+Food & drink|At sea|What was the Royal Navy's ration of watered-down rum called?|Grog|2
+Food & drink|At sea|What hard, dry ship's biscuit was a staple on long voyages?|Hardtack;Hard tack;Ship's biscuit;Sea biscuit|2
+Food & drink|Pasta|Which Roman pasta dish is made with egg, pecorino, cured pork and black pepper?|Carbonara|2
+Food & drink|Pasta|Which pasta's name means little tongues?|Linguine|3
+Food & drink|Dishes|What is Hungary's famous paprika stew?|Goulash;Gulyas|1
+Food & drink|Dishes|Which Spanish rice dish is named after the pan it is cooked in?|Paella|1
+Food & drink|Dishes|What is the Japanese dish of battered, deep-fried seafood and vegetables?|Tempura|2
+Food & drink|Dishes|Which cold Spanish soup is made from raw tomatoes and peppers?|Gazpacho|2
+Food & drink|Sauces|Which green sauce is made from basil, pine nuts, garlic and parmesan?|Pesto|1
+Food & drink|Sauces|Which egg yolk and butter sauce goes on eggs Benedict?|Hollandaise|2
+Food & drink|Pastry|Which layered French pastry's name means a thousand sheets?|Mille-feuille;Millefeuille;Napoleon|3
+Food & drink|Fruit|Which spiky fruit is so smelly it is banned on Singapore's trains?|Durian|2
+Food & drink|Fruit|Which fruit is a cross between a pomelo and an orange?|Grapefruit|3
+Food & drink|Vegetables|Which vegetable is the base of baba ganoush?|Aubergine;Eggplant|2
+Food & drink|Nuts|Which nut is ground to make marzipan?|Almond;Almonds|2
+Food & drink|Coffee|Which country produces the most coffee?|Brazil|2
+Food & drink|Coffee|What is an espresso marked with a small spoon of foamed milk called?|Macchiato|2
+Food & drink|Tea|Which tea is flavoured with oil of bergamot?|Earl Grey|2
+Food & drink|Wine|Which grape is used for most red Burgundy?|Pinot Noir|3
+Food & drink|Beer|Which Czech city gave its name to pilsner?|Plzen;Pilsen|3
+Nature|Mammals|What is the only mammal capable of true flight?|Bat;Bats|1
+Nature|Mammals|What is the fastest land animal?|Cheetah|1
+Nature|Mammals|What is the name for an animal that eats only plants?|Herbivore|1
+Nature|Mammals|Which land animal has the longest pregnancy, about 22 months?|Elephant;African elephant|2
+Nature|Mammals|Which animal lives in a sett?|Badger;Badgers|2
+Nature|Mammals|What is a group of kangaroos called?|Mob|3
+Nature|Big cats|What is the largest species of big cat?|Tiger;Siberian tiger;Amur tiger|1
+Nature|Primates|What is the largest living primate?|Gorilla;Eastern gorilla|1
+Nature|Primates|Which great ape's name means person of the forest?|Orangutan;Orang-utan|2
+Nature|Birds|What is the largest living bird?|Ostrich|1
+Nature|Birds|Which flightless bird is a national symbol of New Zealand?|Kiwi|1
+Nature|Birds|Which seabird has the largest wingspan of any living bird?|Wandering albatross;Albatross|2
+Nature|Birds|Which bird is the fastest animal on Earth in a dive?|Peregrine falcon;Peregrine|2
+Nature|Reptiles|What is the largest living lizard?|Komodo dragon;Komodo|1
+Nature|Reptiles|Which snake is the longest in the world?|Reticulated python;Python|3
+Nature|Amphibians|Which salamander that can regrow its limbs is nicknamed the Mexican walking fish?|Axolotl|2
+Nature|Insects|Which insect spreads malaria?|Mosquito;Mosquitoes;Anopheles|1
+Nature|Insects|What is the only plant monarch caterpillars eat?|Milkweed|3
+Nature|Sea life|What is the largest fish in the sea?|Whale shark|2
+Nature|Sea life|What is a baby whale called?|Calf|2
+Nature|Sea life|How many hearts does an octopus have?|3;three|2
+Nature|Sea life|Which shark is named for its stripes?|Tiger shark;Tiger|2
+Nature|Sea life|Which marine mammal floats on its back and uses rocks to crack open shellfish?|Sea otter;Otter|2
+Nature|Sea life|Which tiny animals build coral reefs?|Coral polyps;Polyps;Polyp|3
+Nature|Sea life|Which animal has the largest eyes of any creature on Earth?|Colossal squid;Giant squid;Squid|3
+Nature|Plants|Which plant makes up almost all of a giant panda's diet?|Bamboo|1
+Nature|Plants|What is the tallest species of tree in the world?|Coast redwood;Redwood;Sequoia|2
+Nature|Plants|What is the world's largest single flower, which smells of rotting meat?|Rafflesia;Corpse flower;Rafflesia arnoldii|3
+Nature|Fungi|What is the name of a fungus's underground network of threads?|Mycelium|3
+Nature|Weather|What is a hurricane called in the northwest Pacific?|Typhoon|2
+Art & books|Painting|Who painted The Starry Night?|Vincent van Gogh;Van Gogh|1
+Art & books|Painting|Who painted the ceiling of the Sistine Chapel?|Michelangelo|1
+Art & books|Painting|Which artist made famous prints of Campbell's soup cans?|Andy Warhol;Warhol|1
+Art & books|Painting|Which Mexican artist is known for her self-portraits and joined eyebrows?|Frida Kahlo;Kahlo|1
+Art & books|Painting|Which Spanish artist co-founded Cubism?|Pablo Picasso;Picasso|2
+Art & books|Painting|Which Norwegian painted The Scream?|Edvard Munch;Munch|2
+Art & books|Painting|Who painted Girl with a Pearl Earring?|Johannes Vermeer;Vermeer|2
+Art & books|Painting|Which Dutch master painted The Night Watch?|Rembrandt;Rembrandt van Rijn|2
+Art & books|Painting|Which Impressionist painted water lilies in his garden at Giverny?|Claude Monet;Monet|2
+Art & books|Sculpture|Who sculpted The Thinker?|Auguste Rodin;Rodin|2
+Art & books|Museums|Which museum is home to the Mona Lisa?|The Louvre;Louvre|1
+Art & books|Architecture|Which architect designed the Sagrada Familia?|Antoni Gaudi;Gaudi|2
+Art & books|Novels|Who wrote Pride and Prejudice?|Jane Austen;Austen|1
+Art & books|Novels|In Nineteen Eighty-Four, what is the name of the Party's all-seeing leader?|Big Brother|2
+Art & books|Novels|Who wrote Frankenstein?|Mary Shelley;Shelley|2
+Art & books|Novels|Who wrote One Hundred Years of Solitude?|Gabriel Garcia Marquez;Garcia Marquez;Marquez|3
+Art & books|Novels|Which Russian author wrote Crime and Punishment?|Fyodor Dostoevsky;Dostoevsky;Dostoyevsky|3
+Art & books|Novels|Who narrates The Great Gatsby?|Nick Carraway;Nick;Carraway|3
+Art & books|Sea tales|In Treasure Island, what is the name of the one-legged ship's cook?|Long John Silver;John Silver;Silver|1
+Art & books|Sea tales|In Peter Pan, what animal swallowed Captain Hook's hand?|Crocodile;Croc|1
+Art & books|Sea tales|Who wrote Treasure Island?|Robert Louis Stevenson;Stevenson|2
+Art & books|Sea tales|Which novel begins Call me Ishmael?|Moby-Dick;Moby Dick|2
+Art & books|Sea tales|Who is the captain of the Pequod in Moby-Dick?|Ahab;Captain Ahab|2
+Art & books|Poetry|Who wrote the poem The Raven?|Edgar Allan Poe;Poe|2
+Art & books|Poetry|In which Coleridge poem does a sailor shoot an albatross?|The Rime of the Ancient Mariner;Rime of the Ancient Mariner;Ancient Mariner|3
+Art & books|Plays|In which play does a prince ask To be, or not to be?|Hamlet|1
+Art & books|Plays|Which Shakespeare play opens with a shipwreck conjured by Prospero?|The Tempest;Tempest|2
+Art & books|Plays|Who wrote Waiting for Godot?|Samuel Beckett;Beckett|3
+Art & books|Children's books|Who wrote Charlie and the Chocolate Factory?|Roald Dahl;Dahl|1
+Art & books|Children's books|What is the name of the great lion in Narnia?|Aslan|2
+Art & books|Fantasy|What is the Weasley family home called?|The Burrow;Burrow|2
+Art & books|Detectives|What is the name of Agatha Christie's Belgian detective?|Hercule Poirot;Poirot|1
+Art & books|Detectives|What is Sherlock Holmes's street address in London?|221B Baker Street;221B;Baker Street|2
+Art & books|Myth|In Greek myth, who flew too close to the sun?|Icarus|1
+Words|Wordplay|What is a word that reads the same backwards called?|Palindrome|1
+Words|Wordplay|What is a word that sounds like another but means something different, like pair and pear?|Homophone|2
+Words|Wordplay|What is the term for a word that imitates a sound, like buzz?|Onomatopoeia|2
+Words|Wordplay|What is the term for deliberate, over-the-top exaggeration?|Hyperbole|2
+Words|Wordplay|What is the small dot over a lowercase i called?|Tittle|3
+Words|Groups|What is a group of owls called?|Parliament|2
+Words|Groups|What is a group of crows called?|Murder|2
+Words|Phobias|What is the fear of enclosed spaces called?|Claustrophobia|1
+Words|Phobias|What is the fear of heights called?|Acrophobia|3
+Words|Grammar|Which punctuation mark shares its name with part of the large intestine?|Colon|1
+Words|Grammar|What is the traditional plural of cactus?|Cacti|2
+Words|Grammar|What literary device gives human qualities to things that are not human?|Personification|2
+Words|Languages|What is the official language of Brazil?|Portuguese|1
+Words|Languages|Which alphabet is used to write Russian?|Cyrillic|2
+Words|Latin|What does carpe diem mean?|Seize the day;Seize the moment;Pluck the day|1
+Words|Latin|What does caveat emptor warn?|Buyer beware;Let the buyer beware;Beware the buyer|2
+Words|Acronyms|What does RSVP ask you to do?|Reply;Respond;Please reply;Repondez s'il vous plait|2
+Words|Acronyms|What does the L in LASER stand for?|Light|2
+Words|Acronyms|What does the S in NASA stand for?|Space|2
+Words|Origins|From which language does kindergarten come?|German|1
+Words|Origins|Which earl gave his name to a snack of bread and filling?|Sandwich;Earl of Sandwich|1
+Words|Origins|From which language do the words algebra and alcohol come?|Arabic|2
+Words|Origins|The word robot comes from which language?|Czech|3
+Words|Origins|Which word for a pirate comes from a wooden frame for smoking meat?|Buccaneer|3
+Words|Opposites|What is the opposite of nocturnal?|Diurnal|2
+Words|Letters|Which is the only letter that appears in no US state name?|!Q|3
+Words|Nautical|What is the right side of a ship called, facing forward?|Starboard|1
+Words|Nautical|What unit of speed is one nautical mile per hour?|Knot|1
+Words|Nautical|What is the pirate flag with a skull and crossbones called?|Jolly Roger|1
+Words|Nautical|What is the spar that sticks forward from a ship's bow?|Bowsprit|2
+Words|Nautical|What is the timber spine along the bottom of a hull called?|Keel|2
+Words|Nautical|Which word for the back of a ship also means strict?|Stern|2
+General|Brands|Which car maker's logo shows four interlocking rings?|Audi|1
+General|Brands|Which fast-food chain was founded by Colonel Harland Sanders?|KFC;Kentucky Fried Chicken|1
+General|Brands|What did the 3M company's name originally stand for?|Minnesota Mining and Manufacturing|3
+General|Inventions|Who is credited with inventing the telephone in 1876?|Alexander Graham Bell;Graham Bell;Bell|1
+General|Inventions|Which Swedish chemist invented dynamite and founded a set of prizes?|Alfred Nobel;Nobel|1
+General|Inventions|What did Laszlo Biro invent?|Ballpoint pen;Ballpoint;Biro;Ballpoint pen|2
+General|Inventions|Which fastener's name comes from the French words for velvet and hook?|Velcro|3
+General|Landmarks|In which Italian city is the famous leaning tower?|Pisa|1
+General|Landmarks|Which ancient wonder was a lighthouse on an island off Egypt?|Lighthouse of Alexandria;Pharos;Pharos of Alexandria;Alexandria|2
+General|Landmarks|Which monument in India did Shah Jahan build for his wife?|Taj Mahal|1
+General|Landmarks|Mount Rushmore shows the faces of how many US presidents?|4;four|2
+General|Calendar|Which month was named after Julius Caesar?|July|2
+General|Calendar|In the Chinese zodiac, which animal follows the rat?|Ox|3
+General|Numbers|What is the only even prime number?|2;two|2
+General|Codes|Which distress call spoken over radio comes from the French for help me?|Mayday|2
+General|Codes|In the NATO phonetic alphabet, what word stands for the letter Q?|Quebec|2
+General|Money|Whose portrait is on the US one-dollar bill?|George Washington;Washington|1
+General|Money|What is the currency of Japan?|Yen|1
+General|Money|What is the currency of Poland?|Zloty|3
+General|Royalty|Which royal house has ruled the UK since 1917?|Windsor;House of Windsor|2
+General|Sea lore|Sailors crossing which line traditionally face an initiation by King Neptune?|Equator;The line|2
+General|Sea lore|What is the giant sea monster of Norse legend said to drag ships under?|Kraken|1
+General|Sea lore|What is a ship's kitchen called?|Galley|1
+General|Games|How many pieces does each player start with in chess?|16;sixteen|2
+General|Games|In Scrabble, how many points is the letter Z worth?|10;ten|2
+General|Games|Which board game features Colonel Mustard and Professor Plum?|Cluedo;Clue|1
+General|Games|How many dominoes are in a standard double-six set?|28;twenty-eight|3
+General|Flags|What colour is the cross on Switzerland's flag?|White|2
+General|Flags|How many stars are on the flag of the United States?|50;fifty|2
+General|Fashion|Which French designer created the little black dress and No. 5 perfume?|Coco Chanel;Chanel|2
+Geography|Capitals|What is the capital of Egypt?|Cairo|1
+Geography|Capitals|What is the capital of Argentina?|Buenos Aires|1
+Geography|Capitals|What is the capital of Norway?|Oslo|1
+Geography|Capitals|What is the capital of Brazil?|Brasilia|2
+Geography|Capitals|What is the capital of Switzerland?|Bern;Berne|2
+Geography|Capitals|What is the capital of Vietnam?|Hanoi|2
+Geography|Capitals|What is the capital of Nigeria?|Abuja|3
+Geography|Rivers|Which river flows through Paris?|Seine|1
+Geography|Rivers|Which river carries more water than any other in the world?|Amazon|1
+Geography|Rivers|What is the longest river in Asia?|Yangtze;Chang Jiang;Yangtse|2
+Geography|Rivers|Which river plunges over Victoria Falls?|Zambezi;Zambesi|3
+Geography|Mountains|In which country is Mount Fuji?|Japan|1
+Geography|Mountains|Which mountain range is the traditional border between Europe and Asia?|Urals;Ural Mountains;Ural|2
+Geography|Mountains|What is the highest mountain in the Alps?|Mont Blanc;Monte Bianco|2
+Geography|Islands|In which ocean are the Maldives?|Indian;Indian Ocean|1
+Geography|Islands|What is the largest island in the Mediterranean?|Sicily|2
+Geography|Islands|To which country do the Azores belong?|Portugal|2
+Geography|Islands|Which country owns the Galapagos Islands?|Ecuador|2
+Geography|Deserts|What is the largest hot desert in the world?|Sahara|1
+Geography|Countries|Which country has the largest population?|India|2
+Geography|Countries|What is the largest country in Africa by area?|Algeria|2
+Geography|Countries|Counting its overseas territories, which country has the most time zones?|France|3
+Geography|Cities|Which city is nicknamed the Big Apple?|New York;New York City;NYC|1
+Geography|Cities|Which Italian city is built on more than 100 small islands in a lagoon?|Venice|1
+Geography|Cities|In which city is the Brandenburg Gate?|Berlin|1
+Geography|Cities|Which French city is the official seat of the European Parliament?|Strasbourg|3
+Geography|Seas|Which sea is so salty that people float in it with ease?|Dead Sea|1
+Geography|Seas|What is the deepest known part of the world's oceans?|Mariana Trench;Marianas Trench;Challenger Deep|2
+Geography|Seas|Which strait separates Asia from North America?|Bering Strait;Bering|2
+Geography|Seas|Which cape at the southern tip of South America was dreaded by sailors?|Cape Horn;Horn|2
+Geography|Volcanoes|Which Icelandic volcano grounded flights across Europe in 2010?|Eyjafjallajokull|3
+Science|Elements|Which metal is liquid at room temperature?|Mercury|1
+Science|Elements|Which gas makes up about 21 percent of the air?|Oxygen|1
+Science|Elements|What is the chemical symbol for gold?|!Au|2
+Science|Elements|What is the chemical symbol for iron?|!Fe|2
+Science|Elements|Which radioactive element did Marie Curie name after her homeland?|Polonium|3
+Science|Elements|What is the lightest metal?|Lithium|3
+Science|Chemistry|What is frozen carbon dioxide commonly called?|Dry ice|1
+Science|Chemistry|What is the pH of pure water?|7;seven|2
+Science|Chemistry|What is the common name for nitrous oxide?|Laughing gas|2
+Science|Body|What is the largest organ of the human body?|Skin|1
+Science|Body|Which vitamin does the skin make in sunlight?|Vitamin D;D|1
+Science|Body|How many bones are in the adult human body?|206|2
+Science|Body|Which coloured part of the eye controls how much light gets in?|Iris|2
+Science|Body|What is the hardest substance in the human body?|Tooth enamel;Enamel|2
+Science|Body|Which molecule in red blood cells carries oxygen?|Haemoglobin;Hemoglobin|2
+Science|Medicine|Who developed the first vaccine, against smallpox, in 1796?|Edward Jenner;Jenner|2
+Science|Physics|Whose famous equation is E equals mc squared?|Albert Einstein;Einstein|1
+Science|Physics|Which subatomic particle has a negative charge?|Electron|1
+Science|Physics|What is the SI unit of force?|Newton;Newtons|2
+Science|Physics|What is the name for the change in pitch of a siren as it passes you?|Doppler effect;Doppler|3
+Science|Space|Which planet has the Great Red Spot?|Jupiter|1
+Science|Space|Which dwarf planet lost its planet status in 2006?|Pluto|1
+Science|Space|Which space telescope, launched in 2021, succeeded Hubble?|James Webb;James Webb Space Telescope;JWST;Webb|2
+Science|Space|Who was the second person to walk on the Moon?|Buzz Aldrin;Aldrin|2
+Science|Space|Which moon of Saturn has a thick atmosphere?|Titan|2
+Science|Space|What is the largest moon in the solar system?|Ganymede|3
+Science|Earth|What type of rock forms from cooled lava or magma?|Igneous|2
+Science|Earth|Which scale, named after a seismologist, was long used to measure earthquakes?|Richter;Richter scale|2
+Science|Biology|What is the process by which plants make food from sunlight?|Photosynthesis|1
+Science|Biology|Which scientist set out natural selection in On the Origin of Species?|Charles Darwin;Darwin|1
+Science|Computing|Who is often called the first computer programmer, for her notes on Babbage's engine?|Ada Lovelace;Lovelace|2
+Science|Weather|Which instrument measures air pressure?|Barometer|2
+History|Ancient world|Which Macedonian king built an empire reaching India before he was 33?|Alexander the Great;Alexander|1
+History|Ancient world|Which is the only one of the Seven Wonders of the Ancient World still standing?|Great Pyramid of Giza;Great Pyramid;Pyramids;Pyramid of Giza;Pyramids of Giza|2
+History|Rome|Julius Caesar was killed on the Ides of which month?|March|1
+History|Rome|Which Roman emperor is said to have fiddled while Rome burned?|Nero|2
+History|Middle Ages|Which French teenager led troops against the English and was burned in 1431?|Joan of Arc;Jeanne d'Arc|1
+History|Middle Ages|Which Norse explorer reached North America around the year 1000?|Leif Erikson;Leif Ericson;Leif Eriksson;Leif|2
+History|Tudors|How many wives did Henry VIII have?|6;six|1
+History|Tudors|Which English queen was known as the Virgin Queen?|Elizabeth I;Elizabeth;Elizabeth the First|1
+History|Exploration|In which year did Columbus first reach the Americas?|1492|1
+History|Exploration|Whose expedition was the first to sail around the world, returning in 1522?|Ferdinand Magellan;Magellan|2
+History|Exploration|Who reached the summit of Everest with Tenzing Norgay in 1953?|Edmund Hillary;Hillary|1
+History|Revolutions|Which ship carried the Pilgrims to America in 1620?|Mayflower;The Mayflower|1
+History|World War I|Whose assassination in Sarajevo in 1914 set off World War I?|Archduke Franz Ferdinand;Franz Ferdinand|2
+History|World War II|What was the German air force called in World War II?|Luftwaffe|2
+History|Cold War|Which 1962 standoff brought the US and the USSR close to nuclear war?|Cuban Missile Crisis|2
+History|Leaders|Which South African leader spent 27 years in prison before becoming president?|Nelson Mandela;Mandela|1
+History|Leaders|Which first emperor of a unified China was buried with the Terracotta Army?|Qin Shi Huang;Qin Shi Huangdi;Shi Huangdi|3
+History|Empires|Which empire was ruled from the city of Cusco?|Inca;Incas;Inca Empire|2
+History|Empires|Which empire was ruled by sultans from Istanbul until 1922?|Ottoman;Ottoman Empire;Ottomans|2
+History|Pirates|Which Bahamas harbour was the heart of the pirate republic in the early 1700s?|Nassau|3
+History|Pirates|Which English privateer captained the first voyage to sail all the way around the world under one commander?|Francis Drake;Drake|2
+History|Naval|Which Tudor warship sank in 1545 and was raised from the Solent in 1982?|Mary Rose|3
+History|Naval|Which ship's crew mutinied against Captain Bligh in 1789?|Bounty;HMS Bounty|2
+History|Shipwrecks|Which Swedish warship sank on its maiden voyage in 1628 and is now a museum?|Vasa;Wasa|3
+Movies & TV|Animation|In The Lion King, what is the name of Simba's father?|Mufasa|1
+Movies & TV|Animation|What kind of creature is Shrek?|Ogre|1
+Movies & TV|Animation|Which Pixar film follows a robot cleaning up an abandoned Earth?|WALL-E;Wall-E;Walle|1
+Movies & TV|Animation|In Toy Story, what is the name of the boy who owns Woody?|Andy|2
+Movies & TV|Animation|Which 1937 film was Disney's first full-length animated feature?|Snow White;Snow White and the Seven Dwarfs|2
+Movies & TV|Directors|Who directed Jaws and E.T.?|Steven Spielberg;Spielberg|1
+Movies & TV|Directors|Who directed The Lord of the Rings trilogy?|Peter Jackson;Jackson|2
+Movies & TV|Directors|Who directed Taxi Driver and Goodfellas?|Martin Scorsese;Scorsese|2
+Movies & TV|Directors|Which Mexican director made Pan's Labyrinth and The Shape of Water?|Guillermo del Toro;del Toro|3
+Movies & TV|Actors|Which actor played Captain Jack Sparrow?|Johnny Depp;Depp|1
+Movies & TV|Actors|Which actress played Hermione in the Harry Potter films?|Emma Watson;Watson|1
+Movies & TV|Actors|Who played the Joker in The Dark Knight?|Heath Ledger;Ledger|2
+Movies & TV|Quotes|Which film features the line I'll be back?|The Terminator;Terminator|1
+Movies & TV|Quotes|Which film includes the line You're gonna need a bigger boat?|Jaws|2
+Movies & TV|Quotes|Which film features the line I see dead people?|The Sixth Sense;Sixth Sense|2
+Movies & TV|Sci-fi|What is the moon-sized battle station in Star Wars called?|Death Star|1
+Movies & TV|Sci-fi|In Back to the Future, which car becomes a time machine?|DeLorean;DeLorean DMC-12|2
+Movies & TV|Sci-fi|In which 1979 film does a ship's crew answer a distress signal from LV-426?|Alien|3
+Movies & TV|TV|What is the Doctor's time machine called in Doctor Who?|TARDIS;Tardis|1
+Movies & TV|TV|Which series follows the Shelby crime family in Birmingham?|Peaky Blinders|2
+Movies & TV|TV|What is the name of the coffee shop in Friends?|Central Perk|2
+Movies & TV|TV|Which series follows the Roy family and their media empire?|Succession|2
+Movies & TV|TV|Which sitcom is set in a Boston bar where everybody knows your name?|Cheers|3
+Movies & TV|Oscars|Which film won the very first Academy Award for Best Picture?|Wings|3
+Movies & TV|Oscars|Who has won more Oscars than any other person, with 22?|Walt Disney;Disney|3
+Movies & TV|Fantasy|In the 1939 film, what are Dorothy's slippers made of?|Rubies;Ruby;Ruby slippers|2
+Movies & TV|Pirates|Who is the cursed captain of the Black Pearl in the first Pirates of the Caribbean film?|Barbossa;Hector Barbossa;Captain Barbossa|2
+Music|Rock|Which band recorded Bohemian Rhapsody?|Queen|1
+Music|Rock|Which Irish band is fronted by Bono?|U2|1
+Music|Rock|Which band recorded Stairway to Heaven?|Led Zeppelin|2
+Music|Rock|Which band's logo is a tongue and lips?|The Rolling Stones;Rolling Stones;Stones|2
+Music|Rock|Who was the lead singer of The Doors?|Jim Morrison;Morrison|2
+Music|Pop|Which singer is known as the Queen of Pop?|Madonna|1
+Music|Pop|Which band was made up of Harry, Niall, Liam, Louis and Zayn?|One Direction|1
+Music|Pop|Whose fans are known as Swifties?|Taylor Swift;Swift|1
+Music|Pop|Which K-pop group released Dynamite in 2020?|BTS|1
+Music|Pop|Which Swedish songwriter co-wrote Baby One More Time and dozens of other number ones?|Max Martin|3
+Music|Stage names|Which singer was born Robyn Fenty?|Rihanna|2
+Music|Stage names|Which singer was born Farrokh Bulsara?|Freddie Mercury;Mercury|2
+Music|Stage names|Which rapper was born Shawn Carter?|Jay-Z;Jay Z|2
+Music|Legends|Which singer was known as the Queen of Soul?|Aretha Franklin;Franklin|2
+Music|Legends|Which country singer was known as the Man in Black?|Johnny Cash;Cash|2
+Music|Legends|In which city were the Beatles formed?|Liverpool|1
+Music|Legends|Which Beatle was shot dead in New York in 1980?|John Lennon;Lennon|1
+Music|Classical|Who wrote the Brandenburg Concertos?|Johann Sebastian Bach;Bach;JS Bach;J.S. Bach|2
+Music|Classical|Which Polish composer is famous for his piano nocturnes?|Frederic Chopin;Chopin|2
+Music|Classical|Which composer wrote the Ride of the Valkyries?|!Richard Wagner;Wagner|2
+Music|Classical|Who composed the Water Music for King George I?|George Frideric Handel;Handel|3
+Music|Instruments|Which wind instrument is made from a log hollowed out by termites?|Didgeridoo;Didjeridu|1
+Music|Instruments|Which keyboard instrument plucks its strings instead of hammering them?|Harpsichord|2
+Music|Instruments|What is the lowest-pitched woodwind instrument in a standard orchestra?|Contrabassoon;Double bassoon|3
+Music|Theory|How many different notes are in a major scale, not counting the octave?|7;seven|2
+Music|Theory|Which Italian term means gradually getting louder?|Crescendo|2
+Music|Musicals|Which Andrew Lloyd Webber musical is set in the Paris Opera House?|The Phantom of the Opera;Phantom of the Opera;Phantom|1
+Music|Musicals|Which musical features the songs Defying Gravity and Popular?|Wicked|2
+Music|Records|Which band's Their Greatest Hits 1971 to 1975 is the best-selling album in the US?|Eagles;The Eagles|3
+Music|Festivals|Which English music festival is held on a farm in Somerset?|Glastonbury|2
+Sports|Football|Which country hosted the 2022 FIFA World Cup?|Qatar|1
+Sports|Football|Which player is known as CR7?|Cristiano Ronaldo;Ronaldo|1
+Sports|Football|Which country won the first FIFA World Cup, in 1930?|Uruguay|2
+Sports|Football|Which Brazilian is the only player to win three World Cups?|Pele|2
+Sports|Football|Which Dutch club did Johan Cruyff star for before Barcelona?|Ajax|3
+Sports|Tennis|Which Grand Slam tournament is played on grass?|Wimbledon|1
+Sports|Tennis|What is a score of zero called in tennis?|Love|1
+Sports|Tennis|Which Swiss player won eight Wimbledon men's titles?|Roger Federer;Federer|1
+Sports|Tennis|Which American won 23 Grand Slam singles titles, the Open era record for a woman?|Serena Williams;Serena|2
+Sports|Golf|What is a score of one under par on a hole called?|Birdie|1
+Sports|Golf|Which golfer won the 2019 Masters for his 15th major title?|Tiger Woods;Woods|2
+Sports|Golf|Which Scottish town is known as the home of golf?|St Andrews;Saint Andrews|2
+Sports|Basketball|Which NBA team plays at Madison Square Garden?|New York Knicks;Knicks|2
+Sports|Baseball|Which team won the 2016 World Series, ending a 108-year wait?|Chicago Cubs;Cubs|2
+Sports|Baseball|Who broke Babe Ruth's career home run record in 1974?|Hank Aaron;Aaron|3
+Sports|American football|How many points is a touchdown worth, before the extra point?|6;six|2
+Sports|Olympics|Which country has won the most Summer Olympic medals?|United States;USA;US;America;United States of America|1
+Sports|Olympics|In which city were the first modern Olympics held, in 1896?|Athens|2
+Sports|Olympics|How many events make up a decathlon?|10;ten|2
+Sports|Olympics|Which athlete won four gold medals at the 1936 Berlin Olympics?|Jesse Owens;Owens|2
+Sports|Athletics|How long is a marathon, to the nearest mile?|26;26 miles|2
+Sports|Athletics|Who was the first person to run a mile in under four minutes, in 1954?|Roger Bannister;Bannister|2
+Sports|Cricket|What is it called when a batter is out without scoring?|Duck|2
+Sports|Motorsport|Which Italian team has won the most F1 constructors' titles?|Ferrari;Scuderia Ferrari|1
+Sports|Motorsport|Which famous 500-mile race is held each May in Indiana?|Indianapolis 500;Indy 500;Indy|2
+Sports|Rugby|How many points is a try worth in rugby union?|5;five|2
+Sports|Boxing|Which boxer was nicknamed Iron Mike?|Mike Tyson;Tyson|1
+Sports|Cycling|What colour jersey does the leader of the Tour de France wear?|Yellow|1
+Sports|Chess|Which Norwegian was world chess champion from 2013 to 2023?|Magnus Carlsen;Carlsen|2
+Sports|Sailing|In which sport do you gybe, tack and luff?|Sailing;Windsurfing|3
+Sports|Horse racing|Which famous steeplechase is run at Aintree?|Grand National;The Grand National|3
+Sports|Golf|Which team golf trophy is contested by Europe and the USA?|Ryder Cup|2
+Food & drink|Cheese|Which Greek cheese is stored in brine?|Feta|1
+Food & drink|Cheese|Which English village gives its name to a famous blue cheese?|Stilton|2
+Food & drink|Cheese|Which Swiss cheese is famous for its holes?|Emmental;Emmentaler;Emmenthal|2
+Food & drink|Spices|Which spice comes from the bark of a tree?|Cinnamon|1
+Food & drink|Spices|Which spice is a dried flower bud often pressed into hams?|Clove;Cloves|2
+Food & drink|Spices|Which tiny Indonesian islands were once the world's only source of nutmeg?|Banda Islands;Banda;Spice Islands;Moluccas;Maluku|3
+Food & drink|Spirits|Which plant is tequila made from?|Agave;Blue agave|1
+Food & drink|Spirits|Which anise-flavoured Greek spirit turns cloudy with water?|Ouzo|2
+Food & drink|Spirits|Which green spirit was nicknamed the green fairy and banned in many countries?|Absinthe|2
+Food & drink|Cocktails|Which cocktail mixes tequila, orange liqueur and lime?|Margarita|1
+Food & drink|Cocktails|Which cocktail of gin and vermouth is often garnished with an olive?|Martini|1
+Food & drink|Cocktails|Which rum cocktail shares its name with a Cuban beach?|Daiquiri|2
+Food & drink|Cocktails|Which cocktail mixes vodka, cranberry, orange liqueur and lime?|Cosmopolitan;Cosmo|2
+Food & drink|At sea|Which fruit did the Royal Navy issue against scurvy, giving British sailors a nickname?|Lime;Limes;Lemon;Lemons|2
+Food & drink|At sea|Lack of which vitamin causes scurvy?|Vitamin C;C|1
+Food & drink|Dishes|Which Middle Eastern dip is made from chickpeas and tahini?|Hummus;Houmous|1
+Food & drink|Dishes|Which Scottish dish is made of sheep's offal cooked in a stomach?|Haggis|1
+Food & drink|Dishes|What is Japanese sliced raw fish served without rice called?|Sashimi|2
+Food & drink|Dishes|Which French beef stew is braised in red wine?|Boeuf bourguignon;Beef bourguignon;Bourguignon|2
+Food & drink|Dishes|Which national dish of Peru is raw fish cured in citrus juice?|Ceviche;Cebiche|3
+Food & drink|Bread|Which Italian flatbread is often topped with olive oil and rosemary?|Focaccia|2
+Food & drink|Bread|Which braided bread is traditionally eaten on the Jewish Sabbath?|Challah|3
+Food & drink|Fruit|Which fruit is the main ingredient of guacamole?|Avocado|1
+Food & drink|Fruit|Which tropical fruit became a symbol of hospitality, carved on gateposts?|Pineapple|3
+Food & drink|Coffee|Which coffee is espresso topped with steamed milk foam, named after a religious order?|Cappuccino|2
+Food & drink|Wine|Which French region gives its name to a sparkling wine?|Champagne|1
+Food & drink|Wine|Which fortified wine is named after a city in Portugal?|Port|2
+Nature|Mammals|What is the largest animal ever known to have lived?|Blue whale|1
+Nature|Mammals|Which egg-laying mammal has a duck-like bill?|Platypus;Duck-billed platypus|1
+Nature|Mammals|What is a baby kangaroo called?|Joey|1
+Nature|Mammals|How many humps does a dromedary camel have?|1;one|2
+Nature|Mammals|Which animal has black skin under its white fur?|Polar bear|2
+Nature|Mammals|What is the world's largest rodent?|Capybara|2
+Nature|Mammals|What is the only marsupial native to the United States and Canada?|Opossum;Virginia opossum;Possum|3
+Nature|Primates|Which nocturnal Madagascan primate taps trees with a long, thin middle finger?|Aye-aye;Aye aye|3
+Nature|Birds|Which bird is the national symbol of the United States?|Bald eagle;Eagle|1
+Nature|Birds|Which is the only bird that can fly backwards?|Hummingbird|2
+Nature|Birds|On which island did the dodo live?|Mauritius|2
+Nature|Birds|What is a group of geese on the ground called?|Gaggle|2
+Nature|Birds|What is a baby swan called?|Cygnet|2
+Nature|Reptiles|Which reptile of the Galapagos can live for more than 100 years?|Giant tortoise;Tortoise;Galapagos tortoise|1
+Nature|Reptiles|What is the largest living reptile?|Saltwater crocodile;Crocodile;Saltie|2
+Nature|Insects|What do silkworms eat?|Mulberry leaves;Mulberry|2
+Nature|Insects|Which many-legged creature's name means hundred feet?|Centipede|2
+Nature|Sea life|Which whale has a long spiral tusk?|Narwhal|1
+Nature|Sea life|Which fish can puff itself up into a spiky ball?|Pufferfish;Puffer fish;Blowfish;Puffer|1
+Nature|Sea life|What is the largest species of dolphin?|Orca;Killer whale|2
+Nature|Sea life|In seahorses, which parent carries the eggs and gives birth?|Male;The male;Father;The father|2
+Nature|Sea life|Which crab makes its home in shells left by other animals?|Hermit crab;Hermit|2
+Nature|Sea life|The Portuguese man o' war looks like a jellyfish, but what kind of animal is it?|Siphonophore|3
+Nature|Plants|What is the green pigment in plants called?|Chlorophyll|1
+Nature|Plants|Which carnivorous plant snaps shut on insects?|Venus flytrap;Venus fly trap;Flytrap|1
+Nature|Plants|What is the scientific study of plants called?|Botany|2
+Nature|Plants|Which kind of pine includes trees nearly 5,000 years old?|Bristlecone;Bristlecone pine;Great Basin bristlecone pine|3
+Nature|Weather|What does the Fujita scale rate?|Tornadoes;Tornado|2
+Nature|Weather|Which scale rates hurricanes from category 1 to 5?|Saffir-Simpson;Saffir Simpson|3
+Art & books|Painting|Who painted The Last Supper?|Leonardo da Vinci;Leonardo;da Vinci|1
+Art & books|Painting|Which Spanish surrealist painted melting clocks?|Salvador Dali;Dali|1
+Art & books|Painting|Who painted The Birth of Venus?|Sandro Botticelli;Botticelli|2
+Art & books|Painting|Which art movement took its name from Monet's Impression, Sunrise?|Impressionism|2
+Art & books|Painting|Which American artist is famous for his drip paintings?|Jackson Pollock;Pollock|2
+Art & books|Painting|Which Japanese artist made The Great Wave off Kanagawa?|Hokusai;Katsushika Hokusai|2
+Art & books|Painting|Which British artist painted The Fighting Temeraire?|J.M.W. Turner;JMW Turner;Turner|3
+Art & books|Street art|Which anonymous artist's painting shredded itself just after selling at auction in 2018?|Banksy|1
+Art & books|Museums|In which city is the Prado museum?|Madrid|2
+Art & books|Museums|In which city is the Rijksmuseum?|Amsterdam|2
+Art & books|Novels|Who wrote To Kill a Mockingbird?|Harper Lee;Lee|1
+Art & books|Novels|Which Charles Dickens story features Ebenezer Scrooge?|A Christmas Carol;Christmas Carol|1
+Art & books|Novels|Which Dickens orphan asks for more?|Oliver Twist;Oliver|1
+Art & books|Novels|Who wrote War and Peace?|Leo Tolstoy;Tolstoy|2
+Art & books|Novels|Who wrote The Catcher in the Rye?|J.D. Salinger;JD Salinger;Salinger|2
+Art & books|Novels|Who wrote Brave New World?|Aldous Huxley;Huxley|2
+Art & books|Novels|Which novel follows the Joad family on the road to California?|The Grapes of Wrath;Grapes of Wrath|3
+Art & books|Sea tales|Which Jules Verne captain commands the submarine Nautilus?|Captain Nemo;Nemo|2
+Art & books|Sea tales|Who wrote The Old Man and the Sea?|Ernest Hemingway;Hemingway|2
+Art & books|Sea tales|Who wrote Robinson Crusoe?|Daniel Defoe;Defoe|2
+Art & books|Sea tales|Which Patrick O'Brian hero commands HMS Surprise?|Jack Aubrey;Aubrey|3
+Art & books|Sea tales|Which C.S. Forester hero rises from midshipman to admiral in Nelson's navy?|Horatio Hornblower;Hornblower|3
+Art & books|Children's books|Which bear lives in the Hundred Acre Wood?|Winnie-the-Pooh;Winnie the Pooh;Pooh|1
+Art & books|Fantasy|What is the name of Harry Potter's owl?|Hedwig|1
+Art & books|Fantasy|Who wrote A Game of Thrones?|George R.R. Martin;George RR Martin;Martin|2
+Art & books|Poetry|Which poet wrote The Road Not Taken?|Robert Frost;Frost|2
+Art & books|Plays|Which Shakespeare play includes the line Out, damned spot?|Macbeth|2
+Art & books|Plays|Who wrote A Streetcar Named Desire?|Tennessee Williams;Williams|3
+Art & books|Myth|Who is the Greek god of the sea?|Poseidon|1
+Art & books|Myth|What was the name of Jason's ship in the quest for the Golden Fleece?|Argo|2
+Words|Wordplay|What is a word with the opposite meaning of another called?|Antonym|1
+Words|Wordplay|What is the repetition of starting sounds, as in Peter Piper picked, called?|Alliteration|2
+Words|Wordplay|What is a comparison using like or as called?|Simile|2
+Words|Wordplay|What is a sentence that uses every letter of the alphabet called?|Pangram|3
+Words|Wordplay|What is a blended word like smog, from smoke and fog, called?|Portmanteau|2
+Words|Wordplay|What is a short, well-known saying like a stitch in time saves nine called?|Proverb;Saying;Adage|2
+Words|Groups|What is a group of wolves called?|Pack|1
+Words|Groups|What is a group of lions called?|Pride|1
+Words|Groups|What is a group of flamingos called?|Flamboyance|3
+Words|Phobias|What is a fear or dislike of foreigners called?|Xenophobia|2
+Words|Grammar|What kind of word describes a verb, like quickly?|Adverb|1
+Words|Grammar|Which punctuation mark can join two closely related sentences?|Semicolon|2
+Words|Languages|Which language has the most native speakers in the world?|Mandarin;Mandarin Chinese;Chinese|1
+Words|Languages|Which constructed language did L. L. Zamenhof create?|Esperanto|2
+Words|Languages|Which language, spoken in the northern Netherlands, is the closest living relative of English?|Frisian;West Frisian|3
+Words|Latin|What does et cetera mean?|And the rest;And so on;And other things;And others|2
+Words|Latin|What does ad nauseam literally mean?|To sickness;To the point of sickness;Until sick;To nausea|3
+Words|Acronyms|What does the U in UFO stand for?|Unidentified|1
+Words|Acronyms|What does the R in RADAR stand for?|Radio|2
+Words|Origins|Which language gave English the words ballet and cuisine?|French|1
+Words|Origins|Which language gave English the words tsunami and karaoke?|Japanese|1
+Words|Origins|The word shampoo comes from which language?|Hindi;Hindustani|3
+Words|Origins|Which word for a boss comes from the Japanese for squad leader?|Honcho;Head honcho|3
+Words|Nautical|What is the left side of a ship called, facing forward?|Port|1
+Words|Nautical|What is the lookout platform near the top of a mast called?|Crow's nest;Crows nest|1
+Words|Nautical|What is a ship's steering gear, wheel or tiller, called?|Helm|2
+Words|Nautical|What is a toilet on a ship called?|Head;Heads|2
+Words|Nautical|Which phrase for being stranded first described a ship beached above the waterline?|High and dry|2
+Words|Nautical|What is the mess room for a warship's officers called?|Wardroom|3
+Geography|Capitals|What is the capital of Spain?|Madrid|1
+Geography|Capitals|What is the capital of Portugal?|Lisbon;Lisboa|1
+Geography|Capitals|What is the capital of Ireland?|Dublin|1
+Geography|Capitals|What is the capital of Greece?|Athens|1
+Geography|Capitals|What is the capital of Poland?|Warsaw|1
+Geography|Capitals|What is the capital of Cuba?|Havana;La Habana|1
+Geography|Capitals|What is the capital of Thailand?|Bangkok|1
+Geography|Capitals|What is the capital of South Korea?|Seoul|1
+Geography|Capitals|What is the capital of Scotland?|Edinburgh|1
+Geography|Capitals|What is the capital of Kenya?|Nairobi|2
+Geography|Capitals|What is the capital of Finland?|Helsinki|2
+Geography|Capitals|What is the capital of Hungary?|Budapest|2
+Geography|Capitals|What is the capital of Chile?|Santiago|2
+Geography|Capitals|What is the capital of Colombia?|Bogota|2
+Geography|Capitals|What is the capital of the Philippines?|Manila|2
+Geography|Capitals|What is the capital of Pakistan?|Islamabad|2
+Geography|Capitals|What is the capital of Saudi Arabia?|Riyadh|2
+Geography|Capitals|What is the capital of Venezuela?|Caracas|2
+Geography|Capitals|What is the capital of Romania?|Bucharest|2
+Geography|Capitals|What is the capital of Iran?|Tehran;Teheran|2
+Geography|Capitals|What is the capital of Ghana?|Accra|3
+Geography|Capitals|What is the capital of Ethiopia?|Addis Ababa|3
+Geography|Capitals|What is the capital of Bulgaria?|Sofia|3
+Geography|Capitals|What is the capital of Croatia?|Zagreb|3
+Geography|Capitals|What is the capital of Slovenia?|Ljubljana|3
+Geography|Capitals|What is the capital of Uruguay?|Montevideo|3
+Geography|Capitals|What is the capital of Paraguay?|Asuncion|3
+Geography|Capitals|What is the capital of Malta?|Valletta;Valetta|3
+Geography|Capitals|What is the capital of Cyprus?|Nicosia;Lefkosia|3
+Geography|Capitals|Which is the northernmost capital city of a sovereign country?|Reykjavik|3
+Geography|Rivers|Which river flows through London?|Thames|1
+Geography|Rivers|What is the longest river in Africa?|Nile|1
+Geography|Rivers|New Orleans stands on which river?|Mississippi|1
+Geography|Rivers|Which sacred river flows through the Indian city of Varanasi?|Ganges;Ganga|1
+Geography|Rivers|Which river carved the Grand Canyon?|Colorado;Colorado River|1
+Geography|Rivers|Which river flows through Rome?|Tiber;Tevere|2
+Geography|Rivers|Which river flows through Dublin?|Liffey|2
+Geography|Rivers|What is the longest river in the United Kingdom?|Severn|2
+Geography|Rivers|Which river forms part of the border between France and Germany?|Rhine;Rhein|2
+Geography|Rivers|Which river flows through Florence and Pisa?|Arno|3
+Geography|Rivers|Which river flows through Prague?|Vltava;Moldau|3
+Geography|Rivers|Which river reaches the sea at Lisbon?|Tagus;Tejo;Tajo|3
+Geography|Rivers|Which river flows through Hamburg?|Elbe|3
+Geography|Rivers|Which river flows through St Petersburg?|Neva|3
+Geography|Rivers|What is the longest river in Australia?|Murray|3
+Geography|Rivers|Which African river ends in a vast inland delta in Botswana?|Okavango|3
+Geography|Mountains|What is the highest mountain in the world?|Everest;Mount Everest;Chomolungma;Sagarmatha|1
+Geography|Mountains|In which mountain range is Mount Everest?|Himalayas;Himalaya|1
+Geography|Mountains|Which mountain range runs down the western side of South America?|Andes|1
+Geography|Mountains|Table Mountain overlooks which city?|Cape Town|1
+Geography|Mountains|Which US mountain has the faces of four presidents carved into it?|Mount Rushmore;Rushmore|1
+Geography|Mountains|Which mountain range stretches from New Mexico up into Canada?|Rocky Mountains;Rockies|1
+Geography|Mountains|In Greek myth the gods lived on Mount Olympus. In which country is it?|Greece|1
+Geography|Mountains|What is the second-highest mountain in the world?|K2;Godwin-Austen|2
+Geography|Mountains|What is the highest mountain in North America?|Denali;Mount McKinley;McKinley|2
+Geography|Mountains|Which mountains form the border between France and Spain?|Pyrenees|2
+Geography|Mountains|The Matterhorn stands on the border of Switzerland and which country?|Italy|2
+Geography|Mountains|Mount Ararat, where Noah's Ark is said to have landed, is in which country?|Turkey;Turkiye|2
+Geography|Mountains|What is the highest mountain on mainland Australia?|Kosciuszko;Mount Kosciuszko;Kosciusko|3
+Geography|Mountains|What is the highest mountain in Antarctica?|Vinson;Mount Vinson;Vinson Massif|3
+Geography|Mountains|The Atlas Mountains run through Morocco, Algeria and which other country?|Tunisia|3
+Geography|Islands|What is the largest island in the Caribbean?|Cuba|1
+Geography|Islands|Tasmania is part of which country?|Australia|1
+Geography|Islands|Which island nation was formerly called Ceylon?|Sri Lanka|2
+Geography|Islands|Which island was once known to Europeans as Formosa?|Taiwan|2
+Geography|Islands|Corsica belongs to which country?|France|2
+Geography|Islands|Easter Island, home of the moai statues, belongs to which country?|Chile|2
+Geography|Islands|On which remote Atlantic island did Napoleon die in exile?|Saint Helena;St Helena|2
+Geography|Islands|What is the largest of the Hawaiian Islands?|Hawaii;Big Island|2
+Geography|Islands|What is the largest Greek island?|Crete;Kriti|2
+Geography|Islands|Zanzibar is part of which country?|Tanzania|2
+Geography|Islands|Greenland is part of which kingdom?|Denmark|2
+Geography|Islands|Bermuda is an overseas territory of which country?|United Kingdom;UK;Britain;Great Britain|2
+Geography|Islands|Which island off Naples is famous for its Blue Grotto?|Capri|3
+Geography|Islands|Which Scottish island chain includes Skye, Lewis and Harris?|Hebrides;Western Isles|3
+Geography|Islands|After Greenland, what is the world's second-largest island?|New Guinea|3
+Geography|Islands|Mahe is the largest island of which Indian Ocean nation?|Seychelles|3
+Geography|Deserts|The Namib Desert lies mostly in which country?|Namibia|1
+Geography|Deserts|The Gobi Desert lies in China and which other country?|Mongolia|2
+Geography|Deserts|Death Valley, holder of the hottest air temperature ever recorded, is in which US state?|California|2
+Geography|Deserts|The Kalahari Desert covers most of which country?|Botswana|3
+Geography|Lakes|What is the deepest lake in the world?|Baikal;Lake Baikal|2
+Geography|Lakes|What is the largest lake in Africa?|Victoria;Lake Victoria|2
+Geography|Lakes|In which country is Loch Ness?|Scotland|1
+Geography|Lakes|What is the world's largest lake by area, despite its name?|Caspian Sea;Caspian|2
+Geography|Lakes|Chicago lies on the shore of which Great Lake?|Michigan;Lake Michigan|1
+Geography|Lakes|Lake Geneva lies between Switzerland and which country?|France|2
+Geography|Lakes|Which huge lake was created by Egypt's Aswan High Dam?|Lake Nasser;Nasser|3
+Geography|Borders|Which is the only country that borders Portugal?|Spain|1
+Geography|Borders|Which country completely surrounds both San Marino and Vatican City?|Italy|1
+Geography|Borders|Which tiny country lies in the Pyrenees between France and Spain?|Andorra|2
+Geography|Borders|Denmark's only land border is with which country?|Germany|2
+Geography|Borders|Which is the only US state that borders just one other state?|Maine|2
+Geography|Borders|Which line of latitude forms much of the border between the US and Canada?|49th parallel;49th;49|3
+Geography|Cities|Which city is known as the City of Light?|Paris|1
+Geography|Cities|Which city is known as the Eternal City?|Rome;Roma|1
+Geography|Cities|In which city is the Kremlin?|Moscow|1
+Geography|Cities|In which city is the Sagrada Familia?|Barcelona|1
+Geography|Cities|Which city is overlooked by the Christ the Redeemer statue?|Rio de Janeiro;Rio|1
+Geography|Cities|Which Indian city was known as Bombay until 1995?|Mumbai|1
+Geography|Cities|Which German city hosts the Oktoberfest?|Munich;Munchen|1
+Geography|Cities|In which city is the Golden Gate Bridge?|San Francisco|1
+Geography|Cities|Which city was a British territory until it was handed to China in 1997?|Hong Kong|1
+Geography|Cities|Machu Picchu is in which country?|Peru|1
+Geography|Cities|Which city was known as Edo until 1868?|Tokyo|2
+Geography|Cities|Which US city is nicknamed the Motor City?|Detroit|2
+Geography|Cities|In which Spanish city is the Alhambra palace?|Granada|2
+Geography|Cities|The ancient rock-cut city of Petra is in which country?|Jordan|2
+Geography|Cities|Which Vietnamese city was called Saigon until 1976?|Ho Chi Minh City;Ho Chi Minh|2
+Geography|Cities|In which city does the Little Mermaid statue sit by the harbour?|Copenhagen|2
+Geography|Cities|In which Indian city is the Taj Mahal?|Agra|2
+Geography|Cities|What is Canada's largest city?|Toronto|2
+Geography|Cities|Which Dutch city is the seat of government, though Amsterdam is the capital?|The Hague;Den Haag;Hague|3
+Geography|Cities|Which Scottish city is nicknamed the Granite City?|Aberdeen|3
+Geography|Cities|Timbuktu is in which African country?|Mali|3
+Geography|Cities|Which Chinese city was a Portuguese territory until 1999?|Macau;Macao|3
+Geography|Seas|What is the smallest of the world's oceans?|Arctic;Arctic Ocean|2
+Geography|Seas|Which sea lies to the north of Turkey?|Black Sea|1
+Geography|Seas|Which stretch of water separates England from France?|English Channel;Channel;La Manche|1
+Geography|Seas|Which canal crosses Central America to link the Atlantic and Pacific?|Panama Canal;Panama|1
+Geography|Seas|In which ocean is the Bermuda Triangle?|Atlantic;Atlantic Ocean|1
+Geography|Seas|Which sea separates the Arabian Peninsula from Africa?|Red Sea|1
+Geography|Seas|Which sea lies between Greece and Turkey?|Aegean;Aegean Sea|2
+Geography|Seas|Which sea lies between Australia and New Zealand?|Tasman Sea;Tasman|2
+Geography|Seas|The Great Barrier Reef lies in which sea?|Coral Sea;Coral|2
+Geography|Seas|Which narrow strait is the only sea route out of the Persian Gulf?|Hormuz;Strait of Hormuz|2
+Geography|Seas|Which explorer gave his name to the strait near the southern tip of South America?|Magellan;Ferdinand Magellan|2
+Geography|Seas|Which strait divides Istanbul between Europe and Asia?|Bosphorus;Bosporus|3
+Geography|Seas|Which strait separates Tasmania from mainland Australia?|Bass Strait;Bass|3
+Geography|Seas|Which Atlantic sea has no coastline and is named after its floating seaweed?|Sargasso Sea;Sargasso|3
+Geography|Volcanoes|What is the name of the horseshoe of volcanoes around the Pacific?|Ring of Fire;Pacific Ring of Fire|1
+Geography|Volcanoes|Which volcano on Sicily is Europe's highest active volcano?|Etna;Mount Etna|2
+Geography|Volcanoes|Which volcano in Washington State erupted violently in 1980?|Mount St Helens;St Helens;Mount Saint Helens|2
+Geography|Volcanoes|Which Indonesian volcano's 1883 eruption was heard thousands of miles away?|Krakatoa;Krakatau|2
+Geography|Volcanoes|What is the most active volcano on Hawaii's Big Island?|Kilauea|3
+Geography|Volcanoes|Which Italian island volcano is called the Lighthouse of the Mediterranean?|Stromboli|3
+Geography|Countries|What is the smallest country in the world?|Vatican City;Vatican;Holy See|1
+Geography|Countries|Which country is known as the Land of the Rising Sun?|Japan|1
+Geography|Countries|What is the largest continent?|Asia|1
+Geography|Countries|Which South American country is named after the equator?|Ecuador|1
+Geography|Countries|Which tiny country on the French Riviera is famous for Monte Carlo?|Monaco|1
+Geography|Countries|Which country was known as Siam until 1939?|Thailand|2
+Geography|Countries|Which country was known as Persia until 1935?|Iran|2
+Geography|Countries|Which country was known as Burma until 1989?|Myanmar|2
+Geography|Countries|Which continent has the most countries?|Africa|2
+Geography|Countries|What is Africa's most populous country?|Nigeria|2
+Geography|Countries|Transylvania is a region of which country?|Romania|2
+Geography|Countries|Flanders and Wallonia are regions of which country?|Belgium|2
+Geography|Countries|Kathmandu is the capital of which country?|Nepal|2
+Geography|Countries|Which country was called Zaire from 1971 to 1997?|Democratic Republic of the Congo;DR Congo;DRC;Congo|3
+Geography|Countries|What is the world's largest landlocked country?|Kazakhstan|3
+Geography|Countries|Which country has more lakes than any other?|Canada|3
+Geography|Countries|Zimbabwe was formerly known as what?|Rhodesia;Southern Rhodesia|3
+Geography|States|Which US state is nicknamed the Sunshine State?|Florida|1
+Geography|States|Which US state is nicknamed the Lone Star State?|Texas|1
+Geography|States|Which Canadian province is mainly French-speaking?|Quebec|1
+Geography|States|What is the smallest US state by area?|Rhode Island|2
+Geography|Lines|What imaginary line divides the Earth into northern and southern halves?|Equator|1
+Geography|Lines|The Prime Meridian runs through which part of London?|Greenwich|2
+Geography|Lines|Which line of latitude lies about 23.5 degrees north of the equator?|Tropic of Cancer;Cancer|2
+Geography|Pirate havens|Tortuga, a famous buccaneer island, lies off the coast of which modern country?|Haiti|2
+Geography|Pirate havens|Barbary corsairs sailed from which North African city, now Algeria's capital?|Algiers|3
+Geography|Pirate havens|Which city replaced Port Royal as Jamaica's main port after the 1692 earthquake?|Kingston|3
+Science|Elements|Which light gas makes your voice sound squeaky when you breathe it in?|Helium|1
+Science|Elements|Steel is made mainly from which metal?|Iron|1
+Science|Elements|Which metal, symbol Al, is used to make drink cans?|Aluminium;Aluminum|1
+Science|Elements|Which element, symbol Si, is used to make computer chips?|Silicon|1
+Science|Elements|Which element has the symbol Na?|Sodium|2
+Science|Elements|Which element has the symbol Pb?|Lead|2
+Science|Elements|Which element has the symbol Ag?|Silver|2
+Science|Elements|What is the chemical symbol for copper?|!Cu|2
+Science|Elements|Which yellow element was once called brimstone?|Sulfur;Sulphur|2
+Science|Elements|Which element, atomic number 92, fuels most nuclear reactors?|Uranium|2
+Science|Elements|Which element used in nuclear weapons is named after Pluto?|Plutonium|2
+Science|Elements|Who arranged the first periodic table, in 1869?|Dmitri Mendeleev;Mendeleev;Mendeleyev|2
+Science|Elements|How many elements are on the periodic table?|118|2
+Science|Elements|What are the unreactive gases in the last column of the periodic table called?|Noble gases;Noble gas;Inert gases|2
+Science|Elements|What is the only non-metal element that is liquid at room temperature?|Bromine|3
+Science|Elements|Which element is named after Albert Einstein?|Einsteinium|3
+Science|Elements|Which element is named after Marie and Pierre Curie?|Curium|3
+Science|Chemistry|What is the chemical formula for water?|H2O|1
+Science|Chemistry|At what temperature in Celsius does water boil at sea level?|100|1
+Science|Chemistry|A solution with a pH below 7 is called what?|Acid;Acidic|1
+Science|Chemistry|What do we call a liquid turning into a gas below its boiling point?|Evaporation|1
+Science|Chemistry|Which acid gives vinegar its sour taste?|Acetic acid;Acetic;Ethanoic acid|2
+Science|Chemistry|Which acid is found in your stomach?|Hydrochloric acid;Hydrochloric;HCl|2
+Science|Chemistry|What is a substance that speeds up a reaction without being used up?|Catalyst|2
+Science|Chemistry|What is the common name for sodium bicarbonate?|Baking soda;Bicarbonate of soda;Bicarb|2
+Science|Chemistry|Rust is a compound of iron and which element?|Oxygen|2
+Science|Chemistry|Which gas, CH4, is the main part of natural gas?|Methane|2
+Science|Chemistry|Which alcohol is found in beer and wine?|Ethanol;Ethyl alcohol|2
+Science|Chemistry|At what temperature in Fahrenheit does water freeze?|32|2
+Science|Chemistry|Which temperature scale starts at absolute zero?|Kelvin|2
+Science|Chemistry|What is a mixture of two or more metals called?|Alloy|2
+Science|Chemistry|Bronze is copper mixed mainly with which metal?|Tin|2
+Science|Chemistry|Brass is copper mixed with which metal?|Zinc|2
+Science|Chemistry|Which gas, O3, forms a layer that shields Earth from ultraviolet light?|Ozone|2
+Science|Chemistry|What is it called when a solid turns straight into a gas?|Sublimation|3
+Science|Chemistry|At what temperature are Celsius and Fahrenheit the same?|-40;minus 40;negative 40|3
+Science|Chemistry|What is H2O2 commonly called?|!Hydrogen peroxide;Peroxide|3
+Science|Body|How many teeth are in a full adult set?|32|1
+Science|Body|Which organs filter your blood to make urine?|Kidneys;Kidney|1
+Science|Body|Which blood cells fight infection?|White blood cells;White cells;White;Leukocytes|1
+Science|Body|What is the largest internal organ of the human body?|Liver|2
+Science|Body|What is the kneecap's proper name?|Patella|2
+Science|Body|What is the collarbone's proper name?|Clavicle|2
+Science|Body|What is the common name for the scapula?|Shoulder blade|2
+Science|Body|How many pairs of ribs does a human usually have?|12|2
+Science|Body|What is the largest artery in the body?|Aorta|2
+Science|Body|Which gland in the neck controls how fast the body uses energy?|Thyroid|2
+Science|Body|Which tube carries food from the mouth to the stomach?|Oesophagus;Esophagus;Gullet|2
+Science|Body|What is the medical name for the windpipe?|Trachea|2
+Science|Body|Hair and nails are made of which protein?|Keratin|2
+Science|Body|Which nerve carries signals from the eye to the brain?|Optic nerve;Optic|2
+Science|Body|What is the proper name for the voice box?|Larynx|2
+Science|Body|How many chromosomes are in a normal human body cell?|46|2
+Science|Body|What are the tiny air sacs in the lungs called?|Alveoli;Alveolus|3
+Science|Body|Which part of the brain is mainly responsible for balance?|Cerebellum|3
+Science|Body|The Achilles tendon joins the calf muscle to which bone?|Heel bone;Heel;Calcaneus|3
+Science|Body|What is the largest cell in the human body?|Egg cell;Egg;Ovum|3
+Science|Body|Which small organ under the liver stores bile?|Gallbladder;Gall bladder|2
+Science|Medicine|Who was known as the Lady with the Lamp?|Florence Nightingale;Nightingale|1
+Science|Medicine|Which French scientist gave his name to a way of heating milk to kill germs?|Louis Pasteur;Pasteur|1
+Science|Medicine|Insulin is used to treat which condition?|Diabetes|1
+Science|Medicine|Which ancient Greek is called the father of medicine?|Hippocrates|2
+Science|Medicine|What kind of rays did Wilhelm Rontgen discover in 1895?|X-rays;X-ray;X rays|2
+Science|Medicine|Jonas Salk developed a vaccine against which disease?|Polio;Poliomyelitis|2
+Science|Medicine|Which disease is spread by Anopheles mosquitoes?|Malaria|2
+Science|Medicine|Which common painkiller was developed from a chemical in willow bark?|Aspirin|2
+Science|Medicine|What does a sphygmomanometer measure?|Blood pressure|3
+Science|Physics|What force keeps your feet on the ground?|Gravity|1
+Science|Physics|Which particle in an atom's nucleus has no electric charge?|Neutron|1
+Science|Physics|Which particle in an atom's nucleus has a positive charge?|Proton|1
+Science|Physics|What is light bouncing off a mirror called?|Reflection|1
+Science|Physics|What shape of glass splits white light into a rainbow?|Prism;Triangular prism|1
+Science|Physics|According to legend, who dropped balls from the Leaning Tower of Pisa?|Galileo;Galileo Galilei|1
+Science|Physics|What is the SI unit of power?|Watt;Watts|2
+Science|Physics|What is the SI unit of energy?|Joule;Joules|2
+Science|Physics|What is the SI unit of electric current?|Ampere;Amp;Amps;Amperes|2
+Science|Physics|What is the unit of electrical voltage?|Volt;Volts|2
+Science|Physics|What is the bending of light as it passes from air into water called?|Refraction|2
+Science|Physics|What is the point a lever turns on called?|Fulcrum;Pivot|2
+Science|Physics|What does a Geiger counter detect?|Radiation;Radioactivity|2
+Science|Physics|What is mass per unit of volume called?|Density|2
+Science|Physics|A light-year is a measure of what?|Distance|2
+Science|Physics|Which of Newton's laws says every action has an equal and opposite reaction?|Third;3rd;3|2
+Science|Physics|Which unit of magnetic field is named after a Serbian-American inventor?|Tesla|2
+Science|Physics|Who discovered the electron in 1897?|J. J. Thomson;JJ Thomson;Thomson|3
+Science|Physics|Who discovered the atomic nucleus in 1911?|Ernest Rutherford;Rutherford|3
+Science|Space|Which planet is called the Red Planet?|Mars|1
+Science|Space|Which planet is famous for its bright rings?|Saturn|1
+Science|Space|How many planets are in our solar system?|8|1
+Science|Space|What is the closest star to Earth?|Sun;The Sun|1
+Science|Space|What is the name of our galaxy?|Milky Way|1
+Science|Space|In which year did people first land on the Moon?|1969|1
+Science|Space|Who was the first person to walk on the Moon?|Neil Armstrong;Armstrong|1
+Science|Space|What forms when a huge star collapses so tightly that not even light escapes?|Black hole|1
+Science|Space|Which comet returns to the inner solar system about every 76 years?|Halley's Comet;Halley;Halleys Comet|1
+Science|Space|Which space telescope was launched in 1990?|Hubble;Hubble Space Telescope|1
+Science|Space|Which planet is farthest from the Sun?|Neptune|2
+Science|Space|Which Apollo mission first landed people on the Moon?|Apollo 11;11|2
+Science|Space|What is the explosion of a dying giant star called?|Supernova|2
+Science|Space|Which space station has had people aboard continuously since 2000?|International Space Station;ISS|2
+Science|Space|Which constellation contains the Plough, or Big Dipper?|Ursa Major;Great Bear|2
+Science|Space|What is the brightest star in the night sky?|Sirius;Dog Star|2
+Science|Space|Which star stays almost fixed above the North Pole?|Polaris;Pole Star;North Star|2
+Science|Space|About how many minutes does sunlight take to reach Earth?|8|2
+Science|Space|Who was the first woman in space?|Valentina Tereshkova;Tereshkova|3
+Science|Space|What is the nearest star to the Sun?|Proxima Centauri;Proxima|3
+Science|Space|What is the larger of Mars's two moons?|Phobos|3
+Science|Space|What is the edge of a black hole, beyond which nothing returns, called?|Event horizon|3
+Science|Space|What is the largest object in the asteroid belt?|Ceres|3
+Science|Space|Which moon of Jupiter is the most volcanic body in the solar system?|Io|3
+Science|Earth|What is the outermost layer of the Earth called?|Crust|1
+Science|Earth|What is the name for molten rock while it is still underground?|Magma|1
+Science|Earth|What type of rock forms in layers from sand and mud?|Sedimentary|1
+Science|Earth|What is the hardest natural mineral?|Diamond|1
+Science|Earth|What are giant sea waves caused by undersea earthquakes called?|Tsunami;Tsunamis|1
+Science|Earth|Stalactites hang from cave ceilings. What grows up from the floor?|Stalagmites;Stalagmite|1
+Science|Earth|What type of rock is marble?|Metamorphic|2
+Science|Earth|What are scientists who study earthquakes called?|Seismologists;Seismologist|2
+Science|Earth|What is the study of fossils called?|Palaeontology;Paleontology|2
+Science|Earth|What is the softest mineral on the Mohs scale?|Talc|3
+Science|Earth|In which layer of the atmosphere do we live and does weather happen?|Troposphere|3
+Science|Earth|In which era did the dinosaurs live?|Mesozoic|3
+Science|Weather|What instrument measures temperature?|Thermometer|1
+Science|Weather|Which scale measures wind force at sea?|Beaufort;Beaufort scale|2
+Science|Weather|Which tall, towering clouds bring thunderstorms?|Cumulonimbus|2
+Science|Weather|What are thin, wispy clouds high in the sky called?|Cirrus|2
+Science|Weather|What instrument measures wind speed?|Anemometer|3
+Science|Weather|What number on the Beaufort scale means hurricane force?|12|3
+Science|Biology|What is the control centre of a cell called?|Nucleus|1
+Science|Biology|Which monk founded genetics by breeding pea plants?|Gregor Mendel;Mendel|2
+Science|Biology|Which two scientists described the double helix of DNA in 1953?|Watson and Crick;Crick and Watson|2
+Science|Biology|Yeast is what kind of living thing?|Fungus;Fungi|2
+Science|Biology|Proteins are made from chains of what?|Amino acids;Amino acid|2
+Science|Biology|Who first described and named cells, in 1665?|Robert Hooke;Hooke|3
+Science|Biology|Who created the two-part Latin naming system for living things?|Carl Linnaeus;Linnaeus|3
+Science|Computing|How many bits are in a byte?|8|1
+Science|Computing|Which British mathematician helped crack the Enigma code?|Alan Turing;Turing|1
+Science|Computing|Which programming language shares its name with a large snake?|Python|1
+Science|Computing|What does CPU stand for?|Central processing unit|2
+Science|Computing|What does RAM stand for?|Random access memory|2
+Science|Computing|How is the number 2 written in binary?|10|2
+Science|Computing|In 1969 the first message over ARPANET crashed after two letters. What were they?|LO|3
+Science|Navigation|Which instrument points to magnetic north?|Compass|1
+Science|Navigation|What are lines of longitude also called?|Meridians;Meridian|2
+History|Ancient world|Which Egyptian queen was the lover of Mark Antony?|Cleopatra|1
+History|Ancient world|Which city fell to Greeks hidden inside a wooden horse?|Troy|1
+History|Ancient world|Which Greek city is called the birthplace of democracy?|Athens|1
+History|Ancient world|Which wall did the Romans start building across northern Britain in AD 122?|Hadrian's Wall;Hadrians Wall|1
+History|Ancient world|Which gladiator led a great slave revolt against Rome in 73 BC?|Spartacus|1
+History|Ancient world|Darius and Xerxes ruled which ancient empire?|Persian Empire;Persia;Persian;Achaemenid|2
+History|Ancient world|Which philosopher tutored the young Alexander the Great?|Aristotle|2
+History|Ancient world|Ancient Mesopotamia lay mostly in which modern country?|Iraq|2
+History|Ancient world|Which civilisation built the pyramid city of Chichen Itza?|Maya;Mayans;Mayan|2
+History|Ancient world|Which queen of the Iceni led a revolt against Roman Britain in AD 60?|Boudica;Boudicca;Boadicea|2
+History|Ancient world|Which Greek inventor is said to have shouted Eureka in his bath?|Archimedes|2
+History|Ancient world|For which pharaoh was the Great Pyramid of Giza built?|Khufu;Cheops|3
+History|Rome|In legend, which twins founded Rome?|Romulus and Remus;Romulus|1
+History|Rome|Which huge Roman amphitheatre opened in AD 80?|Colosseum;Coliseum;Flavian Amphitheatre|1
+History|Rome|Which river did Julius Caesar cross in 49 BC, starting a civil war?|Rubicon|2
+History|Rome|What did the Romans call London?|Londinium|2
+History|Rome|Which emperor made Christianity legal in the Roman Empire?|Constantine;Constantine the Great|2
+History|Rome|Which emperor is said to have planned to make his horse a consul?|Caligula|3
+History|Rome|In what year did the Western Roman Empire traditionally fall?|476|3
+History|Middle Ages|Who conquered England in 1066?|William the Conqueror;William I;William of Normandy|1
+History|Middle Ages|What name is given to the wars fought to win Jerusalem for Christendom?|Crusades;Crusade|1
+History|Middle Ages|Which Venetian merchant wrote about his travels to Kublai Khan's court?|Marco Polo;Polo|1
+History|Middle Ages|Which English king died at the Battle of Hastings?|Harold;Harold II;Harold Godwinson|2
+History|Middle Ages|Who was crowned emperor in Rome on Christmas Day in the year 800?|Charlemagne;Charles the Great|2
+History|Middle Ages|What was William the Conqueror's 1086 survey of England called?|Domesday Book;Domesday|2
+History|Middle Ages|At which 1415 battle did Henry V's archers beat the French?|Agincourt;Battle of Agincourt|2
+History|Middle Ages|Which Scottish rebel leader was executed in London in 1305?|William Wallace;Wallace|2
+History|Middle Ages|What did Johannes Gutenberg introduce to Europe around 1440?|Printing press;Movable type;Printing|2
+History|Middle Ages|Which banking family ruled Florence during the Renaissance?|Medici;Medicis|2
+History|Middle Ages|Which English civil wars between Lancaster and York began in 1455?|Wars of the Roses;War of the Roses|2
+History|Middle Ages|Which sultan recaptured Jerusalem from the crusaders in 1187?|Saladin;Salah ad-Din|3
+History|Middle Ages|How many years did the Hundred Years' War actually last?|116|3
+History|Tudors|Which wife of Henry VIII was beheaded in 1536?|Anne Boleyn;Boleyn|1
+History|Tudors|Who was caught guarding the gunpowder under Parliament in 1605?|Guy Fawkes;Fawkes|1
+History|Tudors|Who was Henry VIII's first wife?|!Catherine of Aragon;Katherine of Aragon;Aragon|2
+History|Tudors|Which Scottish queen was executed in 1587 on Elizabeth I's orders?|Mary, Queen of Scots;Mary Queen of Scots;Mary Stuart|2
+History|Stuarts|In what year was the Great Fire of London?|1666|2
+History|Stuarts|Which English king was beheaded in 1649?|Charles I;Charles the First|2
+History|Stuarts|Who ruled England as Lord Protector in the 1650s?|Oliver Cromwell;Cromwell|1
+History|Reformation|Which German monk published his 95 Theses in 1517?|!Martin Luther;Luther|1
+History|Exploration|What was Columbus's flagship on his 1492 voyage?|Santa Maria|2
+History|Exploration|Which British explorer was killed in Hawaii in 1779?|James Cook;Captain Cook;Cook|2
+History|Exploration|Who led the British expedition that died returning from the South Pole in 1912?|Robert Falcon Scott;Captain Scott;Scott|2
+History|Exploration|Whose ship Endurance was crushed by Antarctic ice in 1915?|Ernest Shackleton;Shackleton|2
+History|Exploration|Which pair led the US expedition to the Pacific coast from 1804 to 1806?|Lewis and Clark;Clark and Lewis|2
+History|Exploration|Which Spanish conquistador defeated the Aztec Empire?|Hernan Cortes;Hernando Cortes;Cortes;Cortez|2
+History|Exploration|Which Spanish conquistador conquered the Inca Empire?|Francisco Pizarro;Pizarro|2
+History|Exploration|Which Italian navigator's first name was given to America?|Amerigo Vespucci;Vespucci;Amerigo|2
+History|Exploration|Which ship carried Charles Darwin around the world?|Beagle;HMS Beagle|1
+History|Exploration|Which Spanish explorer was the first European to see the Pacific from the Americas, in 1513?|Balboa;Vasco Nunez de Balboa|3
+History|Exploration|Which Chinese admiral led huge treasure fleets in the early 1400s?|Zheng He;Cheng Ho|3
+History|Firsts|Which brothers made the first powered aeroplane flight, in 1903?|Wright brothers;Wright;Wrights;Orville and Wilbur Wright|1
+History|Firsts|Who made the first solo nonstop flight across the Atlantic, in 1927?|Charles Lindbergh;Lindbergh|2
+History|Firsts|Who was the first woman to fly solo across the Atlantic?|Amelia Earhart;Earhart|2
+History|Firsts|Who was the first woman to win a Nobel Prize?|Marie Curie;Curie|2
+History|Revolutions|Which French queen is wrongly said to have said Let them eat cake?|Marie Antoinette|1
+History|Revolutions|In which city did colonists dump British tea into the harbour in 1773?|Boston|1
+History|Revolutions|Who was the first President of the United States?|George Washington;Washington|1
+History|Revolutions|Which French general crowned himself emperor in 1804?|Napoleon;Napoleon Bonaparte;Bonaparte|1
+History|Revolutions|At which 1815 battle was Napoleon finally defeated?|Waterloo;Battle of Waterloo|1
+History|Revolutions|Which beheading machine became a symbol of the French Revolution?|Guillotine|1
+History|Revolutions|Which liberator of South America gave his name to Bolivia?|Simon Bolivar;Bolivar|2
+History|Revolutions|Which Russian royal family was executed in 1918?|Romanovs;Romanov|2
+History|Revolutions|In which country did the Industrial Revolution begin?|Britain;Great Britain;United Kingdom;UK;England|2
+History|Revolutions|Who was the leading figure of the Haitian Revolution?|Toussaint Louverture;Toussaint L'Ouverture;Toussaint|3
+History|Leaders|Which leader declared the People's Republic of China in 1949?|Mao Zedong;Mao;Mao Tse-tung|1
+History|Leaders|Which revolutionary took power in Cuba in 1959?|Fidel Castro;Castro|1
+History|Leaders|Who led India's peaceful campaign for independence from Britain?|Mahatma Gandhi;Gandhi;Mohandas Gandhi|1
+History|Leaders|Who was the British prime minister for most of World War II?|Winston Churchill;Churchill|1
+History|Leaders|Which British queen reigned from 1837 to 1901?|Victoria;Queen Victoria|1
+History|Leaders|Which tsar founded St Petersburg?|Peter the Great;Peter I;Peter|2
+History|Leaders|Which German-born empress ruled Russia from 1762 to 1796?|Catherine the Great;Catherine II;Catherine|2
+History|Leaders|Which French king was known as the Sun King?|Louis XIV;Louis 14|2
+History|Leaders|Which Soviet leader brought in glasnost and perestroika?|Mikhail Gorbachev;Gorbachev|2
+History|Leaders|Which Mongol ruler founded China's Yuan dynasty?|Kublai Khan;Kublai;Khubilai Khan|2
+History|Leaders|Which Soviet leader denounced Stalin in a secret speech in 1956?|Nikita Khrushchev;Khrushchev|3
+History|Leaders|In what year did Nelson Mandela become South Africa's president?|1994|3
+History|Leaders|Who was the British prime minister when World War I began?|H. H. Asquith;Asquith;Herbert Asquith|3
+History|America|Which president issued the Emancipation Proclamation?|Abraham Lincoln;Lincoln|1
+History|America|Which president was assassinated in Dallas in 1963?|John F. Kennedy;JFK;Kennedy;John Kennedy|1
+History|America|Whose refusal to give up her bus seat in 1955 sparked the Montgomery bus boycott?|Rosa Parks;Parks|1
+History|America|In what year did the American Civil War end?|1865|2
+History|America|Who assassinated Abraham Lincoln?|John Wilkes Booth;Booth|2
+History|America|Which 1876 battle is known as Custer's Last Stand?|Little Bighorn;Battle of the Little Bighorn|2
+History|America|Which 1803 land deal doubled the size of the United States?|Louisiana Purchase;Louisiana|2
+History|America|From which country did the US buy Alaska in 1867?|Russia|2
+History|America|In what year did the Wall Street Crash happen?|1929|2
+History|World War I|In what year did World War I begin?|1914|1
+History|World War I|Which 1916 battle had the British army's worst first day ever?|Somme;Battle of the Somme|2
+History|World War I|On what date did the World War I armistice take effect?|11 November 1918;11 November;November 11|2
+History|World War I|What was the largest sea battle of World War I, fought in 1916?|Jutland;Battle of Jutland|2
+History|World War II|In what year did World War II end?|1945|1
+History|World War II|Which attack in December 1941 brought the US into World War II?|Pearl Harbor;Pearl Harbour|1
+History|World War II|Which city was hit by the first atomic bomb used in war?|Hiroshima|1
+History|World War II|From which French port were Allied troops rescued by little ships in 1940?|Dunkirk;Dunkerque|1
+History|World War II|Which 1940 air campaign saw the RAF fight off the Luftwaffe?|Battle of Britain|1
+History|World War II|Which young diarist hid from the Nazis in Amsterdam?|Anne Frank;Frank|1
+History|World War II|In what year was D-Day?|1944|1
+History|World War II|Which 1942 sea battle turned the Pacific war against Japan?|Midway;Battle of Midway|2
+History|World War II|Which German battleship sank HMS Hood in 1941 and was sunk days later?|Bismarck|2
+History|World War II|At which English country house did Allied codebreakers crack Enigma?|Bletchley Park;Bletchley|2
+History|World War II|What was the name of the plane that dropped the bomb on Hiroshima?|Enola Gay|3
+History|Cold War|What name did Churchill give to the line dividing Europe after World War II?|Iron Curtain|2
+History|Cold War|Which military alliance was founded in 1949?|NATO;North Atlantic Treaty Organization|2
+History|Cold War|In what year did the Soviet Union break up?|1991|2
+History|Cold War|Which war ended with the fall of Saigon in 1975?|Vietnam War;Vietnam|1
+History|Cold War|In what year did India gain independence?|1947|2
+History|Pirates|Which pirate was known as Calico Jack?|John Rackham;Jack Rackham;Rackham|2
+History|Pirates|Which woman pirate disguised as a man sailed with Anne Bonny?|Mary Read;Read|2
+History|Pirates|Which Ottoman admiral and corsair was nicknamed Redbeard?|Barbarossa;Hayreddin Barbarossa;Hayreddin|2
+History|Pirates|What document licensed a privateer to attack enemy ships?|Letter of marque;Letters of marque|3
+History|Pirates|Which Irish pirate queen met Elizabeth I in 1593?|Grace O'Malley;Grainne O'Malley;Granuaile;O'Malley|3
+History|Pirates|Whose pirate ship Whydah sank off Cape Cod in 1717?|Black Sam Bellamy;Samuel Bellamy;Sam Bellamy;Bellamy|3
+History|Pirates|Which English pirate seized the Mughal treasure ship Ganj-i-Sawai in 1695?|Henry Every;Henry Avery;Every;Avery|3
+History|Pirates|At which London riverside spot were pirates hanged?|Execution Dock|3
+History|Pirates|Which gentleman pirate left a Barbados plantation to sail with Blackbeard?|Stede Bonnet;Bonnet|3
+History|Naval|Which admiral signalled England expects that every man will do his duty?|Horatio Nelson;Nelson;Lord Nelson|1
+History|Naval|Which ship was found adrift in the Atlantic in 1872 with nobody aboard?|Mary Celeste;Marie Celeste|2
+History|Naval|Which Confederate ironclad fought the USS Monitor in 1862?|CSS Virginia;Virginia;Merrimack;Merrimac|3
+History|Naval|Which ship rescued the Titanic's survivors?|Carpathia;RMS Carpathia|3
+History|Naval|Which US battleship blew up in Havana harbour in 1898, leading to war with Spain?|Maine;USS Maine|3
+History|Shipwrecks|Which liner was sunk by a German U-boat in 1915?|Lusitania;RMS Lusitania|2
+Movies & TV|Classics|Which 1972 film follows Don Vito Corleone and his family?|The Godfather;Godfather|1
+Movies & TV|Classics|Which 1939 epic stars Vivien Leigh as Scarlett O'Hara?|Gone with the Wind|1
+Movies & TV|Classics|Which 1952 musical has Gene Kelly dancing through a downpour?|Singin' in the Rain;Singing in the Rain|1
+Movies & TV|Classics|Which silent film star played the Little Tramp?|Charlie Chaplin;Chaplin|1
+Movies & TV|Classics|Which 1962 epic follows T. E. Lawrence in the desert?|!Lawrence of Arabia|1
+Movies & TV|Classics|In which 1961 film does Audrey Hepburn play Holly Golightly?|Breakfast at Tiffany's;Breakfast at Tiffanys|2
+Movies & TV|Classics|Which 1959 epic with a famous chariot race won 11 Oscars?|Ben-Hur;Ben Hur|2
+Movies & TV|Classics|Which 1958 Hitchcock film follows a detective with a fear of heights?|Vertigo|2
+Movies & TV|Classics|In The Godfather, whose head is left in a film producer's bed?|Horse;A horse|2
+Movies & TV|Classics|Which 1975 film stars Jack Nicholson as a patient in a psychiatric hospital?|One Flew Over the Cuckoo's Nest;Cuckoo's Nest|2
+Movies & TV|Classics|Which 1927 film was the first feature-length talkie?|The Jazz Singer;Jazz Singer|3
+Movies & TV|Quotes|May the Force be with you comes from which film series?|Star Wars|1
+Movies & TV|Quotes|Life is like a box of chocolates is a line from which film?|Forrest Gump|1
+Movies & TV|Quotes|Which Toy Story character says To infinity and beyond?|Buzz Lightyear;Buzz|1
+Movies & TV|Quotes|Here's Johnny! is shouted through a broken door in which film?|The Shining;Shining|2
+Movies & TV|Quotes|You talking to me? is a line from which 1976 film?|Taxi Driver|2
+Movies & TV|Quotes|Why so serious? is asked by the Joker in which film?|The Dark Knight;Dark Knight|2
+Movies & TV|Quotes|Show me the money! is a line from which 1996 film?|Jerry Maguire|2
+Movies & TV|Quotes|You can't handle the truth! is a line from which film?|A Few Good Men;Few Good Men|2
+Movies & TV|Quotes|I'll have what she's having is a line from which 1989 film?|When Harry Met Sally|2
+Movies & TV|Quotes|Nobody puts Baby in a corner is a line from which film?|Dirty Dancing|2
+Movies & TV|Quotes|Hasta la vista, baby is a line from which 1991 film?|!Terminator 2;Terminator 2: Judgment Day;T2;Judgment Day|2
+Movies & TV|Quotes|They'll never take our freedom! is shouted in which 1995 film?|Braveheart|2
+Movies & TV|Quotes|Wax on, wax off is a line from which film?|The Karate Kid;Karate Kid|2
+Movies & TV|Quotes|I feel the need, the need for speed is a line from which 1986 film?|Top Gun|2
+Movies & TV|Quotes|Say hello to my little friend! is a line from which 1983 film?|Scarface|2
+Movies & TV|Directors|Which director was known as the Master of Suspense?|Alfred Hitchcock;Hitchcock|1
+Movies & TV|Directors|Who directed Titanic and Avatar?|James Cameron;Cameron|1
+Movies & TV|Directors|Who created Star Wars and directed the 1977 original?|George Lucas;Lucas|1
+Movies & TV|Directors|Who directed The Godfather?|Francis Ford Coppola;Coppola|2
+Movies & TV|Directors|Who directed 2001: A Space Odyssey and The Shining?|Stanley Kubrick;Kubrick|2
+Movies & TV|Directors|Who directed the 2023 film Barbie?|Greta Gerwig;Gerwig|2
+Movies & TV|Directors|Who wrote and directed the 2017 horror film Get Out?|Jordan Peele;Peele|2
+Movies & TV|Directors|Who directed The Grand Budapest Hotel?|Wes Anderson;Anderson|2
+Movies & TV|Directors|Who directed Alien and Gladiator?|Ridley Scott;Scott|2
+Movies & TV|Directors|Who directed Spirited Away?|Hayao Miyazaki;Miyazaki|2
+Movies & TV|Directors|Who directed Beetlejuice and Edward Scissorhands?|Tim Burton;Burton|2
+Movies & TV|Directors|Who directed Seven Samurai?|Akira Kurosawa;Kurosawa|3
+Movies & TV|Directors|Who directed the Oscar-winning film Parasite?|Bong Joon-ho;Bong Joon Ho;Bong|3
+Movies & TV|Directors|Which siblings wrote and directed The Matrix?|Wachowskis;The Wachowskis;Wachowski;Wachowski sisters|3
+Movies & TV|Oscars|Which actor won back-to-back Oscars for Philadelphia and Forrest Gump?|Tom Hanks;Hanks|1
+Movies & TV|Oscars|Which actor finally won an Oscar for The Revenant?|Leonardo DiCaprio;DiCaprio|1
+Movies & TV|Oscars|Which film won Best Picture at the 2024 Oscars?|Oppenheimer|2
+Movies & TV|Oscars|Who won Best Actor for playing the title role in Oppenheimer?|Cillian Murphy;Murphy|2
+Movies & TV|Oscars|Which 2008 film set in Mumbai won Best Picture?|Slumdog Millionaire|2
+Movies & TV|Oscars|Which film was wrongly announced as Best Picture in 2017 before Moonlight?|La La Land|2
+Movies & TV|Oscars|Which 2003 film won all 11 Oscars it was nominated for?|The Return of the King;Return of the King;The Lord of the Rings: The Return of the King|2
+Movies & TV|Oscars|Which multiverse film won Best Picture at the 2023 Oscars?|Everything Everywhere All at Once;Everything Everywhere|2
+Movies & TV|Oscars|Which actress has won the most acting Oscars, with four?|!Katharine Hepburn;Katherine Hepburn|3
+Movies & TV|Animation|What is the name of the snowman in Frozen?|Olaf|1
+Movies & TV|Animation|Which Disney film features the song Let It Go?|Frozen|1
+Movies & TV|Animation|What kind of animal is Bambi?|Deer;Fawn|1
+Movies & TV|Animation|In Up, what does Carl tie to his house to make it fly?|Balloons;Balloon|1
+Movies & TV|Animation|Who is the villainous uncle in The Lion King?|Scar|1
+Movies & TV|Animation|Which Disney film features a genie voiced by Robin Williams?|Aladdin|1
+Movies & TV|Animation|What kind of animal is Baloo in The Jungle Book?|Bear;Sloth bear|1
+Movies & TV|Animation|Which Pixar film's main characters are the emotions inside a girl's head?|Inside Out|1
+Movies & TV|Animation|Which 1995 film was the first made entirely by computer animation?|Toy Story|1
+Movies & TV|Animation|Which Pixar film is set in Mexico's Land of the Dead?|Coco|2
+Movies & TV|Animation|What is the name of Nemo's father in Finding Nemo?|Marlin|2
+Movies & TV|Animation|What is the name of Timon's warthog friend in The Lion King?|Pumbaa;Pumba|2
+Movies & TV|Animation|What is the name of Ariel's crab friend in The Little Mermaid?|Sebastian|2
+Movies & TV|Animation|What does Sulley call the little girl in Monsters, Inc.?|Boo|2
+Movies & TV|Animation|Which Studio Ghibli film features a giant forest spirit and a Catbus?|My Neighbor Totoro;My Neighbour Totoro;Totoro|2
+Movies & TV|Animation|What is the name of the hopping desk lamp in Pixar's logo?|Luxo Jr.;Luxo Junior;Luxo|3
+Movies & TV|TV|Which cartoon family lives at 742 Evergreen Terrace?|The Simpsons;Simpsons|1
+Movies & TV|TV|What is the name of the Simpsons' baby?|Maggie|1
+Movies & TV|TV|In The Big Bang Theory, what is Sheldon's surname?|Cooper|1
+Movies & TV|TV|Which British drama follows the Crawley family on a country estate?|Downton Abbey|1
+Movies & TV|TV|In Breaking Bad, which subject does Walter White teach?|Chemistry|1
+Movies & TV|TV|Which sitcom follows Jerry, George, Elaine and Kramer?|Seinfeld|1
+Movies & TV|TV|Which cartoon family lives in the town of Bedrock?|The Flintstones;Flintstones|1
+Movies & TV|TV|Which series follows survivors of a zombie outbreak led by Rick Grimes?|The Walking Dead;Walking Dead|1
+Movies & TV|TV|Which Korean survival drama became Netflix's biggest hit in 2021?|Squid Game|1
+Movies & TV|TV|What are the Doctor's most famous enemies, who cry Exterminate?|Daleks;Dalek|1
+Movies & TV|TV|In the US version of The Office, who is the regional manager in most early episodes?|Michael Scott;Michael|1
+Movies & TV|TV|Which children's TV show is home to Big Bird and Elmo?|Sesame Street|1
+Movies & TV|TV|In Ted Lasso, which sport does Ted coach in England?|Football;Soccer|1
+Movies & TV|TV|In Friends, what is the name of Ross's pet monkey?|Marcel|2
+Movies & TV|TV|Which series is set at the advertising agency Sterling Cooper?|Mad Men|2
+Movies & TV|TV|Which series follows the Dutton family on a Montana ranch?|Yellowstone|2
+Movies & TV|TV|Which sitcom follows the Bluth family after their father is arrested?|Arrested Development|2
+Movies & TV|TV|Which series is set in Litchfield women's prison?|Orange Is the New Black|2
+Movies & TV|TV|In Game of Thrones, what is the name of Jon Snow's direwolf?|Ghost|2
+Movies & TV|TV|In which city is the sitcom Frasier set?|Seattle|2
+Movies & TV|TV|In which city is Breaking Bad set?|Albuquerque|2
+Movies & TV|TV|What is the family surname in the cartoon Bluey?|Heeler|3
+Movies & TV|Sci-fi|What is the name of the starship in the original Star Trek?|Enterprise;USS Enterprise|1
+Movies & TV|Sci-fi|Who is revealed to be Luke Skywalker's father?|Darth Vader;Vader;Anakin Skywalker;Anakin|1
+Movies & TV|Sci-fi|Which colour pill does Neo take in The Matrix?|Red|1
+Movies & TV|Sci-fi|Which 1982 Spielberg film features a stranded alien who wants to phone home?|E.T.;ET;E.T. the Extra-Terrestrial|1
+Movies & TV|Sci-fi|Which James Cameron films are set on the moon Pandora?|Avatar|1
+Movies & TV|Sci-fi|What is the desert planet in Dune called?|Arrakis;Dune|1
+Movies & TV|Sci-fi|What species is Chewbacca?|Wookiee;Wookie|2
+Movies & TV|Sci-fi|In Back to the Future, what speed must the DeLorean reach to time travel, in mph?|88|2
+Movies & TV|Sci-fi|What is the AI that turns on humanity in the Terminator films?|Skynet|2
+Movies & TV|Sci-fi|Which 1968 film ends with a ruined Statue of Liberty on a beach?|Planet of the Apes|2
+Movies & TV|Sci-fi|On which fictional island is Jurassic Park?|Isla Nublar;Nublar|3
+Movies & TV|Heroes|What is Superman's home planet?|Krypton|1
+Movies & TV|Heroes|What is Spider-Man's real name?|Peter Parker;Parker|1
+Movies & TV|Heroes|What is Iron Man's real name?|Tony Stark;Stark;Anthony Stark|1
+Movies & TV|Heroes|Which villain wipes out half of all life with a snap of his fingers?|Thanos|1
+Movies & TV|Heroes|Which city does Batman protect?|Gotham;Gotham City|1
+Movies & TV|Heroes|What is the Hulk's real name?|Bruce Banner;Banner|1
+Movies & TV|Heroes|What metal is Captain America's shield made of?|Vibranium|2
+Movies & TV|Heroes|What is the name of Thor's hammer?|Mjolnir;Mjollnir|2
+Movies & TV|Heroes|What metal coats Wolverine's skeleton and claws?|Adamantium|2
+Movies & TV|Heroes|What is the name of Wonder Woman's island home?|Themyscira|3
+Movies & TV|Bond|Who played James Bond in Casino Royale (2006)?|Daniel Craig;Craig|1
+Movies & TV|Bond|What is James Bond's code number?|007;Double O Seven;7|1
+Movies & TV|Bond|Which drink does Bond like shaken, not stirred?|Martini;Vodka martini|1
+Movies & TV|Bond|What was the first James Bond film, in 1962?|Dr. No;Dr No;Doctor No|2
+Movies & TV|Bond|Which letter is the code name of Bond's boss?|M|2
+Movies & TV|Bond|Which letter is the code name of Bond's gadget maker?|Q|2
+Movies & TV|Horror|Which killer stalks dreams in A Nightmare on Elm Street?|Freddy Krueger;Freddy;Krueger|1
+Movies & TV|Horror|What is the name of the clown in Stephen King's It?|Pennywise|1
+Movies & TV|Horror|Which 1973 film is about a possessed girl called Regan?|The Exorcist;Exorcist|2
+Movies & TV|Horror|In which 1978 film does Michael Myers first appear?|Halloween|2
+Movies & TV|Horror|Which 1999 found-footage film is set in the woods of Maryland?|The Blair Witch Project;Blair Witch Project;Blair Witch|2
+Movies & TV|Fantasy|Which Hogwarts house is Harry Potter sorted into?|Gryffindor|1
+Movies & TV|Fantasy|Who played Gandalf in The Lord of the Rings films?|Ian McKellen;McKellen|2
+Movies & TV|Fantasy|What was Gollum's name before the Ring changed him?|Smeagol|2
+Movies & TV|Fantasy|What is the name of the dragon in The Hobbit?|Smaug|2
+Movies & TV|Fantasy|In The Princess Bride, what does Westley say when he means I love you?|As you wish|3
+Movies & TV|Pirates|What is the name of Captain Hook's first mate in Peter Pan?|Smee;Mr Smee|1
+Movies & TV|Pirates|Who captains the Flying Dutchman in Pirates of the Caribbean?|Davy Jones|2
+Movies & TV|Pirates|Who played Will Turner in Pirates of the Caribbean?|Orlando Bloom;Bloom|2
+Movies & TV|Pirates|Who played Captain Hook in the 1991 film Hook?|Dustin Hoffman;Hoffman|2
+Movies & TV|Pirates|Who is the rubber-limbed, straw-hatted captain in One Piece?|Monkey D. Luffy;Luffy|2
+Movies & TV|Pirates|Whose treasure do the kids hunt in The Goonies?|One-Eyed Willy;One Eyed Willie;One-Eyed Willie;Willy|3
+Movies & TV|Pirates|Which 1995 pirate film starring Geena Davis was a famous flop?|Cutthroat Island|3
+Movies & TV|Pirates|Who played Long John Silver in Muppet Treasure Island?|Tim Curry;Curry|3
+Movies & TV|Actors|Which actor played Neo in The Matrix?|Keanu Reeves;Reeves|1
+Movies & TV|Actors|Who played Wolverine in the X-Men films?|Hugh Jackman;Jackman|1
+Movies & TV|Actors|Who played Katniss Everdeen in The Hunger Games?|Jennifer Lawrence;Lawrence|1
+Movies & TV|Actors|Who played Indiana Jones?|Harrison Ford;Ford|1
+Movies & TV|Actors|Who starred as Mrs Doubtfire?|Robin Williams;Williams|1
+Movies & TV|Actors|Who played the boxer Rocky Balboa?|Sylvester Stallone;Stallone|1
+Movies & TV|Actors|Which actor plays Mr Bean?|Rowan Atkinson;Atkinson|1
+Movies & TV|Actors|Who played the Terminator?|Arnold Schwarzenegger;Schwarzenegger;Arnold|1
+Movies & TV|Actors|Who played Ellen Ripley in Alien?|Sigourney Weaver;Weaver|2
+Movies & TV|Actors|Who played Hannibal Lecter in The Silence of the Lambs?|Anthony Hopkins;Hopkins|2
+Movies & TV|Actors|Who played Wonder Woman in the 2017 film?|Gal Gadot;Gadot|2
+Movies & TV|Actors|Who played Mary Poppins in the 1964 film?|Julie Andrews;Andrews|2
+Movies & TV|Actors|Who played Ferris Bueller?|Matthew Broderick;Broderick|3
+Music|Rock|Which band were known as the Fab Four?|The Beatles;Beatles|1
+Music|Rock|Which band recorded Hotel California?|Eagles;The Eagles|1
+Music|Rock|Which singer is nicknamed The Boss?|Bruce Springsteen;Springsteen|1
+Music|Rock|Which band recorded Wonderwall?|Oasis|1
+Music|Rock|Which band had hits with Yellow and Fix You?|Coldplay|1
+Music|Rock|Who is the lead singer of the Rolling Stones?|Mick Jagger;Jagger|1
+Music|Rock|Which band recorded Livin' on a Prayer?|Bon Jovi|1
+Music|Rock|Which band recorded Back in Black?|AC/DC;ACDC|2
+Music|Rock|Which band recorded Sweet Child o' Mine?|Guns N' Roses;Guns and Roses;GNR|2
+Music|Rock|Which band is fronted by Thom Yorke?|Radiohead|2
+Music|Rock|Which band recorded Smoke on the Water?|Deep Purple|2
+Music|Rock|Ozzy Osbourne first found fame fronting which band?|Black Sabbath|2
+Music|Rock|Who wrote and recorded Like a Rolling Stone?|Bob Dylan;Dylan|2
+Music|Rock|Which band recorded Mr. Brightside?|The Killers;Killers|2
+Music|Rock|Which duo recorded Seven Nation Army?|The White Stripes;White Stripes|2
+Music|Rock|Which band recorded Enter Sandman?|Metallica|2
+Music|Rock|Which band released the album London Calling?|The Clash;Clash|2
+Music|Rock|Johnny Rotten was the singer in which punk band?|Sex Pistols;The Sex Pistols|2
+Music|Rock|Debbie Harry fronted which band?|Blondie|2
+Music|Rock|Which band recorded Losing My Religion?|R.E.M.;REM|2
+Music|Rock|Which Beatle wrote Something and Here Comes the Sun?|George Harrison;Harrison|3
+Music|Rock|Which heavy metal band has a mascot called Eddie?|Iron Maiden|3
+Music|Pop|Who sang Shape of You?|Ed Sheeran;Sheeran|1
+Music|Pop|Who sang Bad Guy in 2019?|Billie Eilish;Eilish|1
+Music|Pop|Who sang Uptown Funk with Mark Ronson?|Bruno Mars|1
+Music|Pop|Who sang Single Ladies (Put a Ring on It)?|Beyonce;Beyonce Knowles|1
+Music|Pop|Which girl group sang Wannabe?|Spice Girls;The Spice Girls|1
+Music|Pop|Who sang Blinding Lights?|The Weeknd;Weeknd|1
+Music|Pop|Who sang ...Baby One More Time?|Britney Spears;Britney;Spears|1
+Music|Pop|Who sang Can't Get You Out of My Head?|Kylie Minogue;Kylie;Minogue|1
+Music|Pop|Who sang Purple Rain?|Prince|1
+Music|Pop|Who sang the 2023 hit Flowers?|Miley Cyrus;Cyrus|1
+Music|Pop|Which Colombian singer sang Hips Don't Lie?|Shakira|1
+Music|Pop|Which South Korean rapper had a viral hit with Gangnam Style?|Psy|1
+Music|Pop|Which Spice Girl was known as Posh?|Victoria Beckham;Victoria Adams;Victoria|2
+Music|Pop|Who sang Hello and All Night Long in the 1980s?|Lionel Richie;Richie|2
+Music|Pop|Which French duo released Get Lucky in 2013?|Daft Punk|2
+Music|Pop|Who was the lead singer of the Supremes?|Diana Ross;Ross|2
+Music|Pop|Which boy band sang Bye Bye Bye?|NSYNC;N Sync;N-Sync|2
+Music|Pop|Which girl group sang Say My Name?|Destiny's Child;Destinys Child|2
+Music|Pop|Which K-pop girl group released How You Like That?|Blackpink|2
+Music|Pop|Who sang Despacito with Daddy Yankee?|Luis Fonsi;Fonsi|2
+Music|Stage names|Which singer was born Paul Hewson?|Bono|2
+Music|Stage names|Which rapper was born Calvin Broadus?|Snoop Dogg;Snoop;Snoop Doggy Dogg;Snoop Lion|2
+Music|Stage names|Which singer was born Gordon Sumner?|Sting|2
+Music|Stage names|Which singer was born Katheryn Hudson?|Katy Perry;Perry|3
+Music|Stage names|Which rapper was born Curtis Jackson?|50 Cent;Fifty Cent|3
+Music|Stage names|Which singer was born Alecia Moore?|Pink;P!nk|3
+Music|Stage names|Which singer was born Declan MacManus?|Elvis Costello;Costello|3
+Music|Stage names|What was Bob Dylan's surname at birth?|Zimmerman|3
+Music|Stage names|Which singer was born Anna Mae Bullock?|Tina Turner;Turner|3
+Music|Legends|Who was known as the King of Rock and Roll?|Elvis Presley;Elvis;Presley|1
+Music|Legends|Which singer was nicknamed Ol' Blue Eyes?|Frank Sinatra;Sinatra|1
+Music|Legends|Which singer created the alter ego Ziggy Stardust?|David Bowie;Bowie|1
+Music|Legends|Which Jamaican singer recorded No Woman, No Cry?|Bob Marley;Marley|1
+Music|Legends|Who was known as the Godfather of Soul?|James Brown;Brown|2
+Music|Legends|Which blind singer and pianist recorded Georgia on My Mind?|Ray Charles|2
+Music|Legends|Brian Wilson was the creative force behind which band?|The Beach Boys;Beach Boys|2
+Music|Legends|In what year did Elvis Presley die?|1977|3
+Music|Legends|Which jazz singer was nicknamed Lady Day?|Billie Holiday;Holiday|3
+Music|Legends|Which singer was called the High Priestess of Soul?|Nina Simone;Simone|3
+Music|Legends|Which Canadian singer-songwriter released the 1971 album Blue?|Joni Mitchell;Mitchell|3
+Music|Classical|Who composed The Planets suite?|Gustav Holst;Holst|2
+Music|Classical|Who composed Clair de Lune?|Claude Debussy;Debussy|2
+Music|Classical|Who composed the opera The Barber of Seville?|Gioachino Rossini;Rossini|2
+Music|Classical|Who composed the operas La Boheme and Madama Butterfly?|Giacomo Puccini;Puccini|2
+Music|Classical|Who composed the operas Aida and La Traviata?|Giuseppe Verdi;Verdi|2
+Music|Classical|Who composed the waltz The Blue Danube?|Johann Strauss II;Johann Strauss|2
+Music|Classical|Who composed Rhapsody in Blue?|George Gershwin;Gershwin|2
+Music|Classical|Who composed the opera Carmen?|Georges Bizet;Bizet|2
+Music|Classical|Who composed the famous Canon in D?|Johann Pachelbel;Pachelbel|2
+Music|Classical|How many symphonies did Beethoven complete?|9|2
+Music|Classical|Whose ballet The Rite of Spring caused a riot in Paris in 1913?|Igor Stravinsky;Stravinsky|3
+Music|Classical|Who composed In the Hall of the Mountain King?|Edvard Grieg;Grieg|3
+Music|Classical|Which Finnish composer wrote Finlandia?|Jean Sibelius;Sibelius|3
+Music|Classical|Who composed Pictures at an Exhibition?|Modest Mussorgsky;Mussorgsky|3
+Music|Classical|Who composed The Lark Ascending?|Ralph Vaughan Williams;Vaughan Williams|3
+Music|Instruments|How many strings does a standard guitar have?|6|1
+Music|Instruments|Which Scottish instrument has a bag and drones?|Bagpipes;Bagpipe;Pipes|1
+Music|Instruments|What is the largest and lowest brass instrument?|Tuba|1
+Music|Instruments|Which woodwind instrument is held sideways to play?|Flute|1
+Music|Instruments|Which instrument did Louis Armstrong play?|Trumpet;Cornet|1
+Music|Instruments|What is the nickname for an accordion or concertina?|Squeezebox;Squeeze box|1
+Music|Instruments|Which large string instrument has about 47 strings and seven pedals?|Harp;Concert harp;Pedal harp|2
+Music|Instruments|What is the largest instrument in the orchestra's string section?|Double bass;Contrabass;Bass|2
+Music|Instruments|What are an orchestra's large copper kettledrums called?|Timpani;Kettledrums|2
+Music|Instruments|Which long-necked string instrument did Ravi Shankar play?|Sitar|2
+Music|Instruments|The steelpan was invented in which Caribbean country?|Trinidad and Tobago;Trinidad|2
+Music|Instruments|The ukulele was developed in which US state?|Hawaii|2
+Music|Instruments|Which double-reed instrument gives the orchestra its tuning note?|Oboe|2
+Music|Instruments|How many pedals does a modern grand piano usually have?|3|2
+Music|Instruments|What instrument does an orchestra's concertmaster play?|Violin|2
+Music|Theory|What is the musical word for the speed of a piece?|Tempo|1
+Music|Theory|What is the gap of eight notes between two Cs called?|Octave|1
+Music|Theory|What do you call three or more notes played together?|Chord|1
+Music|Theory|Which symbol lowers a note by a semitone?|Flat|1
+Music|Theory|Which Italian word tells a musician to play softly?|Piano|2
+Music|Theory|The treble clef is also called which letter's clef?|G;G clef|2
+Music|Theory|In 4/4 time, how many beats does a whole note or semibreve last?|4|2
+Music|Theory|Singing a cappella means singing without what?|Instruments;Accompaniment;Instrumental accompaniment;Music|2
+Music|Theory|What do Americans call the note the British call a quaver?|Eighth note;Eighth|3
+Music|Musicals|Which musical features the song Do-Re-Mi?|The Sound of Music;Sound of Music|1
+Music|Musicals|Which musical follows the convict Jean Valjean?|Les Miserables;Les Mis|1
+Music|Musicals|Which musical features rival gangs the Jets and the Sharks?|West Side Story|1
+Music|Musicals|Which musical follows Danny and Sandy at Rydell High?|Grease|1
+Music|Musicals|Which musical is built around the songs of ABBA?|Mamma Mia!;Mamma Mia|1
+Music|Musicals|Which musical features the song Food, Glorious Food?|Oliver!;Oliver|1
+Music|Musicals|Which musical features the song Don't Cry for Me Argentina?|Evita|2
+Music|Musicals|Which musical follows Roxie Hart and Velma Kelly?|Chicago|2
+Music|Musicals|Which musical features the song Seasons of Love?|Rent|2
+Music|Musicals|Which musical is set in Berlin's Kit Kat Klub?|Cabaret|2
+Music|Musicals|Which Rodgers and Hammerstein musical is set in the royal court of Siam?|The King and I;King and I|2
+Music|Musicals|Who composed the music for West Side Story?|Leonard Bernstein;Bernstein|3
+Music|Genres|Which genre began at block parties in the Bronx in the 1970s?|Hip hop;Hip-hop;Rap|1
+Music|Genres|Which passionate dance music comes from Buenos Aires?|Tango|1
+Music|Genres|Which song and dance style comes from Andalusia in Spain?|Flamenco|1
+Music|Genres|Which Detroit record label did Berry Gordy found?|Motown;Tamla Motown|2
+Music|Genres|Which city is the home of country music's Grand Ole Opry?|Nashville|2
+Music|Genres|The Girl from Ipanema is the best-known song of which Brazilian style?|Bossa nova|2
+Music|Genres|Which rock style came out of Seattle in the early 1990s?|Grunge|2
+Music|Genres|Which Caribbean style of song began in Trinidad?|Calypso|2
+Music|Genres|What is the mournful Portuguese song style called?|Fado|3
+Music|Festivals|Which music festival takes place in the desert near Indio, California?|Coachella|1
+Music|Festivals|Who organised the Live Aid concerts in 1985?|Bob Geldof;Geldof|2
+Music|Festivals|Loreen won which contest twice for Sweden?|Eurovision;Eurovision Song Contest|2
+Music|Records|Which charity supergroup recorded Do They Know It's Christmas? in 1984?|Band Aid|2
+Music|Shanties|Which Rod Stewart hit begins I am sailing?|Sailing|1
+Music|Shanties|Which Village People song invites you to join the Navy?|In the Navy|1
+Music|Shanties|Who sang (Sittin' On) The Dock of the Bay?|Otis Redding;Redding|2
+Music|Shanties|Which Gordon Lightfoot song tells of a 1975 shipwreck on Lake Superior?|The Wreck of the Edmund Fitzgerald;Edmund Fitzgerald|3
+Music|Shanties|Which Beach Boys song begins We come on the sloop?|Sloop John B|3
+Music|Shanties|Which Scottish song asks to carry the lad that's born to be king over the sea to Skye?|Skye Boat Song;The Skye Boat Song|3
+Sports|Football|Which country won the 2022 FIFA World Cup?|Argentina|1
+Sports|Football|Which English club is nicknamed the Red Devils?|Manchester United;Man United;Man Utd|1
+Sports|Football|Which London club is nicknamed the Gunners?|Arsenal|1
+Sports|Football|Which club plays its home games at Anfield?|Liverpool|1
+Sports|Football|Which club plays at the Camp Nou?|Barcelona;FC Barcelona;Barca|1
+Sports|Football|How many players does each team have on the pitch?|11|1
+Sports|Football|What colour card means a player is sent off?|Red|1
+Sports|Football|Which country won the 1966 World Cup at Wembley?|England|1
+Sports|Football|Which manager won 13 Premier League titles with Manchester United?|Alex Ferguson;Sir Alex Ferguson;Ferguson|1
+Sports|Football|Which country won the 2014 FIFA World Cup?|Germany|2
+Sports|Football|Which country won the 2018 FIFA World Cup?|France|2
+Sports|Football|Which country won Euro 2016?|Portugal|2
+Sports|Football|Which Italian club is nicknamed the Old Lady?|Juventus|2
+Sports|Football|Which German club plays at the Allianz Arena?|Bayern Munich;Bayern;Bayern Munchen|2
+Sports|Football|Which 5,000-to-1 outsiders won the Premier League in 2016?|Leicester City;Leicester|2
+Sports|Football|Who became England's all-time top men's goalscorer in 2023?|Harry Kane;Kane|2
+Sports|Football|Which French star was sent off for a headbutt in the 2006 World Cup final?|Zinedine Zidane;Zidane|2
+Sports|Football|What is the Glasgow derby between Celtic and Rangers called?|Old Firm;The Old Firm|2
+Sports|Football|Which award goes to the top scorer at a World Cup?|Golden Boot;Golden Shoe|2
+Sports|Football|Which country has won the most Women's World Cups?|United States;USA;US;America|2
+Sports|Tennis|Which Spanish player won the French Open 14 times?|Rafael Nadal;Nadal|1
+Sports|Tennis|What is a serve that the receiver cannot touch called?|Ace|1
+Sports|Tennis|What is the score called when both players have 40?|Deuce|1
+Sports|Tennis|Which Scot won Wimbledon in 2013, the first British man to do so in 77 years?|Andy Murray;Murray|1
+Sports|Tennis|Which Grand Slam is played at Flushing Meadows?|US Open|2
+Sports|Tennis|Which Grand Slam tournament comes first in the calendar year?|Australian Open|2
+Sports|Tennis|What is the men's international team competition in tennis called?|Davis Cup|2
+Sports|Tennis|Which Swede won five Wimbledon titles in a row from 1976?|Bjorn Borg;Borg|2
+Sports|Tennis|Which American star famously yelled You cannot be serious! at an umpire?|John McEnroe;McEnroe|2
+Sports|Tennis|Which German won all four Grand Slams and Olympic gold in 1988?|Steffi Graf;Graf|2
+Sports|Tennis|Which Spaniard beat Novak Djokovic in the Wimbledon finals of 2023 and 2024?|Carlos Alcaraz;Alcaraz|2
+Sports|Golf|What is a score of two under par on a hole called?|Eagle|1
+Sports|Golf|What is a score of one over par on a hole called?|Bogey|1
+Sports|Golf|What colour jacket is given to the winner of the Masters?|Green|1
+Sports|Golf|How many holes are in a standard round of golf?|18|1
+Sports|Golf|What do golfers shout to warn of a stray ball?|Fore|1
+Sports|Golf|What is the oldest of golf's major championships?|The Open;Open Championship;British Open|2
+Sports|Golf|Which golfer was nicknamed the Golden Bear?|Jack Nicklaus;Nicklaus|2
+Sports|Golf|Which Spaniard won five majors and inspired Europe's Ryder Cup teams?|Seve Ballesteros;Ballesteros;Seve|3
+Sports|Basketball|How many points is a shot from beyond the arc worth?|3|1
+Sports|Basketball|How many players does each team have on the court?|5|1
+Sports|Basketball|Which team did Kobe Bryant play for throughout his career?|!Los Angeles Lakers;Lakers;LA Lakers|1
+Sports|Basketball|With which team has Stephen Curry won his NBA titles?|Golden State Warriors;Warriors;Golden State|1
+Sports|Basketball|Who invented basketball in 1891?|James Naismith;Naismith|2
+Sports|Basketball|What was the nickname of the 1992 US Olympic basketball team?|Dream Team;The Dream Team|2
+Sports|Basketball|How high is a basketball hoop, in feet?|10|2
+Sports|Basketball|Which country won the 2023 FIBA Basketball World Cup?|Germany|3
+Sports|Baseball|How many strikes make a strikeout?|3|1
+Sports|Baseball|How many innings are in a regulation baseball game?|9|1
+Sports|Baseball|Which team is nicknamed the Bronx Bombers?|New York Yankees;Yankees|1
+Sports|Baseball|What is a home run with the bases loaded called?|Grand slam|2
+Sports|Baseball|Which Japanese two-way star joined the Los Angeles Dodgers in 2024?|Shohei Ohtani;Ohtani|2
+Sports|Baseball|Who broke Major League Baseball's colour line in 1947?|Jackie Robinson;Robinson|2
+Sports|Baseball|What is the Boston Red Sox's home ballpark?|Fenway Park;Fenway|2
+Sports|Baseball|Which curse did the Red Sox end by winning the 2004 World Series?|Curse of the Bambino;Bambino|3
+Sports|American football|What is the NFL's championship game called?|Super Bowl;The Super Bowl|1
+Sports|American football|How many points is a field goal worth?|3|2
+Sports|American football|How many yards must a team gain for a first down?|10|2
+Sports|American football|Which team won the first two Super Bowls?|!Green Bay Packers;Packers|3
+Sports|Olympics|How many rings are on the Olympic flag?|5|1
+Sports|Olympics|Which city hosted the 2012 Summer Olympics?|London|1
+Sports|Olympics|Which city hosted the 2024 Summer Olympics?|Paris|1
+Sports|Olympics|Which city hosted the 2008 Summer Olympics?|Beijing|1
+Sports|Olympics|Which city will host the 2028 Summer Olympics?|Los Angeles;LA|1
+Sports|Olympics|Which city hosted the Summer Olympics that were delayed to 2021?|Tokyo|1
+Sports|Olympics|Which city hosted the 2000 Summer Olympics?|Sydney|2
+Sports|Olympics|Which gymnast scored the first perfect 10 at the Olympics, in 1976?|Nadia Comaneci;Comaneci|2
+Sports|Olympics|Which American is the most decorated gymnast in history?|Simone Biles;Biles|2
+Sports|Olympics|Which Italian city co-hosted the 2026 Winter Olympics with Cortina d'Ampezzo?|Milan;Milano|2
+Sports|Olympics|Which city hosted the 1988 Winter Olympics where Jamaica's bobsleigh team debuted?|Calgary|3
+Sports|Olympics|What is the first word of the Olympic motto in Latin?|Citius|3
+Sports|Athletics|Which field event involves throwing a heavy metal ball?|Shot put;Shot;Shot-put|1
+Sports|Athletics|Which seven-event contest do women compete in at the Olympics?|Heptathlon|2
+Sports|Athletics|Which British runner won the 5,000 and 10,000 metres at both the 2012 and 2016 Olympics?|Mo Farah;Farah|2
+Sports|Athletics|Which Kenyan became the first to run a marathon distance in under two hours, in 2019?|Eliud Kipchoge;Kipchoge|2
+Sports|Athletics|Which Swedish pole vaulter has broken the world record again and again since 2020?|Armand Duplantis;Mondo Duplantis;Duplantis|2
+Sports|Athletics|In which event did Dick Fosbury change technique forever in 1968?|High jump|2
+Sports|Athletics|How many hurdles are in a men's 110 metres hurdles race?|10|3
+Sports|Athletics|What is the longest track race at the Olympics?|10,000 metres;10000;10000m;10k|3
+Sports|Cricket|What is a score of 100 runs by one batter called?|Century;Ton;Hundred|1
+Sports|Cricket|Which London ground is called the home of cricket?|Lord's;Lords|1
+Sports|Cricket|Which Indian batter, the Little Master, made 100 international centuries?|Sachin Tendulkar;Tendulkar|1
+Sports|Cricket|What sits on top of the stumps?|Bails;Bail|2
+Sports|Cricket|What does LBW stand for?|Leg before wicket|2
+Sports|Cricket|Which Australian finished with a Test batting average of 99.94?|Don Bradman;Bradman|2
+Sports|Cricket|What is the cricket format with 20 overs per side called?|Twenty20;T20|2
+Sports|Motorsport|What flag is waved when a race is won?|Chequered flag;Chequered;Checkered;Checkered flag|1
+Sports|Motorsport|Which Dutch driver won four F1 world titles in a row from 2021?|Max Verstappen;Verstappen|1
+Sports|Motorsport|Which tiny country has held a Grand Prix on its harbour streets since 1929?|Monaco|1
+Sports|Motorsport|Which Brazilian F1 champion was killed at Imola in 1994?|Ayrton Senna;Senna|2
+Sports|Motorsport|Which American racing series holds the Daytona 500?|NASCAR|2
+Sports|Motorsport|What is the famous motorcycle road race on the Isle of Man called?|TT;Isle of Man TT;Tourist Trophy|3
+Sports|Rugby|How many players are in a rugby union team?|15|2
+Sports|Rugby|Which country won the 2023 Rugby World Cup?|South Africa|2
+Sports|Rugby|What is the yearly championship between six European rugby nations called?|Six Nations;6 Nations|2
+Sports|Rugby|How many points is a conversion worth in rugby union?|2|2
+Sports|Rugby|What is the Rugby World Cup trophy called?|Webb Ellis Cup;Webb Ellis Trophy|2
+Sports|Rugby|What trophy do England and Scotland play for in rugby?|Calcutta Cup|3
+Sports|Boxing|Which boxer said Float like a butterfly, sting like a bee?|Muhammad Ali;Ali|1
+Sports|Boxing|What was the 1974 Ali versus Foreman fight in Zaire called?|Rumble in the Jungle;The Rumble in the Jungle|2
+Sports|Boxing|What was the 1975 Ali versus Frazier fight called?|Thrilla in Manila;Thriller in Manila|2
+Sports|Boxing|How many minutes long is a round in men's professional boxing?|3|2
+Sports|Ice hockey|What trophy is awarded to the NHL champions?|Stanley Cup|1
+Sports|Ice hockey|What is it called when one player scores three goals in a game?|Hat-trick;Hat trick|1
+Sports|Ice hockey|How many players per side are on the ice, including the goalie?|6|2
+Sports|Cycling|In which city does the Tour de France traditionally finish?|Paris|1
+Sports|Cycling|Which American cyclist was stripped of seven Tour de France titles?|Lance Armstrong;Armstrong|1
+Sports|Cycling|What colour jersey does the points leader wear in the Tour de France?|Green|2
+Sports|Cycling|Which Grand Tour awards a pink jersey to its leader?|Giro d'Italia;Giro;Tour of Italy|2
+Sports|Snooker|Which ball is worth the most points in snooker?|Black|1
+Sports|Snooker|How many red balls are on the table at the start of a frame?|15|2
+Sports|Darts|How many points is a bullseye worth?|50|2
+Sports|Chess|Which chess piece moves in an L shape?|Knight|1
+Sports|Chess|Which chess piece can only move diagonally?|Bishop|1
+Sports|Chess|What is the move where the king and a rook move together called?|Castling|2
+Sports|Chess|Which American beat Boris Spassky for the world chess title in 1972?|Bobby Fischer;Fischer|2
+Sports|Other|Which sport uses a shuttlecock?|Badminton|1
+Sports|Other|In ten-pin bowling, what are three strikes in a row called?|Turkey|2
+Sports|Other|In which sport do wrestlers compete in a ring called a dohyo?|Sumo;Sumo wrestling|2
+Sports|Other|Which martial art's name means the gentle way?|Judo|2
+Sports|Other|Which horse race is called the Run for the Roses?|Kentucky Derby|2
+Sports|Rowing|Which two universities race each other in the Boat Race on the Thames?|Oxford and Cambridge;Cambridge and Oxford|2
+Food & drink|Cheese|Which Somerset village gives its name to a famous cheese?|Cheddar|1
+Food & drink|Cheese|Which Italian hard cheese is called the king of cheeses?|Parmigiano-Reggiano;Parmesan;Parmigiano|1
+Food & drink|Cheese|Which Swiss dish is melted cheese eaten by dipping bread on long forks?|Fondue|1
+Food & drink|Cheese|Which soft cheese with a white rind comes from Normandy?|Camembert|2
+Food & drink|Cheese|Which Dutch cheese is known for its red wax coat?|Edam|2
+Food & drink|Cheese|Which Italian blue cheese is named after a town near Milan?|Gorgonzola|2
+Food & drink|Cheese|Which squeaky Cypriot cheese is good for grilling?|Halloumi;Haloumi|2
+Food & drink|Spices|Which red powder made from dried peppers is Hungary's favourite spice?|Paprika|1
+Food & drink|Spices|Which seed is ground to make tahini?|Sesame;Sesame seeds|1
+Food & drink|Spices|What hot green paste is served with sushi?|Wasabi|1
+Food & drink|Spices|What do Americans call the leaves of coriander?|Cilantro|2
+Food & drink|Spices|Which spice comes from the pod of an orchid?|Vanilla|2
+Food & drink|Spices|Which spice is made from the red, lacy covering of the nutmeg seed?|Mace|3
+Food & drink|Spices|Which North African spice blend's name means head of the shop?|Ras el hanout|3
+Food & drink|Spirits|Scotland's national spirit is spelled without an e. What is it?|Whisky;Scotch;Scotch whisky|1
+Food & drink|Spirits|Cognac comes from which country?|France|1
+Food & drink|Spirits|Which Italian lemon liqueur is served ice cold after dinner?|Limoncello|1
+Food & drink|Spirits|Which drink is made by fermenting honey with water?|Mead|1
+Food & drink|Spirits|Which drink is made from fermented apple juice?|Cider|1
+Food & drink|Spirits|Which spirit is distilled from wine?|Brandy|2
+Food & drink|Spirits|Which American whiskey is made mainly from corn?|Bourbon|2
+Food & drink|Spirits|Which Italian liqueur tastes of almonds?|Amaretto|2
+Food & drink|Spirits|Which Mexican coffee liqueur is used in a White Russian?|Kahlua|2
+Food & drink|Spirits|Which Brazilian sugar-cane spirit goes into a caipirinha?|Cachaca|3
+Food & drink|Spirits|Which Korean spirit is the world's best-selling spirit by volume?|Soju|3
+Food & drink|Spirits|What is cider made from pears called?|Perry|3
+Food & drink|Cocktails|Which cocktail mixes rum, pineapple and coconut cream?|Pina colada|1
+Food & drink|Cocktails|Which cocktail mixes vodka with tomato juice?|Bloody Mary|1
+Food & drink|Cocktails|Which brunch drink mixes sparkling wine and orange juice?|Mimosa;Buck's Fizz;Bucks Fizz|1
+Food & drink|Cocktails|Which cocktail mixes gin, Campari and sweet vermouth?|Negroni|2
+Food & drink|Cocktails|Which whiskey cocktail is made with sugar, bitters and orange peel?|Old Fashioned|2
+Food & drink|Cocktails|Which Venetian cocktail mixes prosecco with white peach puree?|Bellini|2
+Food & drink|Cocktails|Which bourbon and mint drink is served at the Kentucky Derby?|Mint julep;Julep|2
+Food & drink|Cocktails|Which tiki cocktail's name comes from the Tahitian word for good?|Mai Tai|3
+Food & drink|At sea|Which spiced rum is named after a Welsh buccaneer?|Captain Morgan|1
+Food & drink|At sea|Which salted, dried fish fed sailors on long voyages?|Cod;Salt cod;Bacalao;Stockfish|2
+Food & drink|At sea|Which pickled cabbage did Captain Cook carry to fight scurvy?|Sauerkraut|2
+Food & drink|At sea|Which British steamed suet pudding with currants has a famously cheeky name?|Spotted dick|2
+Food & drink|At sea|What did sailors nickname the tough salted beef in their rations?|Salt horse|3
+Food & drink|At sea|In which year did the Royal Navy end its daily rum ration?|1970|3
+Food & drink|At sea|Which sailors' stew gave the people of Liverpool their nickname?|Lobscouse;Scouse|3
+Food & drink|Pasta|Which layered pasta dish is baked with meat sauce and bechamel?|Lasagne;Lasagna|1
+Food & drink|Pasta|Which creamy Italian rice dish is cooked by slowly stirring in stock?|Risotto|1
+Food & drink|Pasta|What are small Italian potato dumplings called?|Gnocchi|1
+Food & drink|Pasta|Which Italian city is the home of pizza?|Naples;Napoli|1
+Food & drink|Pasta|Which Italian dessert's name means pick me up?|Tiramisu|1
+Food & drink|Pasta|Which dry-cured Italian ham comes from Parma?|Prosciutto;Parma ham;Prosciutto di Parma|1
+Food & drink|Pasta|Which pasta is shaped like bow ties?|Farfalle|2
+Food & drink|Pasta|Which tube-shaped pasta has ends cut on a slant?|Penne|2
+Food & drink|Pasta|Which spicy tomato pasta sauce's name means angry?|Arrabbiata;Arrabiata|2
+Food & drink|Pasta|Which pasta's name means little worms?|Vermicelli|3
+Food & drink|Pasta|In Bologna, which flat ribbon pasta is served with ragu?|Tagliatelle|3
+Food & drink|Dishes|Which Japanese soup is made from fermented soybean paste?|Miso;Miso soup|1
+Food & drink|Dishes|Which Vietnamese noodle soup is usually made with beef or chicken?|Pho|1
+Food & drink|Dishes|What is Korea's famous spicy fermented cabbage called?|Kimchi|1
+Food & drink|Dishes|Which Greek dish layers aubergine and minced meat under bechamel?|Moussaka|1
+Food & drink|Dishes|Which vegetable stew comes from Provence?|Ratatouille|1
+Food & drink|Dishes|Which beetroot soup is popular across Eastern Europe?|Borscht;Borsch;Borshch|1
+Food & drink|Dishes|What are deep-fried balls of ground chickpeas called?|Falafel|1
+Food & drink|Dishes|What is the Spanish name for small shared snack dishes?|Tapas|1
+Food & drink|Dishes|Which stir-fried rice noodle dish is a Thai favourite?|Pad thai|1
+Food & drink|Dishes|Which Canadian dish is chips topped with cheese curds and gravy?|Poutine|1
+Food & drink|Dishes|What is meat roasted on a vertical spit in Turkey called?|Doner kebab;Doner;Kebab|1
+Food & drink|Dishes|Which batter pudding is served with an English roast beef dinner?|Yorkshire pudding;Yorkshire|1
+Food & drink|Dishes|What is a thin French pancake called?|Crepe|1
+Food & drink|Dishes|What is a traditional Indian clay oven called?|Tandoor|2
+Food & drink|Dishes|Which British dish is sausages baked in batter?|Toad in the hole|2
+Food & drink|Dishes|Which spiced Indian rice dish is layered with meat or vegetables?|Biryani;Biriyani|2
+Food & drink|Dishes|What is the South African dried, cured meat called?|Biltong|2
+Food & drink|Dishes|What are Polish filled dumplings called?|Pierogi;Pierogies|2
+Food & drink|Dishes|Which Hawaiian dish is diced raw fish served in a bowl?|Poke|2
+Food & drink|Dishes|Which Belgian dish is mussels served with chips?|Moules frites|2
+Food & drink|Dishes|What are Japanese grilled chicken skewers called?|Yakitori|2
+Food & drink|Dishes|What is the spongy sourdough flatbread of Ethiopia called?|Injera|3
+Food & drink|Sauces|Which sauce is made by whisking egg yolk with oil?|Mayonnaise;Mayo|1
+Food & drink|Sauces|Which English county gives its name to a dark, tangy sauce?|Worcestershire|1
+Food & drink|Sauces|Which sweet Japanese soy glaze is brushed on grilled meat?|Teriyaki|1
+Food & drink|Sauces|What is the garlic mayonnaise of Provence called?|Aioli;Aïoli|2
+Food & drink|Sauces|What is the white sauce made from milk and a butter-flour roux called?|Bechamel;White sauce|2
+Food & drink|Sauces|What fermented fish sauce did the ancient Romans love?|Garum|3
+Food & drink|Desserts|Which meringue dessert is named after a Russian ballerina?|Pavlova|1
+Food & drink|Desserts|Which custard dessert has a crust of burnt sugar?|Creme brulee|1
+Food & drink|Desserts|Which German chocolate cake is layered with cherries and cream?|Black Forest gateau;Black Forest cake;Black Forest|1
+Food & drink|Desserts|What is Italian-style ice cream called?|Gelato|1
+Food & drink|Desserts|What part of the egg is whisked with sugar to make meringue?|Egg whites;Egg white;Whites|1
+Food & drink|Desserts|Which layered pastry rolled around apples is an Austrian classic?|Apple strudel;Strudel|1
+Food & drink|Desserts|What are colourful French almond meringue sandwich biscuits called?|Macarons;Macaron|2
+Food & drink|Desserts|What are Portugal's famous custard tarts called?|Pastel de nata;Pasteis de nata;Pastéis de nata|2
+Food & drink|Desserts|Which Viennese chocolate cake with apricot jam is named after a hotel?|Sachertorte;Sacher torte;Sacher|2
+Food & drink|Fruit|Which fruit is dried to make prunes?|Plum;Plums|1
+Food & drink|Fruit|Which fruit is dried to make raisins?|Grape;Grapes|1
+Food & drink|Fruit|What do Americans call a courgette?|Zucchini|1
+Food & drink|Fruit|Marmalade is traditionally made from which fruit?|Orange;Oranges;Seville orange;Seville oranges|1
+Food & drink|Fruit|Tofu is made from which bean?|Soybean;Soya bean;Soy;Soya;Soybeans|1
+Food & drink|Fruit|Which vegetable is the main ingredient of coleslaw?|Cabbage|1
+Food & drink|Fruit|A plantain looks like a larger version of which fruit?|Banana|1
+Food & drink|Fruit|Grenadine syrup was originally flavoured with which fruit?|Pomegranate|2
+Food & drink|Fruit|Couscous is made from which grain?|Wheat;Durum wheat;Semolina|2
+Food & drink|Fruit|What was the kiwi fruit called before New Zealand growers renamed it?|Chinese gooseberry|3
+Food & drink|Coffee|Which coffee is an espresso topped up with hot water?|Americano;Caffe Americano|1
+Food & drink|Coffee|Coffee plants first grew wild in which African country?|Ethiopia|2
+Food & drink|Coffee|What is the most widely grown species of coffee bean?|Arabica|2
+Food & drink|Coffee|Which coffee comes from beans that have passed through a civet?|Kopi luwak;Civet coffee|3
+Food & drink|Tea|What is Japanese powdered green tea called?|Matcha|1
+Food & drink|Tea|What is the Indian spiced milk tea called?|Chai;Masala chai|1
+Food & drink|Tea|Which Indian hill town gives its name to a fine black tea?|Darjeeling|2
+Food & drink|Tea|Which herbal tea is drunk through a metal straw in Argentina?|Yerba mate;Mate|2
+Food & drink|Tea|Which aged, fermented tea comes from Yunnan in China?|Pu-erh;Pu'er;Puer|3
+Food & drink|Wine|Which Italian sparkling wine comes from the Veneto?|Prosecco|1
+Food & drink|Wine|Rioja wine comes from which country?|Spain|1
+Food & drink|Wine|What is the Spanish sparkling wine made like champagne?|Cava|2
+Food & drink|Wine|Which fortified wine comes from around Jerez in Spain?|Sherry|2
+Food & drink|Wine|Which fortified wine is named after a Portuguese island?|Madeira|2
+Food & drink|Wine|Which white grape is famous in Germany's Mosel valley?|Riesling|2
+Food & drink|Wine|What is a restaurant's wine expert called?|Sommelier|2
+Food & drink|Wine|What word on a wine label means the year the grapes were picked?|Vintage|2
+Food & drink|Wine|Chablis is made from which grape?|Chardonnay|3
+Food & drink|Wine|What is the science of wine and winemaking called?|Oenology;Enology|3
+Food & drink|Beer|What type of beer is Guinness?|Stout;Dry stout|1
+Food & drink|Beer|Which bitter flowers give beer much of its flavour?|Hops;Hop|1
+Nature|Mammals|What is a baby goat called?|Kid|1
+Nature|Mammals|What is a male deer called?|Stag;Buck;Hart|1
+Nature|Mammals|What is a female deer called?|Doe;Hind|1
+Nature|Mammals|What is the tallest animal in the world?|Giraffe|1
+Nature|Mammals|Which animal builds dams across rivers?|Beaver|1
+Nature|Mammals|Which Australian animal eats eucalyptus leaves and sleeps up to 20 hours a day?|Koala|1
+Nature|Mammals|Which animal's name comes from the Greek for river horse?|Hippopotamus;Hippo|1
+Nature|Mammals|What is a baby horse called?|Foal;Colt;Filly|1
+Nature|Mammals|Which slow-moving mammal hangs upside down in rainforest trees?|Sloth|1
+Nature|Mammals|Which animal is called the ship of the desert?|Camel|1
+Nature|Mammals|What is a female fox called?|Vixen|2
+Nature|Mammals|Which African antelope is also called the gnu?|Wildebeest|2
+Nature|Mammals|Which spiny egg-laying mammal lives in Australia alongside the platypus?|Echidna;Spiny anteater|2
+Nature|Mammals|Which animal has the heaviest brain on Earth?|Sperm whale|3
+Nature|Mammals|What are egg-laying mammals called?|Monotremes;Monotreme|3
+Nature|Big cats|Which big cat lives high in the mountains of Central Asia?|Snow leopard|1
+Nature|Big cats|Which is the only big cat that lives in groups?|Lion|1
+Nature|Big cats|What is the largest wild cat of the Americas?|Jaguar|2
+Nature|Big cats|What is a black leopard or jaguar usually called?|Panther;Black panther|2
+Nature|Primates|Along with the bonobo, which ape is our closest living relative?|Chimpanzee;Chimp|2
+Nature|Primates|Which Borneo monkey is famous for its huge drooping nose?|Proboscis monkey;Proboscis|3
+Nature|Birds|Which bird lays its eggs in other birds' nests?|Cuckoo|1
+Nature|Birds|Which flightless birds live in large colonies in Antarctica?|Penguins;Penguin;Emperor penguin|1
+Nature|Birds|Which pink bird gets its colour from the shrimp and algae it eats?|Flamingo|1
+Nature|Birds|Which Australian bird is famous for its laughing call?|Kookaburra|1
+Nature|Birds|Which seabird with a colourful beak is nicknamed the sea parrot?|Puffin|1
+Nature|Birds|Which bird of prey can turn its head about 270 degrees?|Owl|1
+Nature|Birds|What is a baby owl called?|Owlet|2
+Nature|Birds|Which bird makes the longest migration, from Arctic to Antarctic?|Arctic tern;Tern|2
+Nature|Birds|Which huge vulture soars over the Andes?|Andean condor;Condor|2
+Nature|Birds|What is the largest species of penguin?|Emperor penguin;Emperor|2
+Nature|Birds|What colour are the eggs of the American robin?|Blue;Light blue;Robin egg blue|2
+Nature|Birds|Which crane is the tallest flying bird in the world?|Sarus crane;Sarus|3
+Nature|Reptiles|Which lizard is famous for changing colour?|Chameleon|1
+Nature|Reptiles|Which broad-snouted reptile lives in Florida's Everglades?|Alligator;American alligator|1
+Nature|Reptiles|What is the longest venomous snake in the world?|King cobra|2
+Nature|Reptiles|What is the largest species of turtle?|Leatherback;Leatherback turtle;Leatherback sea turtle|2
+Nature|Reptiles|Which Australian snake has the most toxic venom of any land snake?|Inland taipan;Taipan|3
+Nature|Reptiles|Which lizard is nicknamed the Jesus lizard for running across water?|Basilisk;Basilisk lizard|3
+Nature|Reptiles|Which lizard-like New Zealand reptile is the last of an ancient order?|Tuatara|3
+Nature|Amphibians|What are baby frogs called?|Tadpoles;Tadpole;Froglet|1
+Nature|Amphibians|Which bright South American frogs were used to poison hunting darts?|Poison dart frog;Poison dart frogs;Dart frog;Poison frog|2
+Nature|Insects|How many legs does an insect have?|6|1
+Nature|Insects|How many legs does a spider have?|8|1
+Nature|Insects|Which insects light up at night?|Fireflies;Firefly;Lightning bugs;Glow-worms|1
+Nature|Insects|Which arachnid has a venomous sting at the end of its tail?|Scorpion|1
+Nature|Insects|What does a butterfly caterpillar form around itself before changing?|Chrysalis;Pupa;Cocoon|1
+Nature|Insects|What is a male honeybee called?|Drone|2
+Nature|Insects|What is the hard outer skeleton of an insect called?|Exoskeleton|2
+Nature|Insects|Which insect's female sometimes eats the male after mating?|Praying mantis;Mantis|2
+Nature|Insects|Which ants grow fungus gardens on pieces of leaves they carry home?|Leafcutter ants;Leafcutter;Leaf-cutter ants;Leaf cutter|3
+Nature|Insects|What is the world's largest butterfly?|Queen Alexandra's birdwing;Birdwing|3
+Nature|Sea life|How many arms does a typical starfish have?|5|1
+Nature|Sea life|Which shark was the villain of Jaws?|Great white shark;Great white|1
+Nature|Sea life|Which fish swims upriver to spawn where it was born?|Salmon|1
+Nature|Sea life|Clownfish shelter among the stinging tentacles of what?|Sea anemones;Anemones;Anemone;Sea anemone|1
+Nature|Sea life|What is a group of fish swimming together called?|School;Shoal|1
+Nature|Sea life|Which Arctic mammal uses its tusks to haul itself out onto ice?|Walrus|1
+Nature|Sea life|Which fish has a long, flat, sword-like bill?|Swordfish|1
+Nature|Sea life|Which shark has a wide, T-shaped head?|Hammerhead;Hammerhead shark|1
+Nature|Sea life|What do fish use to breathe?|Gills|1
+Nature|Sea life|Which gentle sea mammal is nicknamed the sea cow?|Manatee;Dugong|2
+Nature|Sea life|Which whale is famous for its long, complex songs?|Humpback whale;Humpback|2
+Nature|Sea life|What tiny shrimp-like animals do blue whales mostly eat?|Krill|2
+Nature|Sea life|Which huge seal has a trunk-like nose?|!Elephant seal|2
+Nature|Sea life|Which deep-sea fish dangles a glowing lure in front of its mouth?|Anglerfish;Angler fish|2
+Nature|Sea life|What are hard-shelled animals with jointed legs, like crabs and lobsters, called?|Crustaceans;Crustacean|2
+Nature|Sea life|What is the largest species of ray?|Manta ray;Manta;Giant manta|2
+Nature|Sea life|Which fish is generally called the fastest in the ocean?|Sailfish|3
+Nature|Plants|Which tree grows acorns?|Oak|1
+Nature|Plants|Which tree's leaf is on the flag of Canada?|Maple|1
+Nature|Plants|Which desert plants store water in thick, spiny stems?|Cactus;Cacti|1
+Nature|Plants|Which flower is a famous symbol of the Netherlands?|Tulip;Tulips|1
+Nature|Plants|What powder do flowers release to fertilise other flowers?|Pollen|1
+Nature|Plants|What sweet liquid do bees collect from flowers to make honey?|Nectar|1
+Nature|Plants|Which tall flower turns to face the sun while young?|Sunflower|1
+Nature|Plants|What is Japan's famous springtime blossom?|Cherry blossom;Sakura;Cherry|2
+Nature|Plants|Bamboo is a giant member of which plant family?|Grass;Grasses|2
+Nature|Plants|Which poisonous plant was used to execute Socrates?|Hemlock|2
+Nature|Plants|Which African tree with a huge trunk stores water for the dry season?|Baobab|2
+Nature|Plants|Which plant is used to make linen?|Flax|2
+Nature|Plants|Cork comes from the bark of which tree?|Cork oak;Oak|2
+Nature|Plants|The malaria drug quinine comes from the bark of which tree?|Cinchona|3
+Nature|Fungi|Which fungus makes bread rise?|Yeast|1
+Nature|Fungi|Which prized underground fungus do pigs and dogs sniff out?|Truffle;Truffles|1
+Nature|Fungi|What is the umbrella-shaped top of a mushroom called?|Cap|2
+Nature|Fungi|Which mould gave us the first antibiotic?|Penicillium|3
+Nature|Weather|What appears when sunlight shines through raindrops?|Rainbow|1
+Nature|Weather|What are balls of ice that fall from storm clouds called?|Hail;Hailstones|1
+Nature|Weather|What is the scientific name for the northern lights?|Aurora borealis|2
+Nature|Weather|What Spanish name is given to the periodic warming of the eastern Pacific?|El Nino|2
+Nature|Weather|What are lines joining places of equal air pressure on a weather map called?|Isobars;Isobar|3
+Nature|Dinosaurs|Which dinosaur had three horns on its face?|Triceratops|1
+Nature|Dinosaurs|Which dinosaur's name means tyrant lizard king?|Tyrannosaurus rex;T. rex;Tyrannosaurus;T rex|1
+Nature|Dinosaurs|Which dinosaur had plates down its back and a spiked tail?|Stegosaurus|1
+Nature|Dinosaurs|Which flying reptiles lived alongside the dinosaurs?|Pterosaurs;Pterosaur;Pterodactyls;Pterodactyl|2
+Nature|Dinosaurs|Birds are the living descendants of which animals?|Dinosaurs;Theropods;Dinosaur|2
+Nature|Dinosaurs|Which long-necked dinosaur was famously also called Brontosaurus?|Apatosaurus|3
+Nature|Mammals|What is a baby cat called?|Kitten|1
+Nature|Mammals|Which African animal has black-and-white stripes as unique as fingerprints?|Zebra|1
+Nature|Mammals|Which African scavenger is famous for its laugh-like call?|Hyena;Spotted hyena|1
+Nature|Mammals|What is the largest species of kangaroo?|Red kangaroo;Red|2
+Nature|Mammals|What is the official national animal of Scotland?|Unicorn|2
+Nature|Mammals|What is a group of zebras called?|Dazzle;Zeal|3
+Nature|Birds|Which white bird is a symbol of peace?|Dove|1
+Nature|Habits|What is the long winter sleep of some animals called?|Hibernation|1
+Nature|Habits|What word describes animals that are active at night?|Nocturnal|1
+Nature|Habits|What are animals that eat both plants and meat called?|Omnivores;Omnivore|1
+Nature|Habits|What is an animal that hunts other animals for food called?|Predator|1
+Nature|Habits|What is the study of birds called?|Ornithology|2
+Nature|Habits|What is the study of insects called?|Entomology|2
+Nature|Habits|What is the study of fungi called?|Mycology|3
+Nature|Plants|Which nut grows underground?|Peanut;Groundnut;Peanuts|1
+Nature|Plants|Chocolate is made from the seeds of which tree?|Cacao;Cocoa|2
+Nature|Plants|Which palm tree has the largest seed in the world?|Coco de mer|3
+Art & books|Painting|Which artist painted Guernica?|Pablo Picasso;Picasso|1
+Art & books|Painting|What is a painting of objects such as fruit and flowers called?|Still life|1
+Art & books|Painting|Which colour do you get by mixing blue and yellow paint?|Green|1
+Art & books|Painting|Who painted American Gothic?|Grant Wood;Wood|2
+Art & books|Painting|Who painted Nighthawks?|Edward Hopper;Hopper|2
+Art & books|Painting|Which Austrian painted The Kiss, covered in gold leaf?|Gustav Klimt;Klimt|2
+Art & books|Painting|Which French Impressionist is famous for painting ballet dancers?|Edgar Degas;Degas|2
+Art & books|Painting|What is the technique of painting with tiny dots of colour called?|Pointillism|2
+Art & books|Painting|Which Belgian surrealist painted a man with an apple hiding his face?|Rene Magritte;Magritte|2
+Art & books|Painting|Which French painter left Paris to paint in Tahiti?|Paul Gauguin;Gauguin|2
+Art & books|Painting|Which Dutch artist painted grids of black lines with red, blue and yellow blocks?|Piet Mondrian;Mondrian|2
+Art & books|Painting|Which American painted giant flowers and New Mexico deserts?|Georgia O'Keeffe;O'Keeffe;OKeeffe|2
+Art & books|Painting|Who painted The Hay Wain?|John Constable;Constable|2
+Art & books|Painting|Which pop artist painted giant comic-strip panels?|Roy Lichtenstein;Lichtenstein|2
+Art & books|Painting|Which British artist preserved a shark in formaldehyde?|Damien Hirst;Hirst|2
+Art & books|Painting|Which Renaissance artist painted The School of Athens?|Raphael;Raffaello|2
+Art & books|Painting|What is painting onto wet plaster called?|Fresco|2
+Art & books|Painting|Which English artist painted industrial scenes with matchstick figures?|L. S. Lowry;LS Lowry;Lowry|2
+Art & books|Painting|Which Mexican muralist was married to Frida Kahlo?|Diego Rivera;Rivera|2
+Art & books|Painting|Which Japanese artist is famous for polka dots and pumpkins?|Yayoi Kusama;Kusama|2
+Art & books|Painting|Which Dutch artist drew impossible staircases and interlocking birds?|M. C. Escher;MC Escher;Escher|2
+Art & books|Painting|Who painted A Sunday Afternoon on the Island of La Grande Jatte?|Georges Seurat;Seurat|3
+Art & books|Painting|Who painted The Garden of Earthly Delights?|Hieronymus Bosch;Bosch|3
+Art & books|Painting|Who painted Las Meninas?|Diego Velazquez;Velazquez|3
+Art & books|Painting|Who painted The Arnolfini Portrait?|Jan van Eyck;van Eyck|3
+Art & books|Painting|Which Spaniard painted The Third of May 1808?|Francisco Goya;Goya|3
+Art & books|Painting|Which American artist made giant shiny balloon dog sculptures?|Jeff Koons;Koons|3
+Art & books|Sculpture|Which ancient Greek statue of a goddess has no arms?|Venus de Milo|1
+Art & books|Sculpture|Which British sculptor made the Angel of the North?|Antony Gormley;Gormley|2
+Art & books|Sculpture|What is Michelangelo's sculpture of Mary holding the dead Jesus called?|Pieta|2
+Art & books|Sculpture|Which British sculptor is known for large reclining figures with holes in them?|Henry Moore;Moore|2
+Art & books|Sculpture|Which French sculptor designed the Statue of Liberty?|Frederic Auguste Bartholdi;Bartholdi|3
+Art & books|Sculpture|Which Baroque sculptor designed the colonnade of St Peter's Square?|Gian Lorenzo Bernini;Bernini|3
+Art & books|Sculpture|Which Swiss sculptor made tall, thin, walking figures?|Alberto Giacometti;Giacometti|3
+Art & books|Museums|In which city is the Uffizi Gallery?|Florence;Firenze|2
+Art & books|Museums|In which city is the Hermitage Museum?|St Petersburg;Saint Petersburg|2
+Art & books|Museums|Which New York museum is built as a white spiral?|Guggenheim;Solomon R. Guggenheim Museum|2
+Art & books|Museums|Which London gallery is in a former power station?|Tate Modern|2
+Art & books|Museums|Which Paris museum is in a former railway station?|Musee d'Orsay;Orsay;dOrsay|2
+Art & books|Architecture|Which Paris landmark was built for the 1889 World's Fair?|Eiffel Tower|1
+Art & books|Architecture|Which temple to Athena stands on the Acropolis?|Parthenon|1
+Art & books|Architecture|Which style of building has pointed arches and flying buttresses?|Gothic|2
+Art & books|Architecture|Which American architect designed Fallingwater and the Guggenheim?|Frank Lloyd Wright;Lloyd Wright|3
+Art & books|Architecture|Which architect designed the Guggenheim Museum in Bilbao?|Frank Gehry;Gehry|3
+Art & books|Architecture|Which Danish architect designed the Sydney Opera House?|Jorn Utzon;Utzon|3
+Art & books|Novels|Who wrote Nineteen Eighty-Four?|George Orwell;Orwell|1
+Art & books|Novels|Who wrote The Great Gatsby?|F. Scott Fitzgerald;Scott Fitzgerald;Fitzgerald|1
+Art & books|Novels|Who wrote The Lord of the Rings?|J. R. R. Tolkien;JRR Tolkien;Tolkien|1
+Art & books|Novels|Who wrote The Da Vinci Code?|Dan Brown;Brown|1
+Art & books|Novels|In The Hitchhiker's Guide to the Galaxy, what is the answer to life, the universe and everything?|42|1
+Art & books|Novels|Who wrote Jane Eyre?|Charlotte Bronte;Charlotte Brontë|2
+Art & books|Novels|Who wrote Wuthering Heights?|Emily Bronte;Emily Brontë|2
+Art & books|Novels|Who wrote Of Mice and Men?|John Steinbeck;Steinbeck|2
+Art & books|Novels|Who wrote Little Women?|Louisa May Alcott;Alcott|2
+Art & books|Novels|Who wrote Don Quixote?|Miguel de Cervantes;Cervantes|2
+Art & books|Novels|Who wrote Les Miserables?|Victor Hugo;Hugo|2
+Art & books|Novels|Who wrote Dracula?|Bram Stoker;Stoker|2
+Art & books|Novels|Who wrote The Handmaid's Tale?|Margaret Atwood;Atwood|2
+Art & books|Novels|Who wrote Lord of the Flies?|William Golding;Golding|2
+Art & books|Novels|Who wrote Fahrenheit 451?|Ray Bradbury;Bradbury|2
+Art & books|Novels|Who wrote The Hitchhiker's Guide to the Galaxy?|Douglas Adams;Adams|2
+Art & books|Novels|Which Dickens novel opens It was the best of times, it was the worst of times?|A Tale of Two Cities;Tale of Two Cities|2
+Art & books|Novels|In Jane Eyre, who is the master of Thornfield Hall?|Mr Rochester;Rochester;Edward Rochester|2
+Art & books|Novels|Who is the heroine of Pride and Prejudice?|Elizabeth Bennet;Elizabeth;Lizzy Bennet;Lizzy|2
+Art & books|Novels|Who wrote The Count of Monte Cristo?|Alexandre Dumas;Dumas|2
+Art & books|Novels|Who wrote The Hunger Games?|Suzanne Collins;Collins|2
+Art & books|Novels|Who wrote Gulliver's Travels?|Jonathan Swift;Swift|2
+Art & books|Novels|Who wrote The Picture of Dorian Gray?|Oscar Wilde;Wilde|2
+Art & books|Novels|Who wrote Beloved?|Toni Morrison;Morrison|3
+Art & books|Novels|Who wrote Ulysses?|James Joyce;Joyce|3
+Art & books|Novels|Who wrote Mrs Dalloway?|Virginia Woolf;Woolf|3
+Art & books|Novels|Which novelist wrote Middlemarch under a man's name?|George Eliot;Mary Ann Evans|3
+Art & books|Novels|Who wrote Catch-22?|Joseph Heller;Heller|3
+Art & books|Novels|Who wrote Things Fall Apart?|Chinua Achebe;Achebe|3
+Art & books|Novels|Who wrote The Kite Runner?|Khaled Hosseini;Hosseini|3
+Art & books|Sea tales|Who wrote Twenty Thousand Leagues Under the Seas?|Jules Verne;Verne|1
+Art & books|Sea tales|Which epic by Homer follows a hero's ten-year voyage home?|The Odyssey;Odyssey|1
+Art & books|Sea tales|What is the name of the island where Peter Pan lives?|Neverland;Never Land;Never Never Land|1
+Art & books|Sea tales|Who is the young narrator of Treasure Island?|Jim Hawkins;Jim;Hawkins|2
+Art & books|Sea tales|What is the name of Long John Silver's parrot?|Captain Flint;Flint|2
+Art & books|Sea tales|In Life of Pi, what is the tiger called?|Richard Parker|2
+Art & books|Sea tales|Which one-eyed giant did Odysseus blind?|Polyphemus;Cyclops|2
+Art & books|Sea tales|What is the name of Captain Hook's ship?|Jolly Roger;The Jolly Roger|2
+Art & books|Sea tales|Who wrote Life of Pi?|Yann Martel;Martel|3
+Art & books|Sea tales|Who wrote Captains Courageous?|Rudyard Kipling;Kipling|3
+Art & books|Sea tales|Which Joseph Conrad story follows a steamboat journey up the Congo?|Heart of Darkness|3
+Art & books|Poetry|What kind of Japanese poem has 17 syllables?|Haiku|1
+Art & books|Poetry|How many lines does a sonnet have?|14|1
+Art & books|Poetry|Which Scottish poet wrote Auld Lang Syne?|Robert Burns;Burns;Rabbie Burns|1
+Art & books|Poetry|Who wrote Do not go gentle into that good night?|Dylan Thomas;Thomas|2
+Art & books|Poetry|Which poet wandered lonely as a cloud and saw daffodils?|William Wordsworth;Wordsworth|2
+Art & books|Poetry|Who wrote the epic poem Paradise Lost?|John Milton;Milton|2
+Art & books|Poetry|Who wrote The Charge of the Light Brigade?|Alfred Tennyson;Tennyson;Lord Tennyson|2
+Art & books|Poetry|Who wrote the Divine Comedy?|Dante;Dante Alighieri|2
+Art & books|Poetry|Who wrote The Waste Land?|T. S. Eliot;TS Eliot|3
+Art & books|Poetry|Which Persian poet is famous for the Rubaiyat?|Omar Khayyam;Khayyam|3
+Art & books|Poetry|Who wrote Leaves of Grass?|Walt Whitman;Whitman|3
+Art & books|Plays|Which Shakespeare play is about star-crossed lovers in Verona?|Romeo and Juliet|1
+Art & books|Plays|In which London theatre were many of Shakespeare's plays first staged?|The Globe;Globe;Globe Theatre|1
+Art & books|Plays|Which Shakespeare king divides his kingdom between his daughters?|King Lear;Lear|2
+Art & books|Plays|Who is the scheming villain of Othello?|Iago|2
+Art & books|Plays|Who wrote Death of a Salesman?|Arthur Miller;Miller|2
+Art & books|Plays|In which Shakespeare play does the fairy Puck appear?|A Midsummer Night's Dream;Midsummer Night's Dream|2
+Art & books|Plays|Who wrote Pygmalion?|George Bernard Shaw;Bernard Shaw;Shaw|3
+Art & books|Plays|Who wrote A Doll's House?|Henrik Ibsen;Ibsen|3
+Art & books|Plays|Which Greek playwright wrote Oedipus Rex?|Sophocles|3
+Art & books|Children's books|Who wrote the Harry Potter books?|J. K. Rowling;JK Rowling;Rowling|1
+Art & books|Children's books|Who wrote The Cat in the Hat?|Dr. Seuss;Dr Seuss;Seuss|1
+Art & books|Children's books|What do the children walk through to reach Narnia?|Wardrobe;A wardrobe|1
+Art & books|Children's books|Who wrote Alice's Adventures in Wonderland?|Lewis Carroll;Carroll|1
+Art & books|Children's books|Who wrote The Tale of Peter Rabbit?|Beatrix Potter;Potter|1
+Art & books|Children's books|In Charlotte's Web, what kind of animal is Wilbur?|Pig|1
+Art & books|Children's books|Which bear came from darkest Peru?|Paddington;Paddington Bear|1
+Art & books|Children's books|Whose nose grows longer every time he tells a lie?|Pinocchio|1
+Art & books|Children's books|Who wrote The Very Hungry Caterpillar?|Eric Carle;Carle|2
+Art & books|Children's books|Who wrote The Gruffalo?|Julia Donaldson;Donaldson|2
+Art & books|Children's books|Who wrote Where the Wild Things Are?|Maurice Sendak;Sendak|2
+Art & books|Children's books|Who wrote The Wind in the Willows?|Kenneth Grahame;Grahame|3
+Art & books|Children's books|Who wrote Anne of Green Gables?|L. M. Montgomery;LM Montgomery;Montgomery|3
+Art & books|Fantasy|Which hobbit carries the One Ring to Mordor?|Frodo;Frodo Baggins|1
+Art & books|Fantasy|Who is headmaster of Hogwarts for most of the Harry Potter books?|Albus Dumbledore;Dumbledore|1
+Art & books|Fantasy|Who wrote the Discworld novels?|Terry Pratchett;Pratchett|2
+Art & books|Fantasy|Who wrote The War of the Worlds?|H. G. Wells;HG Wells;Wells|2
+Art & books|Fantasy|Who wrote the novel Dune?|Frank Herbert;Herbert|2
+Art & books|Fantasy|Who wrote I, Robot and the Foundation series?|Isaac Asimov;Asimov|2
+Art & books|Fantasy|In His Dark Materials, what are people's animal companions called?|Daemons;Daemon|3
+Art & books|Detectives|Who created Sherlock Holmes?|Arthur Conan Doyle;Conan Doyle;Doyle|1
+Art & books|Detectives|What is the name of Sherlock Holmes's doctor friend?|Dr Watson;John Watson;Watson|1
+Art & books|Detectives|Who is Sherlock Holmes's arch-enemy?|Professor Moriarty;Moriarty|2
+Art & books|Detectives|Which Agatha Christie novel traps ten strangers on an island?|And Then There Were None|2
+Art & books|Detectives|What is Miss Marple's first name?|Jane|3
+Art & books|Detectives|Which Belgian author created Inspector Maigret?|Georges Simenon;Simenon|3
+Art & books|Myth|Who is the king of the Greek gods?|Zeus|1
+Art & books|Myth|Who is the Roman goddess of love?|Venus|1
+Art & books|Myth|Which Norse god wields a hammer?|Thor|1
+Art & books|Myth|Which hero performed twelve labours?|Heracles;Hercules|1
+Art & books|Myth|Which monster was half man and half bull?|Minotaur|1
+Art & books|Myth|Who opened a jar that released all the evils into the world?|Pandora|1
+Art & books|Myth|Which Greek hero's only weak spot was his heel?|Achilles|1
+Art & books|Myth|Who is the Greek goddess of wisdom?|Athena;Athene|1
+Art & books|Myth|Who is the Norse god of mischief?|Loki|1
+Art & books|Myth|Which hero cut off Medusa's head?|Perseus|2
+Art & books|Myth|Which Greek messenger god wears winged sandals?|Hermes|2
+Art & books|Myth|What is the Norse hall where slain warriors feast?|Valhalla|2
+Art & books|Myth|Which Egyptian god of the dead has a jackal's head?|Anubis|2
+Art & books|Myth|Which winged horse sprang from Medusa's neck?|Pegasus|2
+Art & books|Myth|What was the Roman god of the sea called?|Neptune|2
+Art & books|Myth|What were the half-bird women who lured sailors with their song?|Sirens;Siren|2
+Art & books|Myth|Which whirlpool monster lurked opposite Scylla?|Charybdis|3
+Words|Wordplay|What is a word that means the same as another word called?|Synonym|1
+Words|Wordplay|What is a word made by rearranging the letters of another called?|Anagram|1
+Words|Wordplay|What is a joke that plays on a word's double meaning called?|Pun|1
+Words|Wordplay|What is a short story with animal characters that teaches a moral called?|Fable|1
+Words|Wordplay|What is the & symbol called?|Ampersand|1
+Words|Wordplay|What is a phrase like jumbo shrimp, made of contradictory words, called?|Oxymoron|2
+Words|Wordplay|What is a comparison saying one thing is another, without like or as, called?|Metaphor|2
+Words|Wordplay|What is a mild word used in place of a harsh one, like passed away, called?|Euphemism|2
+Words|Wordplay|What are the three dots that show something left out called?|Ellipsis|2
+Words|Wordplay|What is the wavy mark over the n in the Spanish word manana called?|Tilde|2
+Words|Wordplay|Swapping the first sounds of two words, as in tease my ears, is called what?|Spoonerism|3
+Words|Groups|What is a group of whales called?|Pod|1
+Words|Groups|What is a group of puppies or kittens born together called?|Litter|1
+Words|Groups|What is a group of ships called?|Fleet;Flotilla|1
+Words|Groups|What is a group of geese in flight called?|Skein|3
+Words|Groups|What is a group of ravens called?|Unkindness|3
+Words|Groups|What is a group of rhinos called?|Crash|3
+Words|Groups|What is a group of jellyfish called?|Smack;Bloom|3
+Words|Phobias|Arachnophobia is a fear of what?|Spiders|1
+Words|Phobias|What is the fear of open or crowded spaces called?|Agoraphobia|2
+Words|Phobias|Glossophobia is the fear of what?|Public speaking;Speaking in public|3
+Words|Phobias|What is the fear of the number 13 called?|Triskaidekaphobia|3
+Words|Grammar|What kind of word names a person, place or thing?|Noun|1
+Words|Grammar|What kind of word describes a noun, like big or red?|Adjective|1
+Words|Grammar|What is the plural of mouse?|Mice|1
+Words|Grammar|What is the past tense of swim?|Swam|1
+Words|Grammar|What kind of word stands in for a noun, like he, she or it?|Pronoun|1
+Words|Grammar|What is the plural of crisis?|Crises|2
+Words|Grammar|What is the plural of fungus?|Fungi;Funguses|2
+Words|Grammar|What kind of word joins clauses, like and, but or because?|Conjunction;Conjunctions|2
+Words|Grammar|What kind of word shows position, like under, over or beside?|Preposition|2
+Words|Languages|What is the official language of Argentina?|Spanish|1
+Words|Languages|What is the first letter of the Greek alphabet?|Alpha|1
+Words|Languages|What is the last letter of the Greek alphabet?|Omega|1
+Words|Languages|In Spanish, what does gracias mean?|Thank you;Thanks|1
+Words|Languages|Which Hawaiian word means both hello and goodbye?|Aloha|1
+Words|Languages|In Japanese, what does sayonara mean?|Goodbye;Farewell|1
+Words|Languages|Which Indian language has the most native speakers?|Hindi|2
+Words|Languages|What is the national language of Pakistan?|Urdu|2
+Words|Languages|What is the main language of Iran?|Persian;Farsi|2
+Words|Languages|Flemish is spoken mainly in which country?|Belgium|2
+Words|Languages|What is the Hebrew word for peace, also used as a greeting?|Shalom|2
+Words|Languages|What are the Chinese characters used in written Japanese called?|Kanji|2
+Words|Languages|What is the Welsh name for Wales?|Cymru|3
+Words|Latin|What does per annum mean?|Per year;Each year;A year;Yearly;Annually|2
+Words|Latin|What does bona fide literally mean?|In good faith;Good faith|2
+Words|Latin|What does terra firma mean?|Solid ground;Firm ground;Firm land;Dry land|2
+Words|Latin|What does magnum opus mean?|Great work;Masterpiece|2
+Words|Latin|What does e.g. stand for in Latin?|Exempli gratia|3
+Words|Latin|What does i.e. stand for in Latin?|Id est|3
+Words|Latin|What does the traditional US motto E pluribus unum mean?|Out of many, one;From many, one;Out of many one|3
+Words|Acronyms|What does ASAP stand for?|As soon as possible|1
+Words|Acronyms|What does the V in VIP stand for?|Very|1
+Words|Acronyms|What does FAQ stand for?|Frequently asked questions|1
+Words|Acronyms|What does DIY stand for?|Do it yourself|1
+Words|Acronyms|What does PIN stand for, as in a bank card PIN?|Personal identification number|2
+Words|Acronyms|What does the S in SCUBA stand for?|Self-contained;Self contained|3
+Words|Acronyms|What does AWOL stand for?|Absent without leave;Absent without official leave|3
+Words|Acronyms|What does GIF stand for?|Graphics Interchange Format|3
+Words|Origins|Which language gave English the word safari?|Swahili|2
+Words|Origins|Which language gave English the word yacht?|Dutch|2
+Words|Origins|Which language gave English the word fjord?|Norwegian|2
+Words|Origins|The word berserk comes from the language of which raiders?|Vikings;Norse;Old Norse|2
+Words|Origins|Quarantine comes from the Italian for how many days?|40|2
+Words|Origins|The word salary comes from the Latin for which valuable mineral?|Salt|2
+Words|Origins|Which Aztec language gave English the words chocolate and tomato?|Nahuatl|3
+Words|Origins|Which language gave English the word kayak?|Inuit;Inuktitut;Inuit languages|3
+Words|Origins|The word muscle comes from the Latin for which little animal?|Mouse|3
+Words|Origins|The word disaster literally means a bad what?|Star|3
+Words|Nautical|What is the front of a ship called?|Bow|1
+Words|Nautical|What do sailors call someone clumsy and new to the sea?|Landlubber;Lubber|1
+Words|Nautical|What does a sailor mean by aye aye?|Yes;Understood;Will do|1
+Words|Nautical|What word means toward the back of a ship?|Aft;Astern|2
+Words|Nautical|What is a ship's prison called?|Brig|2
+Words|Nautical|What was the punishment of dragging a sailor under a ship's hull called?|Keelhauling;Keelhaul|2
+Words|Nautical|What do sailors call the bottom of the sea, where drowned men go?|Davy Jones's locker;Davy Jones locker|2
+Words|Nautical|What does avast mean?|Stop;Halt;Stop that|2
+Words|Nautical|What is a sailor's bed or bunk on board called?|Berth;Bunk|2
+Words|Nautical|Which officer is in charge of a ship's rigging, anchors and deck crew?|Boatswain;Bosun|3
+Words|Nautical|What is the rope used to hoist a sail called?|Halyard;Halliard|3
+Words|Nautical|What is the load line painted on a ship's hull called?|Plimsoll line;Plimsoll|3
+Words|Nautical|How many bells are rung at the end of a four-hour watch?|8|3
+Words|Nautical|When a ship leans to one side because of uneven cargo, what is it said to have?|List;A list|3
+Words|Letters|How many letters are in the English alphabet?|26|1
+Words|Letters|How many vowels are there in the English alphabet, not counting Y?|5|1
+Words|Letters|Which is the most commonly used letter in English?|!E|2
+Words|Letters|Which Greek letter names the ratio of a circle's circumference to its diameter?|Pi|1
+Words|Letters|Which Greek letter is shaped like a triangle as a capital?|Delta|2
+Words|Books|What do you call a book of synonyms?|Thesaurus|1
+Words|Books|What is a list explaining hard words at the back of a book called?|Glossary|2
+Words|Books|What is the study of where words come from called?|Etymology|2
+Words|Books|Who published a famous English dictionary in 1755?|Samuel Johnson;Dr Johnson;Johnson|2
+Words|Books|What is an author's made-up name, or nom de plume, also called?|Pen name;Pseudonym|2
+Words|Books|What is a person who writes dictionaries called?|Lexicographer|3
+Words|Grammar|What is an abbreviation said letter by letter, like BBC, called?|Initialism|3
+Words|Languages|What is the French word for thank you?|Merci|1
+Words|Languages|What is the German word for please?|Bitte|2
+Words|Languages|What does deja vu literally mean?|Already seen|2
+Words|Languages|What does faux pas literally mean?|False step|3
+Words|Origins|What is a fortnight?|Two weeks;14 days;Fourteen days;14|1
+Words|Nautical|What is the tall upright pole that carries a ship's sails?|Mast|1
+Words|Nautical|What is a rebellion by a ship's crew against its officers called?|Mutiny|1
+Words|Nautical|What is the board or bridge for walking between a ship and the shore?|Gangplank;Gangway|1
+Words|Nautical|What is the side of a ship sheltered from the wind called?|Leeward;Lee;Lee side|2
+Words|Nautical|What is the horizontal spar that a square sail hangs from?|Yard;Yardarm|3
+General|Flags|Which country's flag has a red maple leaf?|Canada|1
+General|Flags|Which country's flag is a red circle on a white background?|Japan|1
+General|Flags|Which UK nation's flag shows a red dragon?|Wales|1
+General|Flags|How many stripes are on the flag of the United States?|13|1
+General|Flags|Which country's flag is green with a yellow diamond and a starry blue globe?|Brazil|2
+General|Currency|What is the currency of the United Kingdom?|Pound;Pound sterling;Sterling|1
+General|Currency|What is the currency of India?|Rupee;Indian rupee|1
+General|Currency|What is the currency of Mexico?|Peso;Mexican peso|2
+General|Currency|What is the currency of China?|Yuan;Renminbi|2
+General|Currency|What is the currency of Russia?|Rouble;Ruble|2
+General|Currency|What is the currency of South Korea?|Won|2
+General|Currency|What is the currency of Thailand?|Baht|3
+General|Currency|What is the currency of Brazil?|Real;Reais|3
+General|Currency|What is the currency of Sweden?|Krona;Kronor;Swedish krona|3
+General|Brands|Which sportswear brand's logo is a swoosh?|Nike|1
+General|Brands|Which company did Bill Gates and Paul Allen found?|Microsoft|1
+General|Brands|Which company did Jeff Bezos found in 1994?|Amazon|1
+General|Brands|Which German car maker's name means people's car?|Volkswagen;VW|1
+General|Brands|Which Japanese company makes the Switch games console?|Nintendo|1
+General|Brands|Which car maker's logo is a prancing horse?|Ferrari|1
+General|Brands|Which social network did Mark Zuckerberg co-found?|Facebook|1
+General|Brands|Which Korean company makes Galaxy phones?|Samsung|1
+General|Brands|Which music streaming service was founded in Sweden in 2006?|Spotify|1
+General|Brands|Which Italian car maker's logo is a charging bull?|Lamborghini|2
+General|Brands|Which coffee chain is named after a character in Moby-Dick?|Starbucks|2
+General|Brands|Which toy company makes Barbie?|Mattel|2
+General|Brands|What does the H in H&M stand for?|Hennes|3
+General|Inventions|Who developed a long-lasting light bulb in 1879?|Thomas Edison;Edison|1
+General|Inventions|Which Scottish engineer's improved steam engine powered the Industrial Revolution?|James Watt;Watt|2
+General|Inventions|What did James Dyson famously make without a bag?|Vacuum cleaner;Vacuum;Hoover|2
+General|Inventions|Which Italian is credited with inventing radio?|Guglielmo Marconi;Marconi|2
+General|Inventions|What did Benjamin Franklin invent to protect buildings in storms?|Lightning rod;Lightning conductor|2
+General|Inventions|Which German built the first practical petrol-powered car, in 1886?|Karl Benz;Benz;Carl Benz|2
+General|Inventions|Which drink did pharmacist John Pemberton invent in 1886?|Coca-Cola;Coke|2
+General|Inventions|In which country was the Rubik's Cube invented?|Hungary|2
+General|Inventions|Bluetooth is named after a king of which country?|Denmark|2
+General|Inventions|Which material did Wallace Carothers invent at DuPont in 1935?|Nylon|3
+General|Games|How many cards are in a standard deck, without jokers?|52|1
+General|Games|Which video game plumber wears a red cap?|Mario;Super Mario|1
+General|Games|Which video game features blocks, Steve and exploding creepers?|Minecraft|1
+General|Games|What colour is Pac-Man?|Yellow|1
+General|Games|Which falling-blocks game was created in the Soviet Union?|Tetris|1
+General|Games|Which yellow electric Pokemon is the series mascot?|Pikachu|1
+General|Games|What is the cheapest property on a standard Monopoly board?|Old Kent Road;Mediterranean Avenue|2
+General|Games|Which company created Sonic the Hedgehog?|Sega|2
+General|Games|How many squares are in a standard Sudoku grid?|81|2
+General|Games|How many tiles are in a standard English Scrabble set?|100|3
+General|Games|How many dots are there on a standard die in total?|21|3
+General|Calendar|How many days are in a leap year?|366|1
+General|Calendar|Which month has 28 days in most years?|February|1
+General|Calendar|Which wedding anniversary is the golden one?|50;50th;fiftieth|1
+General|Calendar|Which day of the week is named after Saturn?|Saturday|1
+General|Calendar|Which wedding anniversary is the silver one?|25;25th;twenty-fifth|2
+General|Calendar|Which day of the week is named after Thor?|Thursday|2
+General|Calendar|Which star sign is represented by an archer?|Sagittarius|2
+General|Calendar|In the Chinese zodiac, which animal was 2024 the year of?|Dragon|2
+General|Calendar|Hogmanay is the Scottish celebration of what?|New Year;New Year's Eve;New Years Eve|2
+General|Calendar|What is the day after Shrove Tuesday called?|Ash Wednesday|2
+General|Calendar|How many minutes are in a day?|1440|3
+General|Numbers|What is the Roman numeral for 50?|!L|1
+General|Numbers|What is the Roman numeral for 1,000?|!M|1
+General|Numbers|How many sides does a hexagon have?|6|1
+General|Numbers|What is the square root of 144?|12|1
+General|Numbers|How many is a baker's dozen?|13|1
+General|Numbers|How many years are in a millennium?|1000|1
+General|Numbers|How many zeros are in one million?|6|1
+General|Numbers|What is pi to two decimal places?|3.14|1
+General|Numbers|How many is a gross?|144|2
+General|Landmarks|In which country is Stonehenge?|England;United Kingdom;UK;Britain|1
+General|Landmarks|Which London bridge opens in the middle to let ships through?|Tower Bridge|1
+General|Sea lore|Which legendary island city sank beneath the sea in a single day?|Atlantis|1
+General|Sea lore|Which large seabird is said to bring bad luck if a sailor kills one?|Albatross|1
+General|Sea lore|Sailors may have mistaken manatees for which creatures?|Mermaids;Mermaid|2
+General|Sea lore|Complete the saying: Red sky at night, sailor's delight; red sky in the morning...|Sailor's warning;Sailors take warning;Shepherd's warning|2
+General|Sea lore|What is the Bermuda Triangle also called?|Devil's Triangle;Devils Triangle|3
+General|Numbers|How many hours are in a week?|168|2
+General|Numbers|How many seconds are in an hour?|3600|2
+General|Numbers|How many players sit at a game of bridge?|4|2
+General|Signs|What shape is a standard stop sign?|Octagon|1
+General|Signs|What is the emergency phone number in the United Kingdom?|999|1
+General|Signs|What is the emergency phone number in the United States?|911|1
+General|Hobbies|What does a philatelist collect?|Stamps|2
+General|Hobbies|What does a numismatist collect?|Coins;Money|3
+General|Gems|Which gem is formed inside an oyster?|Pearl|1
+General|Gems|Which green gemstone is a kind of beryl?|Emerald|2
+General|Gems|What is the birthstone for April?|Diamond|3
+General|Sea lore|Which distress signal in Morse code is three dots, three dashes, three dots?|SOS|1
+General|Sea lore|What colour is the navigation light on a ship's port side?|Red|2
+General|Sea lore|Which knot makes a fixed loop at the end of a rope?|Bowline|3
+General|Landmarks|What is the rail tunnel under the English Channel called?|Channel Tunnel;Chunnel;Eurotunnel|1
+General|Words|What is the opposite of zenith?|Nadir|3

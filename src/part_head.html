@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broadside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=VT323&family=Pirata+One&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a tavern quiz shouted across cannon range at midnight
+   IDEA: every right answer is a cannon shot; the fleet is the scoreboard
+   PICTURE: 384x216 WebGL sea battle, ordered dither, lantern light, muzzle flashes
+   COLOUR and TYPE: near-black, ember, treasure gold, blood red; Pirata One for the logo, IM Fell English SC for big words, VT323 for the rest
+   LAYOUT: battle on top, the question and four answers below, nothing else */
+:root{color-scheme:dark;--bg:#050304;--ink:#d9c7a3;--ember:#e0782c;--brass:#b8913f;--dim:#8a7a5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.25 VT323,monospace;overflow-x:clip;min-height:100vh}
+.wrap{max-width:960px;margin:auto;padding:10px 10px 28px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+h1{font:400 clamp(30px,6vw,44px)/1 "Pirata One",serif;margin:0;color:var(--ember);text-shadow:0 0 12px #e0782c55}
+.sub{color:var(--dim);font-size:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.icon,.ghost{font:20px VT323;background:#1a1210;color:var(--ink);border:1px solid #3a2a1c;padding:8px 14px;min-height:44px;cursor:pointer}
+.ghost:hover,.icon:hover{border-color:var(--brass)}
+.stage{position:relative;border:2px solid #2a1c12;box-shadow:0 0 0 6px #0d0807,0 0 60px #e0782c18}
+canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;background:#000;cursor:crosshair}
+.ov{position:absolute;inset:0;display:none;padding:14px;overflow:auto;place-items:center;background:radial-gradient(ellipse at center,#000000a8,#000000e8)}
+.ov.on{display:grid}
+#home{background:linear-gradient(to bottom,#0000 0%,#000000b0 45%,#000000e8)}
+.card{max-width:600px;width:100%;text-align:center}
+.kicker{font:400 clamp(40px,8vw,64px)/1 "Pirata One",serif;color:#f0c890;text-shadow:0 3px 0 #000,0 0 24px #e0782c40}
+.kicker small{display:block;font:18px VT323;color:#a8977a;letter-spacing:3px;margin-top:6px}
+.kicker.sm{font-size:clamp(30px,6vw,44px)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px}
+.btn{font:24px VT323;letter-spacing:2px;background:#2a160c;color:#f0c890;border:2px solid var(--brass);padding:8px 22px;min-height:50px;cursor:pointer;text-transform:uppercase}
+.btn:hover{background:#3a1e10}.btn:disabled,.ghost:disabled{opacity:.35;cursor:not-allowed}
+.note{color:#a8977a;font-size:18px;margin:6px 0}
+.lh{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;text-transform:uppercase}
+.lob{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #3a2a1c;background:#120c0acc;padding:6px 6px 6px 12px;margin-top:6px;text-align:left}
+.lob b{font-weight:400;color:#f0c890}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #2a1c12;padding:8px 0;text-align:left}
+.opt>span{color:var(--dim)}
+.seg{display:flex}.seg button{font:19px VT323;background:#120c0a;color:var(--dim);border:1px solid #3a2a1c;padding:6px 12px;min-height:40px;cursor:pointer}
+.seg button.on{background:#2a160c;color:#f0c890;border-color:var(--brass)}
+#custom{background:linear-gradient(90deg,#000000d8 0,#000000a8 40%,#0000 66%);place-items:center start}#custom .card{max-width:430px;text-align:left}
+#custom .kicker{font-size:clamp(26px,4.5vw,34px)}#custom .btn{min-height:40px;padding:4px 20px}
+.czl{font:15px VT323;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin:8px 0 3px}
+.seg.cz{flex-wrap:wrap;gap:3px}.seg.cz button{display:inline-flex;align-items:center;gap:5px;font-size:17px;padding:3px 8px;min-height:32px}
+.seg.cz i{display:block;width:12px;height:12px;border:1px solid #0008}
+.seg.cz canvas{width:28px;height:18px;image-rendering:pixelated;display:block}.seg.des button{padding:2px 3px;min-height:28px}
+.seg.sw button{padding:0;width:28px;min-height:28px;justify-content:center}.seg.sw i{width:20px;height:16px}
+.czrow{display:flex;align-items:center;gap:12px;margin-top:6px}#czFlag{width:58px;height:36px;image-rendering:pixelated;border:1px solid #3a2a1c;flex:none}#czName{text-align:left;margin:0;font-size:17px}
+.czn{display:flex;gap:6px;flex:1;min-width:0}.czn input{flex:1;font:22px VT323;padding:4px 10px;border:1px solid #5a4024;background:#120a06;color:var(--ink);min-height:36px}.czn input:focus{border-color:#ffc847;outline:none}.czn .ghost{min-height:36px;padding:4px 12px;font-size:18px}
+.note.bad{color:#ff8a5a;margin:2px 0;min-height:0}.note.bad:empty{display:none}
+.lgh{justify-content:center}#lgFlag{width:48px;height:30px;image-rendering:pixelated;border:1px solid #3a2a1c}#lgName{margin:0;font-size:20px;color:var(--ink)}
+.lgs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0}.lgs div{background:#120c0a;border:1px solid #2a1c12;padding:3px 4px}.lgs b{display:block;font:400 23px/1 VT323;color:#f0c890}.lgs i{font:15px VT323;color:var(--dim);font-style:normal}
+.lgc{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px}.lgc div{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:8px;font:17px VT323;text-align:left}.lgc span{color:var(--ink)}.lgc em{color:var(--dim);font-style:normal;text-align:right}
+.lgc u{display:block;height:8px;background:#1a1210;border:1px solid #2a1c12}.lgc s{display:block;height:100%;background:#c8963c}
+.czcols{display:flex;column-gap:18px;row-gap:0;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:10px}.step b{font-weight:400;min-width:20px;text-align:center;color:#f0c890}
+.step button{font:22px VT323;width:40px;height:40px;background:#120c0a;color:var(--ink);border:1px solid #3a2a1c;cursor:pointer}
+input{font:20px VT323;background:#120c0a;color:var(--ink);border:1px solid #3a2a1c;padding:6px 8px;width:100%;max-width:330px}
+.crew{margin:10px 0;display:grid;gap:4px}
+.crew div{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;background:#120c0acc;border-left:4px solid #555;text-align:left}
+.crew em{font-style:normal;color:var(--dim)}
+h2{font:400 clamp(36px,8vw,58px)/1 "IM Fell English SC",serif;color:#ffc847;margin:0 0 4px;text-shadow:0 3px 0 #3a1404}
+pre{font:19px VT323;background:#120c0a;border:1px solid #3a2a1c;padding:8px 10px;text-align:left;white-space:pre-wrap;margin:8px 0 10px}
+.qp{margin-top:10px}
+.tbar{height:8px;background:#1a1210;border:1px solid #3a2a1c}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c0281a,#e0782c 40%,#ffc847);transform-origin:left}
+.qmeta{display:flex;justify-content:space-between;color:var(--dim);font-size:18px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.qt{font-size:clamp(24px,4.4vw,34px);line-height:1.15;color:#f6e6c0;margin:4px 0 10px;min-height:2.3em}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ans button{font:clamp(20px,3.6vw,26px)/1.1 VT323;text-align:left;background:#1e110a;color:#f0dcb0;border:2px solid #5a4024;padding:10px 12px;min-height:64px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.ans button span{color:var(--brass);flex:none}
+.ans button:hover:not(:disabled){border-color:var(--brass);background:#2a160c}
+.ans button.pick{border-color:#ffc847;background:#3a220c}
+.ans button.right{border-color:#7ad04a;background:#1c3410;color:#e8ffd8}
+.ans button.wrong{border-color:#d03a2a;background:#3a120c}
+.ans button:disabled{cursor:default}
+.ans button.fade{opacity:.4}
+.tg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:18px;color:var(--dim)}
+.tg button{font:18px VT323;background:#120c0a;color:var(--ink);border:1px solid #3a2a1c;padding:4px 10px;min-height:36px;cursor:pointer}
+.tg button.on{border-color:#ff6a3a;color:#ffd0a0;background:#2a100a}
+.tg button:disabled{opacity:.3}
+.emo{display:flex;gap:6px;justify-content:flex-end;margin-top:-36px;pointer-events:none}.emo button{pointer-events:auto;font:18px VT323;background:none;border:1px solid #2a1c12;color:var(--dim);min-width:40px;min-height:36px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+@media (max-width:560px){.emo{margin-top:8px;justify-content:center}}
+
+[hidden]{display:none!important}
+.panel{min-height:210px}
+.kick{text-align:center;color:#c9b48a;letter-spacing:3px;text-transform:uppercase;font-size:18px;margin:0 0 4px}
+.res em b{font-weight:400;color:#ffb040}
+.catbig{font:400 clamp(38px,8vw,58px)/1 "IM Fell English SC",serif;color:#f0c890;text-align:center;margin:6px 0 2px;text-shadow:0 3px 0 #000}
+.hint{text-align:center;color:var(--dim);font-size:18px;margin-bottom:10px}
+.conf{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.conf button{font:clamp(22px,4vw,32px)/1 VT323;background:#1e110a;color:#f0dcb0;border:2px solid #5a4024;min-height:58px;cursor:pointer;padding:0}
+.conf button:hover:not(:disabled){border-color:var(--brass);background:#2a160c}
+.conf button.pick{border-color:#ffc847;background:#4a2a0c;color:#fff2c0}
+.conf button:disabled:not(.pick){opacity:.18;cursor:default;text-decoration:line-through}
+.typ{display:flex;gap:8px;margin-top:6px}
+.typ input{flex:1;max-width:none;font-size:clamp(24px,4.4vw,32px);padding:10px 12px;border:2px solid #5a4024;background:#120a06}
+.typ input:focus{border-color:#ffc847;outline:none}
+.typ .btn{min-width:120px}
+.wager{color:var(--dim);font-size:18px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wager b{font-weight:400;color:#ffc847}
+.truth{font-size:clamp(22px,4vw,30px);color:#e8ffd8;margin:2px 0 10px}.truth.big{font-size:clamp(30px,6.5vw,46px);color:#fff2c0;text-shadow:0 0 12px #c0620e88}.truth em{font-style:normal;color:var(--dim);font-size:.7em;margin-right:8px}
+.res{display:grid;gap:6px}
+.res div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#120c0a;border-left:4px solid #555;font-size:21px}
+.res div.ok{border-left-color:#7ad04a}.res div.no{border-left-color:#d03a2a}
+.res q{quotes:none;color:#f6e6c0}.res em{font-style:normal;color:var(--dim);flex:none}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.cats button{font:20px VT323;background:#120c0a;color:var(--ink);border:1px solid #3a2a1c;padding:8px 6px;min-height:48px;cursor:pointer}
+.cats button.on{background:#2a160c;color:#f0c890;border-color:var(--brass)}
+.arenas{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
+.arenas button{font:18px VT323;text-align:left;background:#120c0a;color:var(--ink);border:1px solid #3a2a1c;padding:0;min-height:50px;cursor:pointer;display:flex;align-items:stretch;overflow:hidden}
+.arenas button i{flex:0 0 30px;display:block}
+.arenas button span{padding:4px 8px;display:flex;flex-direction:column;justify-content:center;line-height:1.02}
+.arenas button small{font-size:14px;color:var(--dim)}
+.arenas button.on{background:#2a160c;color:#f0c890;border-color:var(--brass)}
+.arenas .rand{grid-column:1/-1;min-height:40px}.arenas .rand span{width:100%;align-items:center}
+@media (max-width:560px){#arena .note{display:none}.arenas{gap:4px;margin:6px 0}.arenas button{font-size:15px;min-height:38px}.arenas button i{flex-basis:10px}.arenas button small{display:none}.arenas .rand{min-height:34px}}
+@media (max-width:560px){.conf{grid-template-columns:repeat(5,1fr)}.cats{grid-template-columns:1fr 1fr}}
+/* landscape phones: picture on the left at full height, the round's controls beside it; menus take the whole screen */
+@media (orientation:landscape) and (max-height:520px){.wrap{max-width:none;display:grid;grid-template-columns:auto minmax(240px,1fr);column-gap:10px;padding:4px 8px 8px;align-items:start}
+ .top{grid-column:1/-1;margin-bottom:4px;align-items:center}h1{font-size:26px}.sub{display:none}.top .icon{min-height:34px;padding:2px 10px;font-size:17px}
+ .stage{grid-column:1;width:min(64vw,calc((100vh - 58px)*16/9))}.qp{grid-column:2;margin-top:0;max-height:calc(100vh - 54px);overflow:auto}
+ .conf{grid-template-columns:repeat(5,1fr)!important;gap:4px}.conf button{min-height:40px;font-size:24px}
+ .qmeta{font-size:15px;margin-top:2px}.catbig{font-size:34px;margin:2px 0}.kick{font-size:15px}.hint{font-size:15px;margin-bottom:6px}
+ .qt{font-size:22px;min-height:0;margin:2px 0 6px}#rQ{font-size:17px!important}.truth{font-size:22px;margin:0 0 6px}.truth.big{font-size:30px}
+ .typ{gap:4px}.typ input{font-size:22px;padding:6px 8px;min-width:0}.typ .btn{min-width:0;padding:4px 12px;min-height:44px}.wager{font-size:15px;margin-top:4px}
+ .res{gap:3px}.res div{font-size:17px;padding:4px 8px}.emo{margin-top:6px;justify-content:center}.emo button{min-height:32px}.ov{position:fixed;inset:0;z-index:20;padding:10px 14px}.ov .card{max-width:640px}}
+/* portrait phones: menus sit under the picture instead of squeezed inside it, so the scene stays visible above them */
+@media (orientation:portrait) and (max-width:760px){.ov{position:static;padding:12px 6px 18px;background:none!important}.ov.on{display:block}.ov .card,#custom .card{max-width:none;margin:0 auto;background:none;border:0;padding:0}
+ .lgc{grid-template-columns:1fr}.lgs b{font-size:21px}}
+</style></head><body>
+<div class="wrap">
+ <div class="top"><div><h1>Broadside</h1><div class="sub">A trivia duel at cannon range</div></div>
+  <div class="row"><button class="icon" id="menuB" hidden>Menu</button><button class="icon" id="help">How to play</button><button class="icon" id="mute">Sound: on</button><button class="icon" id="music">Music: on</button></div></div>
+ <div class="stage">
+  <canvas id="c"></canvas>
+  <div class="ov on" id="home"><div class="card">
+   <div class="kicker">Broadside<small>ONE ON ONE · BET YOUR POWDER · TYPE TO FIRE</small></div>
+   <div class="btns"><button class="btn" id="bDaily">Daily duel</button><button class="btn" id="bHost">Host a duel</button></div>
+   <div class="row"><button class="ghost" id="bPractice">Practice vs a bot</button><button class="ghost" id="bCust">Customize</button><button class="ghost" id="bLog">Captain's log</button></div>
+   <div id="lob"></div>
+   <div class="note" id="net"></div>
+  </div></div>
+  <div class="ov" id="setup"><div class="card">
+   <div class="kicker sm" id="sTitle">Host a duel</div>
+   <div class="note">Pick the waters you'll fight in.</div>
+   <div class="cats" id="cats"></div>
+   <div class="note" id="sMsg"></div>
+   <div class="row"><button class="ghost" id="sBack">Back</button><button class="btn" id="sGo">Open the lobby</button></div>
+  </div></div>
+  <div class="ov" id="arena"><div class="card">
+   <div class="kicker sm">Choose your waters</div>
+   <div class="note">Tap an arena to preview it behind this menu.</div>
+   <div class="arenas" id="arList"></div>
+   <div class="row"><button class="ghost" id="aBack">Back</button><button class="btn" id="aGo">Set sail</button></div>
+  </div></div>
+  <div class="ov" id="crew"><div class="card">
+   <div class="kicker sm" id="cTitle"></div><div class="note" id="cSub"></div>
+   <div class="crew" id="cList"></div>
+
+   <div class="row" id="cHost"><button class="ghost" id="cBotM">Remove bot</button><button class="ghost" id="cBotP">Duel a bot</button><button class="btn" id="cStart">Start duel</button></div>
+   <div class="row" style="margin-top:8px"><button class="ghost" id="cCust">Customize</button><button class="ghost" id="cLeave">Leave</button></div>
+  </div></div>
+  <div class="ov" id="log"><div class="card">
+   <div class="kicker sm">Captain's log</div>
+   <div class="czrow lgh"><canvas id="lgFlag" width="16" height="10"></canvas><div class="note" id="lgName"></div></div>
+   <div class="lgs" id="lgStats"></div>
+   <div class="note" id="lgEmpty">Nothing logged yet. Every duel you finish is recorded here.</div>
+   <div class="czl">Accuracy by category</div><div class="lgc" id="lgCats"></div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="lgDone">Done</button></div>
+  </div></div>
+  <div class="ov" id="naming"><div class="card">
+   <div class="kicker sm">Name your ship</div>
+   <div class="note">Rivals see it in duels and on your results. You can change it any time in Customize.</div>
+   <form class="typ" id="nmForm" autocomplete="off"><input id="nmIn" maxlength="20" aria-label="Ship name" spellcheck="false" autocapitalize="words"><button type="button" class="ghost" id="nmRand">Random</button></form>
+   <div class="note" id="nmMsg"></div>
+   <div class="row"><button class="btn" id="nmGo">Set sail</button></div>
+  </div></div>
+  <div class="ov" id="custom"><div class="card">
+   <div class="kicker sm">Customize</div>
+   <div class="czl">Ship name</div><div class="czrow"><canvas id="czFlag" width="16" height="10"></canvas><form class="czn" id="czNmF" autocomplete="off"><input id="czNm" maxlength="20" aria-label="Ship name" spellcheck="false" autocapitalize="words"><button type="button" class="ghost" id="czNmR">Random</button></form></div><div class="note bad" id="czNmMsg"></div><div class="note" id="czName" hidden></div>
+   <div class="czl">Ship</div><div class="seg cz" id="czShip"></div>
+   <div class="czl">Hull wood</div><div class="seg cz wood" id="czWood"></div>
+   <div class="czl">Flag</div><div class="seg cz des" id="czDes"></div>
+   <div class="czcols"><div><div class="czl">Field</div><div class="seg cz sw" id="czField"></div></div><div><div class="czl">Emblem</div><div class="seg cz sw" id="czEmb"></div></div></div>
+   <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn" id="czDone">Done</button></div>
+  </div></div>
+  <div class="ov" id="over"><div class="card">
+   <h2 id="oH"></h2><div class="note" id="oS"></div>
+   <div class="crew" id="oList"></div>
+   <pre id="share"></pre>
+   <div class="row"><button class="btn" id="oAgain">Rematch</button><button class="ghost" id="oCopy">Copy result</button><button class="ghost" id="oHome">Back to port</button></div>
+  </div></div>
+  <div class="ov" id="howto"><div class="card">
+   <div class="kicker sm">How to play</div>
+   <div class="note" style="font-size:21px;color:#d9c7a3;line-height:1.35;margin:12px 0;text-align:left">
+    <p>Ten questions, each from a different category. Before each one you see only its <b style="color:#ffd890;font-weight:400">category and subject</b>.</p>
+    <p>Bet your powder from <b style="color:#ffd890;font-weight:400">1 to 10</b> on how sure you are. Each number can be used once per duel, so save your 10 for what you know best.</p>
+    <p>Then type your answer. Small misspellings and surnames count. Right: that many cannonballs hit your rival. Wrong: a third of your guns fire and miss, the rest are duds.</p><p>Right answers in a row heat your guns: <b style="color:#ffd890;font-weight:400">×1.1, ×1.2, then ×1.3</b> damage.</p>
+    <p>Every hit wrecks a little more: holes, torn sails, fire, falling masts. Sink your rival or out-shoot them over ten rounds. Either way, the loser goes to the bottom.</p>
+   </div>
+   <div class="row"><button class="ghost" id="motB">Screen shake: on</button><button class="btn" id="hClose">Aye</button></div>
+  </div></div>
+ </div>
+ <div class="qp" id="qp" hidden>
+  <div class="tbar"><i id="tfill"></i></div>
+  <div class="qmeta"><span id="qRd"></span><span id="qScore"></span></div>
+  <div class="panel" id="pConf" hidden>
+   <div class="catbig" id="cKick"></div><div class="kick" id="cCat"></div>
+   <div class="hint" id="cHint">How sure are you? Each number fires once per duel.</div>
+   <div class="conf" id="conf"></div>
+  </div>
+  <div class="panel" id="pAns" hidden>
+   <div class="qt" id="qT"></div>
+   <form class="typ" id="typ" autocomplete="off"><input id="inp" maxlength="60" placeholder="Type your answer" aria-label="Your answer" spellcheck="false" autocapitalize="off"><button class="btn" id="fire">Fire</button></form>
+   <div class="wager"><span id="wMine"></span><span id="wTheirs"></span></div>
+  </div>
+  <div class="panel" id="pRev" hidden>
+   <div class="qt" id="rQ" style="min-height:0;font-size:22px;color:#a8977a"></div>
+   <div class="truth"><em>Answer</em><span id="rA"></span></div>
+   <div class="res" id="rRes"></div>
+  </div>
+  <div class="emo" id="emo"></div>
+ </div>
+</div>
+<script>
+/*W3*/
+/*JUDGE*/
+{

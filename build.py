@@ -1,0 +1,14 @@
+import json
+import os
+B=os.path.join(os.path.dirname(os.path.abspath(__file__)),'src')+'/'
+w=open(B+'w3.js').read()
+judge=open(B+'judge.js').read().replace('if(typeof module!=="undefined")module.exports=JUDGE;','')+'\n'+open(B+'warship.js').read()+'\n'+open(B+'ships.js').read()
+qs=[]
+for l in open(B+'bank.txt').read().strip().split('\n'):
+    p=l.split('|');assert len(p)==5 and p[4] in '123',l;p[4]=int(p[4]);qs.append(p)
+j=json.dumps(qs,ensure_ascii=False).replace('<','\\u003c')
+parts=[open(B+f).read() for f in['part_head.html','part_pre.js','part_engine.js','part_arena.js','part_logic.js','part_dither.js']]
+g=parts[0]+'\n'.join(parts[1:])+'\n}\n</script>\n</body></html>\n'
+g=g.replace('/*QS*/[]',j,1).replace('/*JUDGE*/',judge,1).replace('/*W3*/',w,1)
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'index.html'),'w').write(g)
+print(len(g),len(qs))
