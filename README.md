@@ -13,6 +13,10 @@ Duels with friends need a live relay between the players' browsers. Nothing is s
 
 ### Turning on duels on Vercel
 
+The game ships with this project's public Supabase URL and publishable key built in (`NET_DEFAULT` in `src/part_logic.js`), so a plain Vercel deploy of this repo already has working duels. To point it at a different Supabase project, either edit `NET_DEFAULT` or set the environment variables below; they take priority.
+
+#### Using your own Supabase project
+
 1. Create a free project at supabase.com. No tables or setup inside it are needed.
 2. In Supabase, open Project Settings > API and copy the **Project URL** and the **anon public** key. Some projects call it the **publishable** key.
 3. In Vercel, open the project > Settings > Environment Variables and add:

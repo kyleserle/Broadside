@@ -1357,8 +1357,11 @@ let ROOM=null,USER=null,SAMPLE=null,canSend=true,names={};
 const gotClaude=!!(window.claude&&window.claude.use);
 let CANJOIN=null,ROOMWHY="wait";
 // inside Claude the artifact room carries duels; on the open web (Vercel) a Supabase Realtime relay does, configured by /api/config
+// the project's public Supabase settings (URL + publishable key are meant to be public; Vercel env vars, via /api/config, override them)
+const NET_DEFAULT={url:"https://gygmcycwqgoxndnbgfcd.supabase.co",key:"sb_publishable_Mi1NOrs1jInvPSfC4VqRzg_RihZHVSQ"};
 async function webNet(){let cfg=window.BROADSIDE_NET||null;
  if(!cfg&&/^https?:$/.test(location.protocol))try{const r=await fetch("/api/config",{cache:"no-store"});if(r.ok)cfg=await r.json()}catch(e){}
+ if(!cfg||!cfg.url||!cfg.key)cfg=NET_DEFAULT;
  if(!cfg||!cfg.url||!cfg.key||typeof SBRT==="undefined"){ROOMWHY="nocfg";netNote();return}
  try{ROOM=await sbRoom(cfg.url,cfg.key)}catch(e){ROOMWHY="down";netNote();setTimeout(webNet,15000);return}
  ROOMWHY="ok";CANJOIN=true;MYBY=ROOM.by;const R=ROOM;R.onPeers(()=>lobbyList());R.onConnection(()=>netNote());netNote();linkJoin()}
