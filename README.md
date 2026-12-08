@@ -1,6 +1,6 @@
 # Broadside
 
-A trivia duel at cannon range. Two ships circle each other; every right answer fires a broadside, every wrong one costs you powder. Built as a single-page claude.ai artifact.
+A trivia duel at cannon range. Two ships circle each other; every right answer fires a broadside, every wrong one costs you powder. With three to six ships, the fleet fights a kraken instead, and only the top scorer survives it. Built as a single-page claude.ai artifact.
 
 ## Play
 
@@ -37,8 +37,16 @@ The free Supabase plan allows 200 players connected at once. A paused free proje
 - **Host a duel** opens a lobby and shows a link (`https://your-site/?duel=abcd`) with a Copy button. Whoever opens it names their ship if needed, then lands in the lobby.
 - **Join a duel** lists lobbies that are still waiting for players, and also takes a 4-letter code. Once a duel starts it leaves the list.
 - Ship, hull wood, flag and name are saved on the device and carried into every duel. Changes made in the lobby are sent to the captain straight away.
-- If a player drops for a short time, their ship is held until they reconnect. A reload rejoins the same ship. If they stay away past the grace period, they forfeit.
-- Lobby size is set by `MAXS` in `src/part_pre.js` (2 for now).
+- If a player drops for a short time, their ship is held until they reconnect. A reload rejoins the same ship. If they stay away past the grace period, they forfeit (in a kraken game they drop out and the rest play on).
+- Lobbies hold up to `MAXS` ships (6, in `src/part_pre.js`). The captain can add or remove bots. Two ships play the classic duel; three or more fight the kraken.
+
+### Kraken mode
+
+- Every right answer is that many cannon hits on the kraken and that many points. A wrong answer costs nothing but a quick lash from an arm.
+- The kraken has 60 health per ship, which takes near-perfect play from the whole fleet. If the fleet kills it, everyone survives and the top scorer wins.
+- Otherwise, after the last round it destroys every ship but the top scorer, last place first, each in one of nine different ways. A tie at the top goes to sudden-death questions between the tied captains.
+- Its body shows 40 stages of damage: wounds that open and spread, severed arms, burst eyes, a cracked beak.
+- Practice takes one to five bots (two or more means the kraken). The Daily is always one-on-one.
 
 ## Build
 
@@ -54,6 +62,7 @@ This joins the parts in `src/` into `index.html`:
 | `src/part_pre.js` | Constants and small helpers |
 | `src/part_engine.js` | WebGL renderer, ship meshes, sound and music |
 | `src/part_arena.js` | Sea, sky, arenas and the Maelstrom |
+| `src/part_kraken.js` | The kraken: model, arms, damage stages, attacks and the nine kill scenes |
 | `src/part_logic.js` | Game rules, multiplayer, questions, menus, Daily, Captain's log |
 | `api/config.js` | Vercel function: hands the page its Supabase URL and public key |
 | `src/part_dither.js` | Dither pass |

@@ -66,7 +66,9 @@ $('czNmR').onclick=()=>{$('czNm').value=randName();setName($('czNm').value,$('cz
 let czBack="home";function openCustom(){czBack=VIEW==="crew"?"crew":"home";renderCustom();show("custom");setShot("show")}
 const blank=()=>({pts:0,used:[],c:0,a:0,conf:0,txt:"",ok:0,ms:-1,lg:[],tms:0,hits:0,duds:0,st:0,dmg:0,mult:1,miss:0,gone:0});
 const rivalOf=s=>ST&&ST.sh.find(x=>x!==s);
-const hullOf=s=>{const r=rivalOf(s);return Math.max(0,HP-(r?r.pts:0))};
+const hullOf=s=>{if(ST&&ST.kr)return HP;const r=rivalOf(s);return Math.max(0,HP-(r?r.pts:0))};
+// the ships still in it: not gone for good, and in a kraken tie-breaker only the tied captains
+const actS=()=>ST.sh.filter(s=>!s.bye&&(!ST.tbset||ST.tbset.includes(s.id)));
 const lowestFree=s=>{for(let c=1;c<=10;c++)if(!s.used.includes(c))return c;return 1};
 const streakMult=st=>1+.1*Math.min(3,Math.max(0,st-1));
 // ---------------- HOST (authoritative)
@@ -74,7 +76,7 @@ let H=null;
 function hostNew(o){H={goneAt:{},src:o.src,label:o.label,qs:o.qs,sel:o.sel||null,topic:o.topic||"",solo:!!o.solo,daily:!!o.daily,code:o.code||"",seed:o.seed||Math.floor(Math.random()*1e9),picks:{},ans:{},phStart:0,deadline:0,nextAt:0,plan:{},bots:{}};
  ST={e:Math.floor(Math.random()*1e9),ph:"lobby",rd:0,n:Math.min(NQ,o.qs.length),sh:[],code:H.code,src:o.src,label:o.label};return ST}
 function hostAddBot(seed){if(!H||ST.ph!=="lobby"||ST.sh.length>=MAXS)return;const r=rng(seed!=null?seed:H.seed+ST.sh.length*77);
- const nm=BOTN[Math.floor(r()*BOTN.length)],bid="b_"+Math.floor(r()*1e6);H.bots[bid]={acc:.48+r()*.22,spd:r()};ST.sh.push({id:bid,by:null,bot:nm,hull:Math.floor(r()*SHIPT.length),cz:randCz(r),...blank()});pushState()}
+ let nm=BOTN[Math.floor(r()*BOTN.length)],bid="b_"+Math.floor(r()*1e6);for(let k=0;k<30&&ST.sh.some(s=>s.bot===nm);k++)nm=BOTN[Math.floor(r()*BOTN.length)];while(ST.sh.some(s=>s.id===bid))bid+="x";H.bots[bid]={acc:.48+r()*.22,spd:r()};ST.sh.push({id:bid,by:null,bot:nm,hull:Math.floor(r()*SHIPT.length),cz:randCz(r),...blank()});pushState()}
 function hostDropBot(){if(!H||ST.ph!=="lobby")return;for(let i=ST.sh.length-1;i>=0;i--)if(ST.sh[i].bot){ST.sh.splice(i,1);break}pushState()}
 function hostSeat(id,by,bye,o){o=o||{};const{hull,cz,nm}=o;if(!H)return;let s=ST.sh.find(x=>x.id===id);
  if(bye){if(!s||s.id===ME)return;if(ST.ph==="lobby")ST.sh.splice(ST.sh.indexOf(s),1);else{s.gone=1;s.bye=1;H.goneAt[id]=-1e15}pushState();return}
@@ -88,7 +90,9 @@ function remapShip(s,id){const o=s.id;s.id=id;s.gone=0;for(const tb of[H.picks,H
 function hostHold(d){H.deadline+=d;H.nextAt+=d;H.phStart+=d;if(H.turnAt)H.turnAt+=d;for(const id in H.plan)H.plan[id].pickAt+=d}
 function hostStart(){if(!H||ST.sh.length<2)return;for(const s of ST.sh)Object.assign(s,blank());ST.rd=0;ST.e=Math.floor(Math.random()*1e9);delete ST.win;delete ST.sunk;delete ST.tb;delete ST.tbw;
  ST.ar=H.daily?dayArena():Math.floor(Math.random()*ARENAS.length);if(H.arena!=null)ST.ar=H.arena;if(window.__ar!=null)ST.ar=window.__ar;
- if(ARENAS[ST.ar].noIntro){hostNextRound();setLobbyPresence();return}ST.ph="intro";H.nextAt=now()+TI;pushState();setLobbyPresence()}
+ // three or more ships: the fleet fights the kraken (never in the Maelstrom, whose whirlpool is where the kraken lives)
+ ST.kr=ST.sh.length>=3?1:0;delete ST.kdead;delete ST.tbset;if(ST.kr){ST.km=KHPS*ST.sh.length;ST.kh=ST.km;if(ARENAS[ST.ar].spin)ST.ar=(ST.ar+1)%ARENAS.length}else{delete ST.km;delete ST.kh}
+ if(ARENAS[ST.ar].noIntro&&!ST.kr){hostNextRound();setLobbyPresence();return}ST.ph="intro";H.nextAt=now()+TI;pushState();setLobbyPresence()}
 function typo(s,r){if(s.length<6||r()>.3)return s;const i=1+Math.floor(r()*(s.length-3));if(!/[a-z]{2}/i.test(s.slice(i,i+2)))return s;return s.slice(0,i)+s[i+1]+s[i]+s.slice(i+2)}
 function botText(q,right,r){if(right)return typo(JUDGE.display(q.a),r);if(r()<.12)return null;
  const pool=QB.filter(x=>x[0]===q.c).map(x=>x[3]).filter(a=>a!==q.a);return pool.length?JUDGE.display(pool[Math.floor(r()*pool.length)]):"No idea"}
@@ -104,6 +108,7 @@ function hostPick(id,rd,c){if(!H||ST.ph!=="cat"||rd!==ST.rd)return;const s=ST.sh
 function hostToQ(){const q=H.qs[ST.rd-1];for(const s of ST.sh){const c=H.picks[s.id]||lowestFree(s);s.conf=c;s.auto=H.picks[s.id]?0:1;s.used.push(c);s.c=1}
  ST.ph="q";ST.q={c:q.c,s:q.s,t:q.q};H.phStart=now();H.deadline=H.phStart+TQ;pushState()}
 function hostAns(id,rd,txt,el){if(!H||ST.ph!=="q"||rd!==ST.rd)return;const s=ST.sh.find(x=>x.id===id);if(!s||H.ans[id])return;
+ if(ST.tbset&&!ST.tbset.includes(id))return;
  txt=String(txt==null?"":txt).replace(/[\u0000-\u001f]/g," ").trim().slice(0,60);if(!txt)return;
  // answer time: a remote player's own clock (from when the question reached them) takes out network lag, trusted within 2 s of what the host saw
  const meas=now()-H.phStart;let ms=meas;el=Number(el);if(id!==ME&&isFinite(el))ms=Math.min(meas,Math.max(meas-2000,el));
@@ -112,57 +117,65 @@ function hostAns(id,rd,txt,el){if(!H||ST.ph!=="q"||rd!==ST.rd)return;const s=ST.
 const TBV=3;// tie-breaker: full broadsides the winner fires
 function revPlan(st){let order=[...st.sh].sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);let t=1700+(st.wait||0);const list=[];
  if(st.tb&&st.tbw){const w=st.sh.find(s=>s.id===st.tbw);if(w)return{list:[{id:w.id,at:t,n:TBV*10,dur:3000+TBV*2300,tb:1}],total:t+3000+TBV*2300+600}}
+ if(st.kr){if(st.tb&&!st.tbw)return{list:[],total:t+600};
+  // the fleet's hits in answer order; every wrong answer shares one short slot (your own misfire, then the kraken's lash)
+  for(const s of order)if(s.ok&&!s.bye){const n=s.dmg;list.push({id:s.id,at:t,n,dur:1500+n*80});t+=1500+n*80}
+  if(st.sh.some(s=>!s.ok&&!s.bye&&(!st.tbset||st.tbset.includes(s.id)))){list.push({wrong:1,at:t,dur:2100});t+=2100}
+  return{list,total:t+600+(st.kdead?6500:0)}}
  for(const s of order){const n=s.ok?s.dmg:s.conf,dur=s.ok?3500+n*120:3100+n*90;list.push({id:s.id,at:t,n,dur});t+=dur}return{list,total:t+600}}
 // flags: typing another real country's exact name is never a typo of this one
 const normC=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[^a-z]/g,"");
 function judgeQ(txt,q){if(q.c==="Flags"&&typeof FLAGNAMES!=="undefined"){const n=normC(txt);if(FLAGNAMES.has(n)&&!String(q.a).replace(/^!/,"").split(";").some(a=>normC(a)===n))return false}return JUDGE.judge(txt,q.a)}
 function hostReveal(){const q=H.qs[ST.rd-1];if(H.daily&&!H.practice&&!dailyRes())jset(DKEY,{done:0,pts:0});ST.ph="rev";ST.q={c:q.c,s:q.s,t:q.q,a:JUDGE.display(q.a)};
  if(ST.tb){ST.wait=0;for(const s of ST.sh){const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;s.dmg=0;s.miss=0;s.slow=0;s.mult=1}
-  const right=ST.sh.filter(s=>s.ok).sort((a,b)=>a.ms-b.ms),w=right[0];
+  if(ST.tbset)for(const s of ST.sh)if(!ST.tbset.includes(s.id))s.ok=0;const right=ST.sh.filter(s=>s.ok).sort((a,b)=>a.ms-b.ms),w=right[0];
   if(w){ST.tbw=w.id;w.dmg=TBV*10;w.pts+=w.dmg;w.hits+=w.dmg;for(const s of right.slice(1)){s.slow=1}const sunk=ST.sh.find(s=>hullOf(s)<=0);if(sunk)ST.sunk=sunk.id}
-  else for(const s of ST.sh){s.miss=3;s.duds+=s.conf}
+  else for(const s of ST.sh)if(!ST.tbset||ST.tbset.includes(s.id)){s.miss=3;s.duds+=s.conf}
   const pl=revPlan(ST);H.nextAt=now()+pl.total;pushState();return}
  for(const s of ST.sh){const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;
   if(s.ok){s.st=(s.st||0)+1;s.mult=streakMult(s.st);s.dmg=Math.round(s.conf*s.mult);s.miss=0;s.pts+=s.dmg;s.tms+=s.ms;s.hits+=s.dmg;s.lg.push(s.dmg)}
   else{s.st=0;s.mult=1;s.dmg=0;s.miss=Math.max(1,Math.round(s.conf*.3));s.duds+=s.conf;s.lg.push(-s.conf)}}
+ if(ST.kr){ST.kh=Math.max(0,ST.kh-ST.sh.reduce((a,s)=>a+(s.ok?s.dmg:0),0));if(ST.kh<=0)ST.kdead=1;ST.wait=0;const pl=revPlan(ST);H.nextAt=now()+pl.total;pushState();return}
  const sunk=ST.sh.find(s=>hullOf(s)<=0);if(sunk)ST.sunk=sunk.id;
  // the ships come about into the circle once the opening broadside has landed (see turnAt); round 2's guns wait until they bear again
  ST.wait=ST.rd===2&&H.turnAt?Math.max(0,H.turnAt+TURN_CLEAR-now()-1700):0;const pl=revPlan(ST);
  if(ST.rd===1&&!ARENAS[ST.ar||0].noIntro)H.turnAt=now()+turnAt(pl);H.nextAt=now()+pl.total;pushState()}
 // ---- tie-breaker: when the duel ends level, sudden-death questions with no powder to bet. First right answer wins
 // (the faster one if both are right); the winner fires three full broadsides and the duel is theirs. Wrong all round: go again.
-function tieLevel(){const live=ST.sh.filter(s=>!s.gone);return live.length===2&&live[0].pts===live[1].pts}
+function tieLevel(){const live=ST.sh.filter(s=>!s.gone&&!s.bye);if(ST.kr){if(ST.kdead)return false;const top=Math.max(...live.map(s=>s.pts));const T=live.filter(s=>s.pts===top);if(T.length<2)return false;ST.tbset=T.map(s=>s.id);return true}return live.length===2&&live[0].pts===live[1].pts}
 function tbQuestion(){const used=new Set(H.qs.map(q=>q.q)),r=rng(H.seed+ST.rd*7919),cats=H.sel&&H.sel.length?H.sel:null;
  const pick=f=>{const L=QB.filter(q=>!used.has(q[2])&&f(q));return L.length?L[Math.floor(r()*L.length)]:null};
  const q=pick(q=>(!cats||cats.includes(q[0]))&&(q[4]||2)<=2)||pick(q=>(q[4]||2)<=2)||pick(()=>true);return{c:q[0],s:q[1],q:q[2],a:q[3],d:q[4]||2}}
 function hostTieBreak(){const q=tbQuestion();ST.tb=(ST.tb||0)+1;ST.rd++;H.qs[ST.rd-1]=q;H.picks={};H.ans={};
  for(const s of ST.sh)Object.assign(s,{c:1,a:0,conf:10,auto:0,txt:"",ok:0,ms:-1,dmg:0,miss:0,slow:0});
  const r=rng(H.seed+ST.rd*913);H.plan={};
- for(const s of ST.sh){const B=H.bots[s.id];if(!B)continue;const right=r()<B.acc+(2-(q.d||2))*.16;H.plan[s.id]={ansIn:3500+(1-B.spd)*9000+r()*4000,txt:botText(q,right,r)}}
+ for(const s of ST.sh){const B=H.bots[s.id];if(!B||(ST.tbset&&!ST.tbset.includes(s.id)))continue;const right=r()<B.acc+(2-(q.d||2))*.16;H.plan[s.id]={ansIn:3500+(1-B.spd)*9000+r()*4000,txt:botText(q,right,r)}}
  ST.ph="q";ST.q={c:q.c,s:q.s,t:q.q};H.phStart=now();H.deadline=H.phStart+TQ;pushState()}
 function hostOver(){ST.ph="over";delete ST.hold;const live=ST.sh.filter(s=>!s.gone);let w=null;
+ if(ST.kr){const L=ST.sh.filter(s=>!s.bye),best=[...L].sort((a,b)=>b.pts-a.pts||a.tms-b.tms)[0];w=ST.tbw?ST.sh.find(s=>s.id===ST.tbw):best||null;ST.win=w?w.id:"";ST.forfeit=L.length===1&&ST.sh.length>1?1:0;pushState();setLobbyPresence();return}
  if(live.length===1)w=live[0];else if(ST.sunk)w=ST.sh.find(s=>s.id!==ST.sunk);else if(ST.tbw)w=ST.sh.find(s=>s.id===ST.tbw);else{const[a,b]=ST.sh;if(a&&b){if(a.pts!==b.pts)w=a.pts>b.pts?a:b;else if(a.tms!==b.tms)w=a.tms<b.tms?a:b}}
  ST.win=w?w.id:"";ST.forfeit=live.length===1&&ST.sh.length>1?1:0;pushState();setLobbyPresence()}
 function hostTick(){if(!H||!ST)return;const t=now(),dt=Math.max(0,t-(H.lastT||t));H.lastT=t;
  if(H.solo&&["intro","cat","q","rev"].includes(ST.ph)){if(document.hidden){hostHold(dt);H.hid=1;return}if(H.hid){H.hid=0;pushState()}}
  if(["intro","cat","q","rev"].includes(ST.ph)){const away=ST.sh.filter(s=>s.gone);
-  if(away.some(s=>t-(H.goneAt[s.id]||0)>GRACE))return hostOver();
-  const off=GR&&!H.solo&&GR.connected&&!GR.connected();
-  if(away.length||off){hostHold(dt);H.holdT=(H.holdT||0)+dt;const h=away.length?away[0].id:"host";if(H.holdT>1500&&ST.hold!==h){ST.hold=h;pushState()}if(t-(H.lastPush||0)>1500&&GR)pushState();return}
+  if(ST.kr){for(const s of away)if(!s.bye&&t-(H.goneAt[s.id]||0)>GRACE)s.bye=1;if(ST.sh.filter(s=>!s.bye).length<2)return hostOver()}
+  else if(away.some(s=>t-(H.goneAt[s.id]||0)>GRACE))return hostOver();
+  const off=GR&&!H.solo&&GR.connected&&!GR.connected(),aw=away.filter(s=>!s.bye);
+  if(aw.length||off){hostHold(dt);H.holdT=(H.holdT||0)+dt;const h=aw.length?aw[0].id:"host";if(H.holdT>1500&&ST.hold!==h){ST.hold=h;pushState()}if(t-(H.lastPush||0)>1500&&GR)pushState();return}
   H.holdT=0;if(ST.hold){delete ST.hold;pushState()}}
  const grace=H.solo?0:NETG;
  if(ST.ph==="intro"&&t>=H.nextAt)hostNextRound();
  else if(ST.ph==="cat"){for(const id in H.plan){const p=H.plan[id];if(t>=p.pickAt&&!H.picks[id])hostPick(id,ST.rd,p.conf)}
-  if(t>=H.deadline+grace||ST.sh.every(s=>H.picks[s.id]))hostToQ()}
+  if(t>=H.deadline+grace||actS().every(s=>H.picks[s.id]))hostToQ()}
  else if(ST.ph==="q"){for(const id in H.plan){const p=H.plan[id];if(p.txt&&t>=H.phStart+p.ansIn&&!H.ans[id])hostAns(id,ST.rd,p.txt)}
-  if(t>=H.deadline+grace||ST.sh.every(s=>H.ans[s.id]))hostReveal()}
- else if(ST.ph==="rev"&&t>=H.nextAt){if(ST.sunk||ST.tbw)hostOver();else if(ST.rd>=ST.n)tieLevel()&&(ST.tb||0)<12?hostTieBreak():hostOver();else hostNextRound()}
+  if(t>=H.deadline+grace||actS().every(s=>H.ans[s.id]))hostReveal()}
+ else if(ST.ph==="rev"&&t>=H.nextAt){if(ST.sunk||ST.tbw)hostOver();else if(ST.rd>=ST.n||ST.kdead)tieLevel()&&(ST.tb||0)<12?hostTieBreak():hostOver();else hostNextRound()}
  if(t-(H.lastPush||0)>1500&&GR)pushState()}
 setInterval(hostTick,100);
 function pushState(){if(!H)return;H.lastPush=now();ST.sq=++SQ;ST.left=ST.ph==="cat"||ST.ph==="q"?Math.max(0,Math.round(H.deadline-now())):ST.ph==="intro"?Math.max(0,Math.round(H.nextAt-now())):0;
  const out=ST;if(GR&&!H.solo&&JSON.stringify(out).length>3900)console.warn("state near the 4 KiB room limit");if(GR&&!H.solo)GR.emit("state",out).catch(e=>{if(e&&e.code==="not_permitted"){canSend=false;netNote()}});onState(out,true)}
 function setLobbyPresence(){if(!ROOM)return;const live=H&&!H.solo&&ST&&["intro","cat","q","rev"].includes(ST.ph);
- ROOM.presence(H&&!H.solo&&ST.ph==="lobby"?{host:{code:H.code,n:ST.sh.length,src:ST.src,label:String(ST.label||"").slice(0,60),nm:MYNAME}}:live?{host:{code:H.code,n:ST.sh.length,play:1,nm:MYNAME,who:ST.sh.map(s=>s.by).filter(Boolean).slice(0,4)}}:{host:null}).catch(()=>{})}
+ ROOM.presence(H&&!H.solo&&ST.ph==="lobby"?{host:{code:H.code,n:ST.sh.length,src:ST.src,label:String(ST.label||"").slice(0,60),nm:MYNAME}}:live?{host:{code:H.code,n:ST.sh.length,play:1,nm:MYNAME,who:ST.sh.map(s=>s.by).filter(Boolean).slice(0,6)}}:{host:null}).catch(()=>{})}
 // ---------------- questions: every round a different category (Mixed) and always a different subject
 const ALLC=CATS.slice(1);
 const SEENK="bs-seen",qkey=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
@@ -188,7 +201,9 @@ function buildCats(){const el=$('cats');el.innerHTML="";
  mk("Mixed",all,()=>{CLAUDE=false;SEL=new Set(ALLC)});
  for(const c of ALLC)mk(c,!CLAUDE&&!all&&SEL.has(c),()=>{if(CLAUDE||SEL.size===ALLC.length){CLAUDE=false;SEL=new Set([c])}else if(SEL.has(c)){SEL.delete(c);if(!SEL.size)SEL=new Set(ALLC)}else SEL.add(c)});
  $('sMsg').textContent=!CLAUDE&&SEL.size<ALLC.length&&SEL.size<NQ?"Fewer than ten categories: some repeat, but every round has its own subject.":""}
-function openSetup(kind){SETUP=kind;$('sTitle').textContent=kind==="host"?"Host a duel":"Practice vs a bot";$('sGo').textContent=kind==="host"?"Open the lobby":"Choose arena";buildCats();show("setup")}
+function botsUI(){$('sBotN').textContent=PBOTS;$('sBotM').disabled=PBOTS<=1;$('sBotP').disabled=PBOTS>=MAXS-1;$('sBotT').textContent=PBOTS>=2?"with you: the fleet fights the kraken":"a one-on-one duel"}
+$('sBotM').onclick=()=>{PBOTS=Math.max(1,PBOTS-1);try{localStorage.setItem("bs-bots",PBOTS)}catch(e){}botsUI();tone(700,.04,"square",.02)};$('sBotP').onclick=()=>{PBOTS=Math.min(MAXS-1,PBOTS+1);try{localStorage.setItem("bs-bots",PBOTS)}catch(e){}botsUI();tone(880,.04,"square",.02)};
+function openSetup(kind){SETUP=kind;$('sTitle').textContent=kind==="host"?"Host a duel":"Practice vs bots";$('sBots').hidden=kind==="host";botsUI();$('sGo').textContent=kind==="host"?"Open the lobby":"Choose arena";buildCats();show("setup")}
 async function getSet(){return{src:"bank",qs:bankSet([...SEL],Math.floor(Math.random()*1e9),true),label:selLabel(),sel:[...SEL]}}
 async function setupGo(){$('sGo').disabled=true;let set;try{set=await getSet()}catch(m){$('sMsg').textContent=String(m);$('sGo').disabled=false;return}$('sMsg').textContent="";$('sGo').disabled=false;
  if(SETUP==="host")hostLobby(set);else{PSET=set;openArenas()}}
@@ -229,7 +244,8 @@ function dailyDone(me,th,w,share){const s=dStreak();if(s.last!==DAYN){s.n=s.last
 function soloGame(daily,set){leaveGame();ME="me";HOSTPEER=null;
  if(daily)set={src:"bank",qs:bankSet(ALLC,DAY),label:"Daily · Mixed",sel:ALLC};
  hostNew({...set,solo:true,daily,seed:daily?DAY*7+3:0});H.practice=!!(daily&&dailyRes());H.arena=set&&set.arena!=null&&!daily?set.arena:null;ST.sh.push({id:"me",by:null,bot:null,...mine(),...blank()});
- hostAddBot(daily?DAY*13+1:undefined);hostStart()}
+ if(daily)hostAddBot(DAY*13+1);else for(let i=0;i<PBOTS;i++)hostAddBot();hostStart()}
+let PBOTS=1;try{PBOTS=Math.max(1,Math.min(5,+localStorage.getItem("bs-bots")||1))}catch(e){}
 function code4(){const L="abcdefghjkmnpqrstuvwxyz";let s="";for(let i=0;i<4;i++)s+=L[Math.floor(Math.random()*L.length)];return s}
 async function hostLobby(set){leaveGame();const code=code4();
  try{GR=await ROOM.join("bs-"+code)}catch(e){$('sMsg').textContent="Couldn't open a lobby right now. Try again.";GR=null;return}
@@ -280,27 +296,36 @@ function onState(st,local){if(!st||!Array.isArray(st.sh))return;
  const key=st.e+":"+st.rd+":"+st.ph;
  if(key!==lastKey){lastKey=key;if(st.ph==="intro")onIntro(st);else if(st.ph==="cat")onCat(st);else if(st.ph==="q")onQ(st);else if(st.ph==="rev")onRev(st);else if(st.ph==="over")onOver(st)}
  else refresh(st)}
+const ordN=n=>n+(["th","st","nd","rd"][n%100>10&&n%100<14?0:n%10<4?n%10:0]);
+function krRank(st){return[...st.sh].sort((a,b)=>(a.bye||0)-(b.bye||0)||b.pts-a.pts||a.tms-b.tms)}
 function meShip(){return ST&&ST.sh.find(s=>s.id===ME)}
 function themShip(){const me=meShip();return ST&&(me?rivalOf(me):ST.sh[1])}
 const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
 function panel(id){if(VIEW!=="howto")show(null);$('qp').hidden=!id;for(const k of["pConf","pAns","pRev"])$(k).hidden=k!==id}
 function scoreLine(st){const me=meShip(),th=themShip();$('qRd').textContent=st.tb?`Tie-breaker${st.tb>1?" "+st.tb:""} · first right answer wins`:st.rd?`Round ${st.rd} of ${st.n}`:"Beat to quarters";
+ if(st.kr){const k=st.km?Math.ceil(100*st.kh/st.km):100,rk=krRank(st);$('qScore').textContent=(me?`You ${me.pts} · ${ordN(rk.indexOf(me)+1)} of ${st.sh.length}`:`${shipName(rk[0])} leads ${rk[0].pts}`)+` · Kraken ${k}%`;return}
  $('qScore').textContent=me&&th?`You ${me.pts} · ${shipName(th)} ${th.pts}`:st.sh.map(s=>`${shipName(s)} ${s.pts}`).join(" · ")}
 // ---- opening: the ships spiral in from far apart and pass on opposite headings, yardarm to yardarm, for the opening broadside
 // a new game: dress the arena and reset the battle (the Maelstrom skips the intro, so round 1 can be the entry point)
-function enterGame(st){if(AREA_E===st.e)return;AREA_E=st.e;resetBattle();setArena(st.ar||0);navReset();ARC={t0:rt,name:AR.name}}
-function onIntro(st){if(VIEW!=="howto")show(null);$('qp').hidden=true;AREA_E=null;enterGame(st);INTRO={t0:time};navInit("line",-46);const th=themShip(),me=meShip();
+function enterGame(st){if(AREA_E===st.e)return;AREA_E=st.e;resetBattle();setArena(st.ar||0);navReset();
+ if(st.kr){navInit("ring",0,st.sh.length,st.ph==="intro"?KR_R+12:KR_R);krReset(st.sh.length);KR.max=st.km||KR.max;KR.hp=st.kh!=null?st.kh:KR.max;KR.floor=KR.hp;krStage(krLvl(),true);if(st.ph!=="intro")KR.rise=1}else krReset(0);
+ ARC={t0:rt,name:AR.name}}
+function onIntro(st){if(VIEW!=="howto")show(null);$('qp').hidden=true;AREA_E=null;enterGame(st);INTRO={t0:time};
+ if(st.kr){KR.riseT=time+.9;setShot("k_ring",true);word("THE FLEET",`${st.sh.length} ships, one sea`,"gold",40,2.2);drum();
+  later(()=>{roar(1.4);shake=Math.max(shake,3);setShot("k_rise",true,{v:meShip()?ME:st.sh[0].id,sg:1})},1500);
+  later(()=>word("THE KRAKEN RISES","right answers are cannon hits · only the top gun survives","red",38,2.6),3000);return}
+ navInit("line",-46);const th=themShip(),me=meShip();
  setShot("intro1",true);{const mn=me?MYNAME:"";word(me&&th?(mn?`${mn} vs ${shipName(th)}`:`You vs ${shipName(th)}`):st.sh.map(shipName).join(" vs "),"","gold",40,2.6)}drum();
  later(()=>{setShot("intro2",false,{dur:2.8});word("RUN OUT THE GUNS","the first question is the opening broadside","red",36,2.2)},3000)}
 function drum(){for(let i=0;i<10;i++)tone(i%4===3?90:70,.12,"triangle",.07,.6,i*.17)}
 // ---- phase 1: category + confidence
-function onCat(st){if(VIEW!=="howto")show(null);enterGame(st);if(INTRO)INTRO.done=1;if(st.rd>=2&&NAV.mode==="line")navToOrbit();panel("pConf");scoreLine(st);myPick=0;const me=meShip();$('cKick').textContent=st.q.c;$('cCat').textContent=st.q.s||st.q.c;setShot("est",false,{dur:2.6});
+function onCat(st){if(VIEW!=="howto")show(null);enterGame(st);if(INTRO)INTRO.done=1;if(st.rd>=2&&NAV.mode==="line")navToOrbit();panel("pConf");scoreLine(st);myPick=0;const me=meShip();$('cKick').textContent=st.q.c;$('cCat').textContent=st.q.s||st.q.c;setShot(st.kr?"k_est":"est",false,{dur:2.6,v:me?ME:st.sh[0].id,sg:1});
  const C=$('conf');C.innerHTML="";for(let c=1;c<=10;c++){const b=document.createElement("button");b.type="button";b.textContent=c;b.disabled=!me||me.used.includes(c)||!!me.c;b.onclick=()=>pick(c);C.append(b)}if(me&&me.c)myPick=me.conf||-1;
  const stk=me&&me.st>=1?` Hot guns: a hit now counts ×${streakMult(me.st+1).toFixed(1)}.`:"";
- $('cHint').textContent=me?`How sure are you? Right = that many cannons hit. Each number once per duel.${stk}`:"Watching the duel";
+ $('cHint').textContent=me?(st.kr?`How sure are you? Right = that many cannons hit the kraken. Each number once per game.${stk}`:`How sure are you? Right = that many cannons hit. Each number once per duel.${stk}`):"Watching the duel";
  word(st.rd===1?"Opening round":st.rd>=st.n?"Final round":`Round ${st.rd}`,`${st.q.c} · ${st.q.s||""}`,"dim",30,1.4);tone(392,.12,"triangle",.04);tone(523,.18,"triangle",.04,1,.1)}
 function pick(c){if(!ST||ST.ph!=="cat"||myPick)return;const me=meShip();if(!me||me.used.includes(c))return;myPick=c;
- [...$('conf').children].forEach((b,k)=>{b.classList.toggle("pick",k+1===c);b.disabled=true});$('cHint').textContent=`${plural(c,"cannon")} loaded. Waiting for your rival…`;
+ [...$('conf').children].forEach((b,k)=>{b.classList.toggle("pick",k+1===c);b.disabled=true});$('cHint').textContent=`${plural(c,"cannon")} loaded. ${ST.kr?"Waiting for the fleet…":"Waiting for your rival…"}`;
  tone(300+c*60,.1,"square",.03);if(H)hostPick(ME,ST.rd,c);else if(GR)GR.emit("pick",{rd:ST.rd,c}).catch(()=>{})}
 // flag rounds carry a [flag:xx] tag at the end of the question: show the picture, not the tag
 const FLAGRX=/\s*\[flag:([a-z-]+)\]\s*$/;
@@ -308,15 +333,16 @@ function showQ(el,img,t){t=String(t||"");const m=FLAGRX.exec(t),src=m&&typeof FL
 // ---- phase 2: typed answer
 function onQ(st){if(INTRO)INTRO.done=1;enterGame(st);QAT=now();panel("pAns");scoreLine(st);myAns=null;const me=meShip(),th=themShip();showQ($('qT'),$('qFlag'),st.q.t);setShot("shoulder",false,{dur:1.8});
  if(st.tb){word(st.tb>1?"STILL LEVEL!":"TIE-BREAKER!","first right answer fires three full broadsides and wins","gold",42,2.4);drum()}
- const inp=$('inp');inp.value="";inp.disabled=!me;$('fire').disabled=!me;
- $('wMine').innerHTML="";$('wTheirs').textContent="";if(me){const b=document.createElement("b");const m=streakMult(me.st+1);b.textContent=plural(me.conf,"cannon")+(m>1?` · 🔥×${m.toFixed(1)}`:"");if(st.tb)$('wMine').textContent="Sudden death: answer right before your rival to win";else $('wMine').append("Your powder: ",b,me.auto?" (time ran out, lowest left)":"")}
- if(th)$('wTheirs').textContent=st.tb?"":`${shipName(th)} bet ${th.conf}`;
- if(me)try{inp.focus({preventScroll:true})}catch(e){}tone(523,.1,"triangle",.04);tone(784,.16,"triangle",.04,1,.08)}
+ const out=!!(me&&st.tbset&&!st.tbset.includes(ME)),inp=$('inp');inp.value="";inp.disabled=!me||out;$('fire').disabled=!me||out;
+ $('wMine').innerHTML="";$('wTheirs').textContent="";if(me){const b=document.createElement("b");const m=streakMult(me.st+1);b.textContent=plural(me.conf,"cannon")+(m>1?` · 🔥×${m.toFixed(1)}`:"");if(out)$('wMine').textContent="Watching the tie-breaker";else if(st.tb)$('wMine').textContent=st.kr?"Sudden death: answer right first to win":"Sudden death: answer right before your rival to win";else $('wMine').append("Your powder: ",b,me.auto?" (time ran out, lowest left)":"")}
+ if(st.kr)$('wTheirs').textContent=fleetAns(st);else if(th)$('wTheirs').textContent=st.tb?"":`${shipName(th)} bet ${th.conf}`;
+ if(me&&!out)try{inp.focus({preventScroll:true})}catch(e){}tone(523,.1,"triangle",.04);tone(784,.16,"triangle",.04,1,.08)}
 function submitAns(e){if(e)e.preventDefault();if(!ST||ST.ph!=="q"||myAns!=null)return;const me=meShip();if(!me)return;const txt=$('inp').value.trim().slice(0,60);if(!txt)return;
  myAns=txt;$('inp').disabled=true;$('fire').disabled=true;$('wMine').textContent=`Locked in · ${plural(me.conf,"cannon")} primed`;tone(660,.08,"square",.03);
  MYEL=Math.round(now()-QAT);if(H)hostAns(ME,ST.rd,txt);else if(GR)GR.emit("ans",{rd:ST.rd,txt,el:MYEL}).catch(()=>{})}
 $('typ').addEventListener("submit",submitAns);
-function refresh(st){scoreLine(st);const th=themShip();
+function fleetAns(st){const L=st.sh.filter(s=>!s.bye&&(!st.tbset||st.tbset.includes(s.id)));return`${L.filter(s=>s.a).length}/${L.length} answered`}
+function refresh(st){scoreLine(st);const th=themShip();if(st.kr){if(st.ph==="q")$('wTheirs').textContent=fleetAns(st);return}
  if(st.ph==="q"&&th)$('wTheirs').textContent=st.tb?(th.a?`${shipName(th)} has answered`:""):`${shipName(th)} bet ${th.conf}${th.a?" · answered":""}`}
 // ---- phase 3: reveal + cinematic volleys
 // ---- the director: every volley cuts to a firing shot on the shooter, then to an impact shot on the target; no swinging blends
@@ -328,11 +354,12 @@ function direct(s,t,p){const o={f:s.id,t:t.id},cut=(L,ms,own,not)=>{const k=pick
   cut(FIRE_SHOTS.filter(k=>k!=="f_chase"),p.at-450,s.id);cut(HIT_SHOTS,p.at+1050,t.id);cut(["f_bird","f_side","f_quarter"],p.at+2150,s.id);later(()=>setShot("f_chase",true,{...o,own:s.id}),p.at+4400);cut(HIT_SHOTS,p.at+5900,t.id);return}
  const F=cut(FIRE_SHOTS,p.at-450,s.id);cut(s.ok?HIT_SHOTS:MISS_SHOTS,p.at+(F==="f_chase"?1500:1050),t.id,F)}
 function onRev(st){if(INTRO)INTRO.done=1;enterGame(st);logRound(st);if(st.q&&st.q.t)markSeen(st.q.t);panel("pRev");scoreLine(st);showQ($('rQ'),$('rFlag'),st.q.t);$('rA').textContent=st.q.a;{const me0=meShip();$('rA').parentElement.classList.toggle("big",!!(me0&&!me0.ok))}const R_=$('rRes');R_.innerHTML="";
- const me=meShip(),rows=me?[me,rivalOf(me)].filter(Boolean):st.sh;
+ const me=meShip(),rows=st.kr?[...st.sh].filter(s=>!s.bye&&(!st.tbset||st.tbset.includes(s.id))).sort((a,b)=>(b===me)-(a===me)||b.ok-a.ok||(a.ms<0)-(b.ms<0)||a.ms-b.ms):me?[me,rivalOf(me)].filter(Boolean):st.sh;
  for(const s of rows){const d=document.createElement("div");d.className=s.ok?"ok":"no";const a=document.createElement("span"),q=document.createElement("q"),b=document.createElement("em");
   a.append(`${s.id===ME?"You":shipName(s)}: `);q.textContent=s.txt?`“${s.txt}”`:"no answer";a.append(q,s.ok?" ✓":" ✗");
   if(s.ok&&s.slow){b.textContent="right, but slower";d.className="no"}else if(s.ok){b.append(st.tb?`🎯 wins the tie-breaker`:`🎯 ${plural(s.dmg,"hit")}`);if(s.mult>1){const k=document.createElement("b");k.textContent=` 🔥×${s.mult.toFixed(1)}`;b.append(k)}}else b.textContent="no hits";
   d.append(a,b);R_.append(d)}
+ if(st.kr)return onRevKr(st);
  const plan=revPlan(st);for(const p of plan.list){const s=st.sh.find(x=>x.id===p.id),t=s&&rivalOf(s);if(s&&t){direct(s,t,p);later(()=>volley(s,t),p.at)}}
  REVN=0;later(()=>setShot("after",false,{dur:1.3,lin:1}),plan.total-900);
  if(st.rd===1&&NAV.mode==="line")later(()=>{if(NAV.mode==="line")navToOrbit()},turnAt(plan));
@@ -352,11 +379,57 @@ function volley(s,t){const mine=s.id===ME,atMe=t.id===ME;
  else{const n=s.conf,ms=s.miss;
   if(mine)bad();word("MISFIRE!",`${who} ${mine?"miss":"misses"} ${whom} · wrong answer`,"red",42,1.5);
   const order=shuffle([...Array(n)].map((_,k)=>k<ms));order.forEach((fires,k)=>later(()=>fires?missShot(s.id,t.id,k):dud(s.id,t.id,k),300+k*90));}}
+// ---- the kraken: the camera stays with your own ship. Your volley gets a firing shot and a hit on the kraken; other ships'
+// volleys are seen from beside you, across the water. Of the wrong answers you see only your own: the misses, then a quick lash.
+const F_KR=["f_gun","f_quarter","f_muzzle","f_mast","f_low","f_chase"],K_HIT=["k_face","k_low","k_tele"];
+function directKr(s,p,vw){const o={f:s.id,t:"KR",v:vw,sg:Math.random()<.5?-1:1},cut=(L,ms,x,not)=>{const k=pickShot(L,not);later(()=>setShot(k,true,{...o,...x}),Math.max(0,ms));return k};
+ if(p.tb){if(s.id===vw){cut(F_KR.filter(k=>k!=="f_chase"),p.at-450,{own:s.id});cut(K_HIT,p.at+1050);cut(["f_quarter","f_mast"],p.at+2150,{own:s.id});later(()=>setShot("f_chase",true,{...o,own:s.id}),p.at+4400);cut(K_HIT,p.at+5900)}
+  else{later(()=>setShot("k_xfire",true,o),Math.max(0,p.at-350));cut(K_HIT,p.at+1000);later(()=>setShot("k_xfire",true,{...o,sg:-o.sg}),p.at+2600);cut(K_HIT,p.at+5200)}return}
+ if(s.id===vw){const F=cut(F_KR,p.at-450,{own:s.id});cut(K_HIT,p.at+(F==="f_chase"?1400:950),{},F)}
+ else{later(()=>setShot("k_xfire",true,o),Math.max(0,p.at-350));cut(K_HIT,p.at+900)}}
+function onRevKr(st){const me=meShip(),vw=me?ME:null,plan=revPlan(st);REVN=0;
+ // the kraken shows its health from before these hits; each ball that lands takes one off, down to the new value
+ if(!KR.dieT){const pre=st.tb?st.kh:Math.min(st.km,st.kh+st.sh.reduce((a,s)=>a+(s.ok?s.dmg:0),0));KR.hp=Math.max(KR.hp<pre?KR.hp:pre,st.kh);KR.floor=st.kdead?0:st.kh;krStage(krLvl(),true)}
+ for(const p of plan.list){if(p.wrong){krWrong(st,p,vw);continue}const s=st.sh.find(x=>x.id===p.id);if(!s)continue;directKr(s,p,vw||s.id);later(()=>krVolley(s,p),p.at)}
+ const v0=vw||st.sh[0].id;
+ if(st.kdead)later(()=>{KR.hp=0;krStage(KLV);krDie();setShot("k_die",true,{v:v0,sg:1});word("THE KRAKEN IS SLAIN!","the whole fleet sails home","green",44,3.2);if(me)good()},plan.total-600-6500+500);
+ else later(()=>setShot("k_est",false,{dur:1.3,lin:1,v:v0,sg:1}),plan.total-900)}
+function krVolley(s,p){const mine=s.id===ME,who=mine?"You":shipName(s);
+ if(p.tb){if(mine)good();word("TIE-BREAKER WON!",`${who} ${mine?"fire":"fires"} three full broadsides into the kraken`,"green",44,2);
+  for(let v=0;v<TBV;v++){later(()=>{if(v)word(`BROADSIDE ${v+1} OF ${TBV}`,"","green",40,1.1)},v*2300);for(let k=0;k<10;k++)later(()=>krShot(s.id,k,v===TBV-1&&k===9,10),300+v*2300+k*110)}return}
+ const n=s.dmg,g=s.conf;if(mine)good();word("BROADSIDE!",`${who} ${mine?"hit":"hits"} the kraken · ${plural(n,"hit")}`,"green",n>=10?46:42,1.4);
+ for(let k=0;k<n;k++){const re=k>=g;later(()=>krShot(s.id,re?k-g:k,k===n-1,n),300+k*90+(re?250:0))}}
+function krWrong(st,p,vw){const wr=st.sh.filter(s=>!s.ok&&!s.bye&&(!st.tbset||st.tbset.includes(s.id))),me=vw&&wr.find(s=>s.id===vw);
+ later(()=>setShot(me?"k_mine":"k_est",true,{v:vw||wr[0].id,sg:Math.random()<.5?-1:1}),Math.max(0,p.at-200));
+ if(me)later(()=>{bad();word("MISFIRE!","you miss the kraken · wrong answer","red",42,1.3);shuffle([...Array(me.conf)].map((_,k)=>k<me.miss)).forEach((f,k)=>later(()=>f?krMiss(me.id,k):dud(me.id,"KR",k),120+k*70))},p.at);
+ wr.forEach((s,i)=>later(()=>krSlap(s.id),p.at+(s===me?950:450+i*110)))}
 // ---- finale
-function onOver(st){if(INTRO)INTRO.done=1;enterGame(st);$('qp').hidden=true;const lose=st.win?st.sh.find(s=>s.id!==st.win):null;FIN={t0:time,st,win:st.win,lose:lose?lose.id:null,fired:0,fall:0,splash:0,shown:0};
+// with the kraken: it destroys the ships one after another, last place first, each in its own way, and leaves the top gun alone
+const KVAR=["side","high","mouth","side","low","low","high","top","side"];
+function onOverKr(st){const w=st.sh.find(s=>s.id===st.win),vw=meShip()?ME:(w&&w.id)||st.sh[0].id;FIN={t0:time,st,win:st.win,kr:1,shown:0,lose:null,q:[]};
+ if(st.kdead){if(!KR.dieT){KR.hp=0;krStage(KLV,true);krDie();word("THE KRAKEN IS SLAIN!","the whole fleet sails home","green",44,3)}FIN.dead=1;setShot("k_die",false,{v:vw,sg:1});return}
+ const losers=st.sh.filter(s=>s.id!==st.win).sort((a,b)=>a.pts-b.pts||b.tms-a.tms),order=shuffle([0,1,2,3,4,5,6,7,8],rng(st.e||1));
+ FIN.q=losers.map((s,i)=>({id:s.id,k:order[i%9],at:2.8+i*4.4,done:0}));FIN.end=2.8+losers.length*4.4;
+ setShot("k_ring",false,{dur:1.8});roar(1.3);word("THE KRAKEN TAKES ITS DUE",w?`only ${w.id===ME?"you":shipName(w)} will sail home`:"no ship sails home","red",34,2.6)}
+function krFin(a){const F=FIN;if(F.dead){if(a>7.5&&!F.shown){F.shown=1;gameOver(F.st)}return}
+ for(const q of F.q)if(!q.done&&a>=q.at){q.done=1;const s=F.st.sh.find(x=>x.id===q.id);killScene(q.id,q.k);setShot("k_kill",true,{v:q.id,vr:KVAR[q.k],sg:Math.random()<.5?-1:1});
+  word(q.id===ME?"YOU":shipName(s).toUpperCase(),KILLS[q.k][1],"red",40,3.4);if(q.id===ME)bad()}
+ if(a>=F.end&&!F.sole&&F.win){F.sole=1;const w=F.st.sh.find(s=>s.id===F.win);krLook(F.win,8);setShot("k_sole",true,{v:F.win});word("SOLE SURVIVOR",F.win===ME?"you alone sail home":`${shipName(w)} alone sails home`,"gold",44,3);if(F.win===ME)good()}
+ if(a>=F.end+(F.win?3.6:.8)&&!F.shown){F.shown=1;gameOver(F.st)}}
+function onOver(st){if(INTRO)INTRO.done=1;enterGame(st);$('qp').hidden=true;if(st.kr)return onOverKr(st);const lose=st.win?st.sh.find(s=>s.id!==st.win):null;FIN={t0:time,st,win:st.win,lose:lose?lose.id:null,fired:0,fall:0,splash:0,shown:0};
  if(lose){FIN.side=-sideToward(lose.id,st.win);V_(lose.id).boost=1}
  setShot("after",false);if(!lose)word("DEAD EVEN","both ships limp home","dim",40,2)}
-function gameOver(st){const me=st.sh.find(s=>s.id===ME),th=me?st.sh.find(s=>s!==me):null,w=st.sh.find(s=>s.id===st.win);logGame(st,me,th,w);
+function gameOverKr(st){const me=st.sh.find(s=>s.id===ME),w=st.sh.find(s=>s.id===st.win),n=st.sh.length,rank=[...st.sh].sort((a,b)=>(b.id===st.win)-(a.id===st.win)||(a.bye||0)-(b.bye||0)||b.pts-a.pts||a.tms-b.tms),pos=me?rank.indexOf(me)+1:0;
+ logGame(st,me,null,w);let head;if(st.kdead)head=me&&w===me?"Kraken slain · top gun":"Kraken slain";else if(!w)head="Lost to the deep";else if(me)head=w===me?"Sole survivor":"Taken by the kraken";else head=`${shipName(w)} survives`;
+ const tb=st.tbw&&me&&st.tbset&&st.tbset.includes(me.id)?(w===me?" · won the tie-breaker":" · lost the tie-breaker"):"";
+ $('oH').textContent=head;$('oS').textContent=me?`You landed ${me.pts} · ${ordN(pos)} of ${n}${st.kdead?" · the fleet killed the kraken":""}${tb}`:rank.map(s=>`${shipName(s)} ${s.pts}`).join(" · ");if(me&&w===me)fanfare();
+ const L=$('oList');L.innerHTML="";rank.forEach(s=>{const d=document.createElement("div");d.style.borderLeftColor=colOf(s);const a=document.createElement("span");
+  a.textContent=`${shipName(s)}${s.id===ME&&shipName(s)!=="You"?" (you)":""}${s.id===st.win?" ⚓":st.kdead?"":" ☠"}`;const b=document.createElement("em");b.textContent=`${s.pts} pts · ${plural(s.hits,"hit")}`;d.append(a,b);L.append(d)});
+ if(me){const tok=me.lg.map(v=>v>0?`+${v}`:`−${-v}`),lines=[tok.slice(0,5).join(" "),tok.slice(5).join(" ")].filter(Boolean);
+  const res=st.kdead?`Kraken slain · fleet of ${n} · ${ordN(pos)} with ${me.pts}`:w===me?`Sole survivor of ${n} · ${me.pts}`:`Taken by the kraken · ${ordN(pos)} of ${n} · ${me.pts}`;
+  $('share').textContent=`Broadside · Kraken · ${DAYLBL}\n${lines.join("\n")}\n${res}`}
+ $('share').hidden=!me;$('oAgain').hidden=!H;$('oAgain').textContent=H&&H.solo?"Play again":"Rematch";show("over")}
+function gameOver(st){if(st.kr)return gameOverKr(st);const me=st.sh.find(s=>s.id===ME),th=me?st.sh.find(s=>s!==me):null,w=st.sh.find(s=>s.id===st.win);logGame(st,me,th,w);
  let head,sub;if(!w)head="Dead even";else if(me)head=w===me?"Victory · sunk her!":"Sunk";else head=`${shipName(w)} wins`;
  sub=me&&th?`You landed ${me.pts} · took ${th.pts}${st.forfeit&&w===me?" · your rival fled":""}${st.sunk&&w===me?" · sent to the bottom":""}${st.tbw&&me?(w===me?" · won the tie-breaker":" · lost the tie-breaker"):""}`:st.sh.map(s=>`${shipName(s)} ${s.pts}`).join(" · ");if(me&&w===me)fanfare();
  $('oH').textContent=head;$('oS').textContent=sub;const L=$('oList');L.innerHTML="";
@@ -373,10 +446,11 @@ function gameOver(st){const me=st.sh.find(s=>s.id===ME),th=me?st.sh.find(s=>s!==
   show("over")}
 function colOf(s){return LABC[s?bandOf(s.id):0]}
 function renderCrew(){const st=ST;if(!st)return;$('cTitle').textContent=`Duel ${String(st.code||"").toUpperCase()}`;
- $('cSub').textContent=`${st.label||"Mixed"} · ${st.sh.length}/${MAXS} ships`;
+ $('cSub').textContent=`${st.label||"Mixed"} · ${st.sh.length}/${MAXS} ships${st.sh.length>=3?" · the fleet fights the kraken":""}`;
  const L=$('cList');L.innerHTML="";st.sh.forEach(s=>{const d=document.createElement("div");d.style.borderLeftColor=colOf(s);const a=document.createElement("span");a.textContent=shipName(s)+(s.id===ME&&shipName(s)!=="You"?" (you)":"")+(s.id===HOSTPEER||(H&&s.id===ME)?" · captain":"");const b=document.createElement("em");b.textContent=SHIPT[hullId(s.hull)].name+(s.bot?" · bot":"");d.append(a,b);L.append(d)});
  if(st.sh.length<2){const d=document.createElement("div");d.style.borderLeftColor="#333";const a=document.createElement("span");a.textContent="Waiting for a rival…";a.style.color="#8a7a5c";d.append(a);L.append(d)}
- const inv=!!H&&st.ph==="lobby";$('cShare').hidden=!inv;$('cShareN').hidden=!inv;if(inv&&$('cLink').value!==inviteText())$('cLink').value=inviteText();$('cHost').style.display=H?"flex":"none";$('cStart').disabled=st.sh.length<2;$('cBotP').hidden=st.sh.length>=2;$('cBotM').hidden=!st.sh.some(s=>s.bot)}
+ const inv=!!H&&st.ph==="lobby";$('cShare').hidden=!inv;$('cShareN').hidden=!inv;if(inv&&$('cLink').value!==inviteText())$('cLink').value=inviteText();$('cHost').style.display=H?"flex":"none";$('cStart').disabled=st.sh.length<2;$('cStart').textContent=st.sh.length>=3?"Fight the kraken":"Start duel";$('cBotP').hidden=st.sh.length>=MAXS;$('cBotP').textContent=st.sh.length>=2?"Add a bot":"Duel a bot";$('cBotM').hidden=!st.sh.some(s=>s.bot);
+ if(st.sh.length===2&&H){const d=document.createElement("div");d.style.borderLeftColor="#333";const a=document.createElement("span");a.textContent="A third ship brings the kraken";a.style.color="#8a7a5c";d.append(a);L.append(d)}}
 // ---------------- emotes
 const EMO=["Arr!","🎯","😱","☠"];
 $('emo').innerHTML="";EMO.forEach((e,k)=>{const b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=()=>{const v=V_(ME);v.emo=e;v.emoT=rt;if(GR&&!(H&&H.solo))GR.emit("emo",{k}).catch(()=>{})};$('emo').append(b)});
@@ -393,17 +467,18 @@ function turnAt(pl){const L=pl.list[pl.list.length-1];return L?L.at+300+L.n*120+
 const sstep=u=>u*u*u*(u*(u*6-15)+10);
 const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // in the Maelstrom the ships are carried round at the whirlpool's own pace (AR.spin times the usual orbit)
-const omNow=()=>OM*(AR&&AR.spin||1),wMax=()=>Math.max(WMAX,omNow()*1.5);
+const omNow=()=>NAV&&NAV.mode==="ring"?OM*.55:OM*(AR&&AR.spin||1),wMax=()=>Math.max(WMAX,omNow()*1.5);
+const navR=()=>NAV.mode==="ring"?NAV.r:ORB_R;
 function navSlot(i){const n=NAV;if(n.mode==="line")return{p:[n.mx,i?-LZ:LZ],a:0,v:LSP,w:0};
- const f=n.ph+i*Math.PI,om=omNow();return{p:[OC[0]+ORB_R*Math.cos(f),OC[1]+ORB_R*Math.sin(f)],a:f+Math.PI/2,v:om*ORB_R,w:om}}
-function navInit(mode,mx){NAV={mode,mx:mx||0,ph:.4,sh:[]};for(let i=0;i<2;i++){const S=navSlot(i);NAV.sh.push({x:S.p[0],z:S.p[1],a:S.a,s:S.v,w:S.w})}}
+ const R0=navR(),f=n.ph+i*2*Math.PI/n.N,om=omNow();return{p:[OC[0]+R0*Math.cos(f),OC[1]+R0*Math.sin(f)],a:f+Math.PI/2,v:om*R0,w:om}}
+function navInit(mode,mx,N=2,r=KR_R){NAV={mode,mx:mx||0,ph:.4,sh:[],N,r};for(let i=0;i<N;i++){const S=navSlot(i);NAV.sh.push({x:S.p[0],z:S.p[1],a:S.a,s:S.v,w:S.w})}}
 function navReset(){OC=[0,0];navInit("orbit")}navReset();
 function navToOrbit(){const b=NAV.sh[1];OC=[b.x,b.z+ORB_R];NAV.mode="orbit";NAV.ph=Math.PI/2-.3}
-function stepNav(dt){const dd=dt*orbSp,n=NAV;if(dd<=0)return;if(n.mode==="line")n.mx+=LSP*dd;else n.ph+=omNow()*dd;const WM=wMax();
- n.sh.forEach((sh,i)=>{const S=navSlot(i),o=n.sh[1-i],ex=S.p[0]-sh.x,ez=S.p[1]-sh.z,dx=Math.cos(S.a),dz=Math.sin(S.a),cross=dx*ez-dz*ex;let along=ex*dx+ez*dz;
+function stepNav(dt){const dd=dt*orbSp,n=NAV;if(dd<=0)return;if(n.mode==="line")n.mx+=LSP*dd;else n.ph+=omNow()*dd;if(n.mode==="ring")n.r+=(KR_R-n.r)*Math.min(1,dd*.3);const WM=wMax(),RR=navR();
+ n.sh.forEach((sh,i)=>{const S=navSlot(i),o=n.sh[(i+1)%n.sh.length],ex=S.p[0]-sh.x,ez=S.p[1]-sh.z,dx=Math.cos(S.a),dz=Math.sin(S.a),cross=dx*ez-dz*ex;let along=ex*dx+ez*dz;
   let hd=S.a+Math.max(-1.2,Math.min(1.2,Math.atan(cross*.07)));
-  if(n.mode==="orbit"){const rx=sh.x-OC[0],rz=sh.z-OC[1],r=Math.hypot(rx,rz),th=Math.atan2(rz,rx),hp=th+Math.PI/2+Math.max(-1.1,Math.min(1.1,Math.atan((r-ORB_R)*.09))),wp=c01(1-(Math.abs(r-ORB_R)-6)/12);
-   hd=hp+wrapA(hd-hp)*(1-wp);along=along*(1-wp)+wrapA(S.a-Math.PI/2-th)*ORB_R*wp}
+  if(n.mode!=="line"){const rx=sh.x-OC[0],rz=sh.z-OC[1],r=Math.hypot(rx,rz),th=Math.atan2(rz,rx),hp=th+Math.PI/2+Math.max(-1.1,Math.min(1.1,Math.atan((r-RR)*.09))),wp=c01(1-(Math.abs(r-RR)-6)/12);
+   hd=hp+wrapA(hd-hp)*(1-wp);along=along*(1-wp)+wrapA(S.a-Math.PI/2-th)*RR*wp}
   let diff=wrapA(hd-sh.a);
   if(Math.abs(diff)>2.4){const away=-Math.sign(Math.cos(sh.a)*(o.z-sh.z)-Math.sin(sh.a)*(o.x-sh.x))||1;if(Math.sign(diff)!==away)diff-=Math.sign(diff)*2*Math.PI}
   const wd=Math.max(-WM,Math.min(WM,S.w+diff*.45));sh.w+=(wd-sh.w)*Math.min(1,dd/1.4);sh.a+=sh.w*dd;
@@ -413,11 +488,11 @@ function stepNav(dt){const dd=dt*orbSp,n=NAV;if(dd<=0)return;if(n.mode==="line")
 function shipIds(){return ST&&ST.ph!=="lobby"&&ST.sh.length?ST.sh.map(s=>s.id):["d0","d1"]}
 function bandOf(id){if(id==="d1")return 1;if(id==="d0"||!ST)return 0;if(ST.sh.some(s=>s.id===ME))return id===ME?0:1;return Math.max(0,ST.sh.findIndex(s=>s.id===id))%2}
 function layout(){const L={},ids=shipIds();
- ids.forEach((id,i)=>{const sh=NAV.sh[i%2],d=[Math.cos(sh.a),Math.sin(sh.a)];L[id]={x:sh.x,z:sh.z,yaw:Math.atan2(-d[0],-d[1]),hd:d,tr:sh.w,sp:sh.s}});return L}
+ ids.forEach((id,i)=>{const sh=NAV.sh[i%NAV.sh.length],d=[Math.cos(sh.a),Math.sin(sh.a)];L[id]={x:sh.x,z:sh.z,yaw:Math.atan2(-d[0],-d[1]),hd:d,tr:sh.w,sp:sh.s}});if(krOn())L.KR={x:OC[0],z:OC[1],yaw:0,hd:[1,0],tr:0,sp:0};return L}
 let LAY={};
 function shipB(id){const p=LAY[id];return p?M.ch(M.T(p.x,0,p.z),M.Ry(p.yaw)):null}
 function shipM(id){const p=LAY[id],v=V_(id);if(!p)return null;
- return M.ch(M.T(p.x,-v.sink-v.settle+(v.wy||0),p.z),M.Ry(p.yaw),M.Rz(-v.heel*R+(v.wr||0)),M.Rx(v.pitch*R+(v.wp||0)),M.T(0,-(SHIPT[v.t]||WS).info.WL,0))}
+ const m=M.ch(M.T(p.x,-v.sink-v.settle+(v.wy||0),p.z),M.Ry(p.yaw),M.Rz(-v.heel*R+(v.wr||0)),M.Rx(v.pitch*R+(v.wp||0)),v.crush?M.S(v.crush,1+(1-v.crush)*.25,1):M.id(),M.T(0,-(SHIPT[v.t]||WS).info.WL,0));return v.kM?M.mul(v.kM,m):m}
 // ride the swell: heave, pitch and roll from the wave field under bow, stern and both sides, lagged for the hull's inertia
 function rideWaves(id,dt){const p=LAY[id],v=V_(id);if(!p)return;const h=p.hd,sb=[-h[1],h[0]],W=(a,b)=>waveH(p.x+h[0]*a+sb[0]*b,p.z+h[1]*a+sb[1]*b,time);
  const hy=(W(0,0)*2+W(8,0)+W(-8,0))/4,hp=Math.atan((W(11,0)-W(-13,0))/24)*.8,hs=W(0,4)-W(0,-4),hr=Math.atan(hs/8)*.8;
@@ -458,7 +533,7 @@ function column(p){splash(p,30,2.2);
 function addDebris(p,dir,n,burn){for(let i=0;i<n;i++){if(DEB.length>170){const j=DEB.findIndex(d=>d.st===1);DEB.splice(j>=0?j:0,1)}const r=Math.random(),k=r<.38?0:r<.7?1:r<.8?2:r<.86?3:r<.92?5:r<.97?6:4,sp=3+Math.random()*7;
  DEB.push({k,p:[...p],v:[dir[0]*sp+(Math.random()-.5)*4,2.5+Math.random()*6,dir[2]*sp+(Math.random()-.5)*4],r:[Math.random()*6,Math.random()*6,Math.random()*6],w:[(Math.random()-.5)*14,(Math.random()-.5)*14,(Math.random()-.5)*14],st:0,life:25+Math.random()*25,sink:0,ph:Math.random()*6,burn:burn&&Math.random()<.35})}}
 function impact(b){const p=b.b;if(b.plop){splash(p,8,.6);splashS(.35);return}if(b.miss){if(b.skip){splash(p,12,1);splashS(.45);const fd=V.nz([b.b[0]-b.a[0],0,b.b[2]-b.a[2]]),L=b.skip*(2+Math.random()*1.5),nb=[p[0]+fd[0]*L,0,p[2]+fd[2]*L];nb[1]=waveH(nb[0],nb[2],time);
-   BALLS.push({a:[...p],b:nb,t:0,dur:.14+L/45,h:.2+L*.07,to:b.to,from:b.from,miss:1,skip:b.skip-1,sk:1})}else if(b.sk){splash(p,16,1.2);splashS(.5)}else column(p);return}if(!LAY[b.to])return;const v=V_(b.to);
+   BALLS.push({a:[...p],b:nb,t:0,dur:.14+L/45,h:.2+L*.07,to:b.to,from:b.from,miss:1,skip:b.skip-1,sk:1})}else if(b.sk){splash(p,16,1.2);splashS(.5)}else column(p);return}if(b.to==="KR")return krImpact(b);if(!LAY[b.to])return;const v=V_(b.to);
  const out=V.nz([p[0]-LAY[b.to].x,0,p[2]-LAY[b.to].z]),inb=V.sc(out,-1),fd=V.nz([b.b[0]-b.a[0],0,b.b[2]-b.a[2]]);
  for(let i=0;i<16;i++)P.push({p:[...p],v:[fd[0]*(2+Math.random()*7)+(Math.random()-.5)*5,1+Math.random()*5,fd[2]*(2+Math.random()*7)+(Math.random()-.5)*5],life:1.2,max:1.2,col:[150,110,70],sz:.14,grow:0,g:9.8,kind:"bit"});
  for(let i=0;i<8;i++)P.push({p:[...p],v:[(Math.random()-.5)*4,Math.random()*3,(Math.random()-.5)*4],life:.4,max:.4,col:[255,170,60],sz:.3,grow:0,g:0,kind:"spark"});
@@ -523,7 +598,7 @@ function drawFinale(){if(!PLANK)return;const f=finState();if(!f||!FIG)return;con
  if(!f.show)return;const Fm=M.ch(m,M.T(s*f.X,f.Y,PZ),M.Ry(s>0?0:Math.PI),M.Rz(-f.tip+f.sway),M.S(1.65,1.65,1.65));
  RD.tint(COAT[bandOf(FIN.lose)]);RD.draw(FIG.coat,Fm);RD.tint(null);RD.draw(FIG.head,Fm);
  for(const z of[-.13,.13])RD.draw(FIG.leg,M.ch(Fm,M.T(0,.8,z),M.Rz((z>0?1:-1)*f.sw*.5)))}
-function finUpdate(){if(!FIN)return;const a=time-FIN.t0;orbSp=Math.max(0,1-a/4);
+function finUpdate(){if(!FIN)return;const a=time-FIN.t0;orbSp=Math.max(0,1-a/4);if(FIN.kr)return krFin(a);
  if(!FIN.lose){if(a>2.4&&!FIN.shown){FIN.shown=1;gameOver(FIN.st)}return}
  if(!PLANK){finSink(a);return}
  if(!FIN.fired&&a>.3){FIN.fired=1;for(let k=0;k<6;k++)later(()=>{if(!FIN)return;const sd=sideToward(FIN.win,FIN.lose),pr=portPos(FIN.win,sd,k);if(!pr)return;const mt=shipM(FIN.lose),hz=-8+Math.random()*14,hit=M.ap(mt,[sideToward(FIN.lose,FIN.win)*HX(hz,3.8),3.8+Math.random(),hz]);muzzle(pr.pos,FIN.win,.6,M.dir(pr.m,[sd,0,0]));BALLS.push({a:pr.pos,b:hit,t:0,dur:1.2,h:2,to:FIN.lose,from:FIN.win,fin:1})},k*140)}
@@ -545,20 +620,40 @@ function setShot(k,mode,o={}){if(mode==="fade"&&CAM){FADE={t0:rt};const go=()=>{
  if(!mode&&CAM)BL={from:{eye:[...CAM.eye],tgt:[...CAM.tgt],fov:CAM.fov},t0:rt,dur:o.dur||2.4,lin:o.lin};else BL=null;SHOT={k,t0:time,...o}}
 const wpos=(id,y=0)=>{const p=LAY[id];return p?[p.x,y,p.z]:[0,y,0]};
 const loc=(id,q)=>{const b=shipB(id);return b?M.ap(b,q):q};
-function sceneC(){const ids=shipIds(),a=wpos(ids[0]),b=wpos(ids[1]);return V.lp(a,b,.5)}
+function sceneC(){if(krOn())return KP();const ids=shipIds(),a=wpos(ids[0]),b=wpos(ids[1]);return V.lp(a,b,.5)}
 // shooter/target geometry for the director's shots: d points from shooter to target, n is d turned a quarter to the left
 const wet=e=>{e[1]=Math.max(e[1],waveH(e[0],e[2],time)+1.7);return e};
-function dg(){const f=SHOT.f,t=SHOT.t,pf=wpos(f),pt=wpos(t),d=V.nz(V.sub(pt,pf)),sep=Math.hypot(pt[0]-pf[0],pt[2]-pf[2]);
+function dg(){const f=SHOT.f,t=SHOT.t,pf=wpos(f),pt=wpos(t,t==="KR"?9:0),d=V.nz(V.sub(pt,pf)),sep=Math.hypot(pt[0]-pf[0],pt[2]-pf[2]);
  return{f,t,pf,pt,d,n:[-d[2],0,d[0]],sep,C:V.lp(pf,pt,.5),sf:sideToward(f,t),st:sideToward(t,f)}}
-function camFor(){const a=time-SHOT.t0,ids=shipIds(),A=ids[0],B=ids[1],me=ST&&ST.sh.some(s=>s.id===ME)?ME:A,them=me===A?B:A,C=sceneC(),sep=Math.hypot(wpos(A)[0]-wpos(B)[0],wpos(A)[2]-wpos(B)[2]);
+function camFor(){const a=time-SHOT.t0,ids=shipIds(),A=ids[0],B=ids[1],me=ST&&ST.sh.some(s=>s.id===ME)?ME:A,kr=krOn(),them=kr?"KR":me===A?B:A,C=sceneC(),sep=kr?KR_R:Math.hypot(wpos(A)[0]-wpos(B)[0],wpos(A)[2]-wpos(B)[2]);
+ // kraken shots are framed from one ship (v, your own unless it is a cutscene) toward the monster: d points at it, n is across
+ const kv=()=>{const v=SHOT.v&&LAY[SHOT.v]?SHOT.v:me,pv=wpos(v),K=KP(),d=V.nz([K[0]-pv[0],0,K[2]-pv[2]]),sg=SHOT.sg||1;return{v,pv,K,d,n:[-d[2]*sg,0,d[0]*sg]}};
+ const at=(p,d,a2,n,b,y)=>[p[0]+d[0]*a2+n[0]*b,y,p[2]+d[2]*a2+n[2]*b];
  switch(SHOT.k){
+  case"k_est":{const g=kv();return{eye:at(g.pv,g.d,-34-a*.4,g.n,17,19),tgt:V.add(g.K,[0,9,0]),fov:54}}
+  case"k_face":{const g=kv();return{eye:at(g.K,g.d,-31+a*.9,g.n,12,13),tgt:V.add(g.K,[0,12,0]),fov:48}}
+  case"k_low":{const g=kv();return{eye:wet(at(g.pv,g.d,11+a*.5,g.n,7,1.6)),tgt:V.add(g.K,[0,17,0]),fov:56}}
+  case"k_tele":{const g=kv();return{eye:at(g.pv,g.d,-20,g.n,9,10),tgt:V.add(g.K,[0,11-a*.3,0]),fov:24-a*.4}}
+  case"k_xfire":{const g=kv(),ps=wpos(SHOT.f);return{eye:at(g.pv,g.d,-7,g.n,24,14),tgt:V.add(V.lp(g.K,ps,.4),[0,6,0]),fov:60}}
+  case"k_mine":{const g=kv();return{eye:at(g.pv,g.d,-24,g.n,22,12),tgt:V.add(V.lp(g.pv,g.K,.35),[0,5,0]),fov:54}}
+  case"k_rise":{const g=kv();return{eye:wet(at(g.K,g.d,-46-a*1.5,g.n,10,2.4)),tgt:V.add(g.K,[0,5+16*KR.rise,0]),fov:56}}
+  case"k_ring":{const K=KP(),an=.6+a*.05,r=KR_R+78;return{eye:[K[0]+Math.cos(an)*r,52,K[2]+Math.sin(an)*r],tgt:V.add(K,[0,2,0]),fov:54}}
+  case"k_die":{const g=kv();return{eye:at(g.pv,g.d,-30,g.n,16,16),tgt:V.add(g.K,[0,Math.max(2,10+KR.yo*.4),0]),fov:58}}
+  case"k_kill":{const g=kv(),o=V.sc(g.d,-1),t=g.n,P0=g.pv,L=V.lp(P0,g.K,.3);switch(SHOT.vr){
+   case"high":return{eye:at(P0,o,34,t,9,36),tgt:V.add(V.lp(P0,g.K,.25),[0,4,0]),fov:52};
+   case"mouth":{const M0=V.lp(g.K,P0,.55);return{eye:at(M0,o,0,t,38,12),tgt:V.add(V.lp(g.K,P0,.5),[0,9,0]),fov:52}}
+   case"low":return{eye:wet(at(P0,o,28,t,9,2.2)),tgt:V.add(V.lp(P0,g.K,.15),[0,6,0]),fov:58};
+   case"top":return{eye:at(P0,o,14,t,4,72-a*2),tgt:P0,fov:50};
+   default:return{eye:at(P0,o,40,t,13,13),tgt:V.add(L,[0,8,0]),fov:52}}}
+  case"k_sole":{const g=kv(),o=V.sc(g.d,-1),an=a*.12,c=Math.cos(an),sn=Math.sin(an),e=[o[0]*c-o[2]*sn,0,o[0]*sn+o[2]*c];return{eye:V.add(g.pv,[e[0]*36,11,e[2]*36]),tgt:V.add(g.pv,[0,7,0]),fov:50}}
+
   // customize: a slow turn around your own ship, framed to the right of the panel
   case"show":{const ang=.5+a*.045,P=loc(A,[0,9,0]),E=loc(A,[Math.cos(ang)*44,9.5,Math.sin(ang)*44]),f=V.nz(V.sub(P,E)),r=V.nz([-f[2],0,f[0]]);return{eye:E,tgt:V.add(P,V.sc(r,-12)),fov:46}}
   case"intro1":{return{eye:[C[0]+64-a*2.4,2.4,C[2]+3],tgt:[C[0]+4,7.5,C[2]],fov:44}}
   case"intro2":{const s=sideToward(A,B);return{eye:loc(A,[-s*15,6.5,26-a*1.2]),tgt:V.add(V.lp(wpos(A),wpos(B),.8),[0,4.5,0]),fov:50}}
   case"est":{const pm=wpos(me),ang=Math.atan2(pm[2]-C[2],pm[0]-C[0])+.75+a*.012,r=38+sep*.55;return{eye:[C[0]+Math.cos(ang)*r,14+sep*.15,C[2]+Math.sin(ang)*r],tgt:[C[0],6,C[2]],fov:50}}
   case"shoulder":{// frame built on the line to the enemy, so it holds while the ships manoeuvre
-   const pm=wpos(me),pt=wpos(them),e1=V.nz(V.sub(pt,pm)),aft=M.dir(shipB(me),[0,0,1]);let e2=[-e1[2],0,e1[0]];if(V.dot(e2,aft)<0)e2=V.sc(e2,-1);const bob=CALM?0:(V_(me).wy||0)*.6;
+   const pm=wpos(me),pt=wpos(them,kr?7:0),e1=V.nz(V.sub(pt,pm)),aft=M.dir(shipB(me),[0,0,1]);let e2=[-e1[2],0,e1[0]];if(V.dot(e2,aft)<0)e2=V.sc(e2,-1);const bob=CALM?0:(V_(me).wy||0)*.6;
    return{eye:V.add(pm,[e1[0]*9+e2[0]*31,8+bob,e1[2]*9+e2[2]*31]),tgt:V.lp(V.add(pt,[0,5,0]),V.add(pm,[e1[0]*2-e2[0]*8,2,e1[2]*2-e2[2]*8]),.68),fov:58}}
   case"after":{const pa=wpos(A),pb=wpos(B),d=V.nz(V.sub(pb,pa)),hd=LAY[A]?LAY[A].hd:[1,0],dg=V.nz([-hd[1]*.3+d[0]*.95,0,hd[0]*.3+d[2]*.95]),side=V.nz(V.add([d[2],0,-d[0]],V.sc(dg,.0))),dir=V.nz(V.add(side,V.sc(d,.75))),r=46+sep*.5;return{eye:V.add(C,[dir[0]*r,20+sep*.08,dir[2]*r]),tgt:[C[0],5,C[2]],fov:50}}
   // ---- the director's volley shots: all built from the shooter (f) and the target (t), so they read the same from either side
@@ -592,9 +687,11 @@ function arcBlend(f,t,u,C,Rc){const pa=V.sub(f.eye,C),pb=V.sub(t.eye,C),ra=Math.
  const r0=lerp(ra,rb,u),r=r0+Math.max(0,Rc-r0)*Math.sin(Math.PI*u),ang=aa+d*u,lift=Math.min(10,V.dot(V.sub(f.eye,t.eye),V.sub(f.eye,t.eye))**.5*.12)*Math.sin(Math.PI*u);
  return{eye:[C[0]+Math.cos(ang)*r,lerp(pa[1],pb[1],u)+C[1]+lift,C[2]+Math.sin(ang)*r],tgt:V.lp(f.tgt,t.tgt,u),fov:lerp(f.fov,t.fov,u)}}
 // keep the lens out of hulls, sails and rigging: push it to the surface of each ship's envelope
-function clearEye(eye,skip){for(const id of shipIds()){if(id===skip)continue;const m=shipM(id);if(!m)continue;const q=M.ap(M.inv(m),eye),dx=q[0]/13,dy=(q[1]-14)/21,dz=(q[2]+6)/26,r=Math.hypot(dx,dy,dz);
+function clearEye(eye,skip){for(const id of shipIds()){if(id===skip)continue;const v=V_(id);if(v.kM||v.crush||v.hide||v.split)continue;const m=shipM(id);if(!m)continue;const q=M.ap(M.inv(m),eye),dx=q[0]/13,dy=(q[1]-14)/21,dz=(q[2]+6)/26,r=Math.hypot(dx,dy,dz);
   // a lens low on the water slides out sideways and keeps its height, so it is never pushed under the sea
-  if(r<1.38){const hz=Math.hypot(dx,dz);if(q[1]<8&&hz>.05){const k=Math.sqrt(1.38*1.38-dy*dy)/hz;eye=M.ap(m,[q[0]*k,q[1],-6+(q[2]+6)*k])}else{const k=1.38/Math.max(r,.05);eye=M.ap(m,[q[0]*k,14+(q[1]-14)*k,-6+(q[2]+6)*k])}}}return eye}
+  if(r<1.38){const hz=Math.hypot(dx,dz);if(q[1]<8&&hz>.05){const k=Math.sqrt(1.38*1.38-dy*dy)/hz;eye=M.ap(m,[q[0]*k,q[1],-6+(q[2]+6)*k])}else{const k=1.38/Math.max(r,.05);eye=M.ap(m,[q[0]*k,14+(q[1]-14)*k,-6+(q[2]+6)*k])}}}
+ // and out of the kraken's body
+ if(krOn()&&KR.rise>.2){const K=KP(),dx=eye[0]-K[0],dz=eye[2]-K[2],r=Math.hypot(dx,dz),top=KR.yo+36;if(r<19&&eye[1]<top){const k=19/Math.max(r,.01);eye=[K[0]+dx*k,eye[1],K[2]+dz*k]}}return eye}
 // ---------------- update/render
 let last=now(),NAVRAW=0;
 let QL=0,qT=0,qBad=0;
@@ -602,15 +699,15 @@ let QL=0,qT=0,qBad=0;
 function qualityWatch(raw){if(!ST||ST.ph==="lobby"||document.hidden||raw>.5||!RD)return;qT+=raw;if(raw>1/24)qBad+=raw;
  if(qT>=5){if(qBad/qT>.7&&QL<2)QL++;qT=0;qBad=0}}
 function loop(t){const raw=Math.max(0,(t-last)/1000),rdt=Math.min(.05,raw);last=t;NAVRAW+=raw;TS+=(1-TS)*Math.min(1,rdt*(TS<.9?1.4:4));const dt=rdt*TS;time+=dt;rt+=rdt;qualityWatch(raw);update(dt,rdt);render();menuVis();requestAnimationFrame(loop)}
-function syncVis(){if(!ST||FIN||ST.ph==="rev"||ST.ph==="lobby"||BALLS.length)return;for(const s of ST.sh){const v=V_(s.id);v.hp=hullOf(s);if(v.sinkT){v.sinkT=0;v.sink=0}}}
+function syncVis(){if(!ST||FIN||ST.ph==="rev"||ST.ph==="lobby"||BALLS.length)return;if(ST.kr&&!KR.dieT&&ST.kh!=null&&KR.hp!==ST.kh){KR.hp=ST.kh;KR.floor=ST.kh;krStage(krLvl(),true)}for(const s of ST.sh){const v=V_(s.id);v.hp=hullOf(s);if(v.sinkT){v.sinkT=0;v.sink=0}}}
 function demoDamage(){V_("d0").hp=HP*.78;V_("d1").hp=HP*.42}
 function fires(v){return v.boost?10:v.lvl<3?0:Math.min(10,Math.round((v.lvl-2)*1.4))}
 function update(dt,rdt){shake*=Math.pow(.01,rdt);flash=Math.max(0,flash-rdt*1.4);hurt=Math.max(0,hurt-rdt*1.25);
  {let rem=Math.min(NAVRAW,600);NAVRAW=0;while(rem>1e-4){const h=Math.min(.05,rem);stepNav(h);rem-=h}}LAY=layout();syncVis();sceneUpdate(dt);for(const id of shipIds())rideWaves(id,dt);finUpdate();
  for(const id of shipIds()){const v=V_(id),L=lvlOf(v.hp);if(L!==v.lvl)applyLevel(id,L,!ST||ST.ph==="lobby"||(ST.ph!=="rev"&&!FIN&&Math.abs(L-v.lvl)>1));
-  let tgt=2+v.list*v.lvl*1.1;if(v.sinkT){const k=c01((time-v.sinkT)/7);tgt=lerp(tgt,26*v.list,easeIO(c01(k*2)));v.pitch=lerp(0,-12,k);v.sink=easeIO(k)*13}else{v.pitch+=((v.lvl>=8?-1.6:0)-v.pitch)*dt}
-  v.settle+=(v.lvl*.075-v.settle)*dt*.5;v.hv+=(tgt+Math.sin(time*.9+v.bob)*.5-v.heel)*5*dt;v.hv-=v.hv*1.8*dt;v.heel+=v.hv*dt;
-  const m=shipM(id),p=LAY[id];if(!m||!p)continue;
+  let tgt=2+v.list*v.lvl*1.1;if(v.sinkT){const k=c01((time-v.sinkT)/7*(v.sinkSp||1));tgt=lerp(tgt,26*v.list,easeIO(c01(k*2)));v.pitch=lerp(0,-12,k);v.sink=easeIO(k)*13}else{v.pitch+=((v.lvl>=8?-1.6:0)-v.pitch)*dt}
+  v.settle+=(v.lvl*.075-v.settle)*dt*.5;v.hv+=(tgt+Math.sin(time*.9+v.bob)*.5-v.heel)*5*dt;v.hv-=v.hv*1.8*dt;v.heel+=v.hv*dt;if(v.ks)v.ks(v,dt);
+  const m=shipM(id),p=LAY[id];if(!m||!p||v.hide)continue;
   // wake, hull-side foam and bow spray, all scaled by the ship's way through the water
   const S=(SHIPT[v.t]||WS),I=S.info,HX=S.HX,sp=p.sp*orbSp,wk=Math.min(1.4,sp/1.4);
   if(sp>.15&&!v.sinkT){const sb=M.dir(shipB(id),[1,0,0]);
@@ -630,7 +727,7 @@ function update(dt,rdt){shake*=Math.pow(.01,rdt);flash=Math.max(0,flash-rdt*1.4)
   if(v.lvl>=7&&v.sink<6&&Math.random()<dt*6){const up=S.SEC.filter((c,i)=>c.k>0&&v.alive[i]),c=up[Math.floor(Math.random()*up.length)];const q=c&&M.ap(m,[(Math.random()-.5)*6,c.y0+Math.random()*(c.y1-c.y0),c.pivot[2]]);if(q)P.push({p:q,v:[(Math.random()-.5),1+Math.random(),(Math.random()-.5)],life:.8,max:.8,col:[255,150,40],sz:.18,grow:0,g:-1,kind:"spark"})}
   // oily water and flotsam slick around a badly holed ship
   if(v.lvl>=5&&!v.sinkT&&Math.random()<dt*(v.lvl-4)*.6){const z=I.ZB+4+Math.random()*(I.ZS-I.ZB-6),s=Math.random()<.5?-1:1,q=M.ap(m,[s*(HX(z,I.WL+.2)+.1),I.WL+.2,z]);P.push({p:[q[0],.05,q[2]],v:[0,0,0],life:2,max:2,col:[60,55,50],sz:.4,grow:.3,g:0,kind:"foam"})}}
- stepFalls(dt);
+ stepFalls(dt);krUpdate(dt);
  for(let i=BALLS.length;i--;){const b=BALLS[i];if(b.bl&&LAY[b.to]){const m=shipM(b.to);if(m)b.b=M.ap(m,b.bl)}b.t+=dt/b.dur;if(b.t>=1){BALLS.splice(i,1);impact(b)}else if(!b.plop){const p=ballPos(b),q=b.lp||b.a,m=Math.min([4,3,2][QL],Math.ceil(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])/.7));b.lp=p;
   for(let j=0;j<m;j++){const u=(j+Math.random())/m;P.push({p:[lerp(q[0],p[0],u),lerp(q[1],p[1],u),lerp(q[2],p[2],u)],v:[(Math.random()-.5)*.15,.12,(Math.random()-.5)*.15],life:1.1,max:1.1,col:[175,168,158],sz:.17,grow:.9,g:0,kind:"smoke",sd:Math.random()})}}}
  for(let i=DEB.length;i--;){const d=DEB[i];if(d.st===0){d.v[1]-=9*dt;for(let k=0;k<3;k++){d.p[k]+=d.v[k]*dt;d.r[k]+=d.w[k]*dt}
@@ -644,7 +741,7 @@ function update(dt,rdt){shake*=Math.pow(.01,rdt);flash=Math.max(0,flash-rdt*1.4)
    if(d.life<0)d.sink+=dt*.15;d.p[1]=.02-d.sink+Math.sin(time*1.3+d.ph)*.05+(AR.spin?funnel(d.p[0],d.p[2]):0);
    if(d.burn&&Math.random()<dt*10)P.push({p:[...d.p],v:[0,.8,0],life:.5,max:.5,col:[255,140,40],sz:.3,grow:-.2,g:-.5,kind:"fire"});if(d.sink>.8)DEB.splice(i,1)}}
  for(let i=P.length;i--;){const p=P[i];p.v[1]-=p.g*dt;for(let k=0;k<3;k++)p.p[k]+=p.v[k]*dt;if(p.kind==="smoke"||p.kind==="mist"){const k=Math.exp(-(p.drag||.9)*dt);p.v[0]*=k;p.v[2]*=k;p.v[1]*=Math.exp(-.6*dt);p.p[0]+=.5*dt}p.sz=Math.max(.05,p.sz+p.grow*dt);p.life-=dt;
-  if(p.kind==="spray"&&p.p[1]<0&&p.v[1]<0)p.life=0;if(p.kind==="ember"){p.v[0]+=Math.sin(time*3+p.ph)*dt*.9;p.v[2]+=Math.cos(time*2.3+p.ph)*dt*.9}if(p.life<=0||((p.kind==="bit"||p.kind==="spark")&&p.p[1]<0)){if(p.kind==="bit"&&Math.random()<.2)P.push({p:[p.p[0],0,p.p[2]],v:[0,1.2,0],life:.4,max:.4,col:[200,210,210],sz:.18,grow:.4,g:3,kind:"spray"});P.splice(i,1)}}
+  if(p.kind==="spray"&&p.p[1]<0&&p.v[1]<0)p.life=0;if(p.kind==="blood"&&p.p[1]<0&&p.v[1]<0){p.life=0;if(Math.random()<.25)P.push({p:[p.p[0],0,p.p[2]],v:[0,0,0],life:6,max:6,col:p.col,sz:.5+Math.random()*.6,grow:.25,g:0,kind:"slick",sd:Math.random()})}if(p.kind==="ember"){p.v[0]+=Math.sin(time*3+p.ph)*dt*.9;p.v[2]+=Math.cos(time*2.3+p.ph)*dt*.9}if(p.life<=0||((p.kind==="bit"||p.kind==="spark")&&p.p[1]<0)){if(p.kind==="bit"&&Math.random()<.2)P.push({p:[p.p[0],0,p.p[2]],v:[0,1.2,0],life:.4,max:.4,col:[200,210,210],sz:.18,grow:.4,g:3,kind:"spray"});P.splice(i,1)}}
  {const cap=[2600,1600,1000][QL];if(P.length>cap)P.splice(0,P.length-cap)}
  for(let i=FLASH.length;i--;)if(FLASH[i].until<time)FLASH.splice(i,1);
  if(ST&&(ST.ph==="cat"||ST.ph==="q")){const left=phLeft();$('tfill').style.transform=`scaleX(${left/phLen})`;const sec=Math.ceil(left/1000),waiting=ST.ph==="cat"?!myPick:myAns==null;
@@ -666,6 +763,8 @@ function drawParticles(cam,ids,fl){if(!PR)return;PL.length=0;const E=cam.eye,FC=
   case"spark":for(let k=0;k<4;k++)pq([p.p[0]-p.v[0]*k*.012,p.p[1]-p.v[1]*k*.012,p.p[2]-p.v[2]*k*.012],Math.max(.05,p.sz*.32),0,[c[0]/255,c[1]/255,c[2]/255],0,-a*(1-k*.22));break;
   case"bit":for(let k=0;k<2;k++)pq([p.p[0]-p.v[0]*k*.01,p.p[1]-p.v[1]*k*.01,p.p[2]-p.v[2]*k*.01],p.sz*.4,0,[c[0]/255*.55,c[1]/255*.5,c[2]/255*.45],0,1);break;
   case"spray":{const al=.85*Math.min(1,a*1.6);for(let k=0;k<3;k++)pq([p.p[0]-p.v[0]*k*.016,p.p[1]-p.v[1]*k*.016,p.p[2]-p.v[2]*k*.016],p.sz*(.5-k*.1),0,[.72,.78,.8],2,al*(1-k*.3));break}
+  case"blood":for(let k=0;k<2;k++)pq([p.p[0]-p.v[0]*k*.02,p.p[1]-p.v[1]*k*.02,p.p[2]-p.v[2]*k*.02],p.sz*(.6-k*.15),0,[c[0]/255*.62,c[1]/255,c[2]/255],0,Math.min(1,a*2));break;
+  case"slick":{const in_=c01((p.max-p.life)*2),y=waveH(p.p[0],p.p[2],time)+.06;pq([p.p[0],y,p.p[2]],p.sz,1,[c[0]/255*.45,c[1]/255*.4,c[2]/255*.4],3+(p.sd||0)*.9,.6*a*in_);break}
   case"foam":{const in_=c01((p.max-p.life)*3),y=waveH(p.p[0],p.p[2],time)+.07,b=.24+.22*a;pq([p.p[0],y,p.p[2]],p.sz*.85,1,[b*.9,b*.97,b],3+(p.sd||0)*.9,.4*a*a*in_);break}}}
  for(const b of BALLS){const q=ballPos(b);pq(q,.17,0,[.03,.03,.03],2,1);pq(q,.09,0,[1,.55,.25],0,-.6)}
  for(const f of FLASH){const k=c01((f.until-time)/.16);pq(f.p,5*(.6+.4*k),0,[1,.62,.28],1,-.95*k);pq(f.p,1.5,0,[1,.95,.8],1,-k)}
@@ -673,11 +772,14 @@ function drawParticles(cam,ids,fl){if(!PR)return;PL.length=0;const E=cam.eye,FC=
   const nf=fires(v);if(v.sink<6)for(let k=0;k<nf;k++){const fp=S.FIRES[k],fk=.75+.25*Math.sin(time*(9+k)+k*2);pq(M.ap(m,[fp[0],fp[1]+.7,fp[2]]),2.6,0,[1,.38,.08],1,-.28*fk)}}
  PL.sort((a,b)=>b[10]-a[10]);const f=V.nz(V.sub(cam.tgt,E)),r=V.nz(V.cr(f,[0,1,0])),u=V.cr(r,f);PR.draw(PL,VP,r,u,Math.tan(cam.fov*R/2)/glc.height*1.2)}
 function project(p){const m=VP;if(!m)return null;const x=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],y=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<=.05)return null;return[(x/w*.5+.5)*LW,(.5-y/w*.5)*LH,w]}
-function drawShip(id){const m=shipM(id),v=V_(id);if(!m||(v.sinkT&&time-v.sinkT>9.5))return;buildShip(id);buildScars(id);const band=bandOf(id);
- const S=(SHIPT[v.t]||WS),B=shipBuf(v.t,v.w);RD.draw(B.hull[band],m);if(v.scarB)RD.draw(v.scarB,m);const soot=v.lvl>=4?[1-v.lvl*.04,1-v.lvl*.05,1-v.lvl*.055]:null;
- for(let i=0;i<S.SEC.length;i++){if(!v.alive[i])continue;RD.draw(B.spar[i],m);if(soot)RD.tint(soot);if(v.sail[i])RD.draw(v.sail[i],m);RD.tint(null)}
- if(v.line)RD.draw(v.line,m,null,1e4,0,true);if(v.alive[S.FLAGSEC]){const fm=S.flags(time+band*1.3,band,flagPat(czOf(id)));if(v.flagB)RD.update(v.flagB,fm);else v.flagB=RD.upload(fm,true);RD.draw(v.flagB,m)}}
-function render(){let c=camFor();if(BL&&BL.lin){const u=sstep(c01((rt-BL.t0)/BL.dur));c={eye:V.lp(BL.from.eye,c.eye,u),tgt:V.lp(BL.from.tgt,c.tgt,u),fov:lerp(BL.from.fov,c.fov,u)};if(u>=1)BL=null}else if(BL){const u=sstep(c01((rt-BL.t0)/BL.dur));{const ids=shipIds(),sep=Math.hypot(wpos(ids[0])[0]-wpos(ids[1])[0],wpos(ids[0])[2]-wpos(ids[1])[2]);c=arcBlend(BL.from,c,u,sceneC(),sep/2+30)}if(u>=1)BL=null}
+function drawShip(id){const m0=shipM(id),v=V_(id);if(!m0||v.hide||(v.sinkT&&time-v.sinkT>9.5/(v.sinkSp||1)))return;buildShip(id);buildScars(id);const band=bandOf(id);
+ const S=(SHIPT[v.t]||WS),B=shipBuf(v.t,v.w),soot=v.lvl>=4?[1-v.lvl*.04,1-v.lvl*.05,1-v.lvl*.055]:null,F=M.S(1,1,-1),sp=v.split;
+ if(v.alive[S.FLAGSEC]){const fm=S.flags(time+band*1.3,band,flagPat(czOf(id)));if(v.flagB)RD.update(v.flagB,fm);else v.flagB=RD.upload(fm,true)}
+ const D=(m,O,cut,rim)=>{RD.draw(B.hull[band],m,O,cut,rim);if(v.scarB)RD.draw(v.scarB,m,O,cut,rim);
+  for(let i=0;i<S.SEC.length;i++){if(!v.alive[i])continue;RD.draw(B.spar[i],m,O,cut,rim);if(soot)RD.tint(soot);if(v.sail[i])RD.draw(v.sail[i],m,O,cut,rim);RD.tint(null)}
+  if(v.line)RD.draw(v.line,m,O,cut,0,true);if(v.alive[S.FLAGSEC]&&v.flagB)RD.draw(v.flagB,m,O,cut,rim)};
+ if(!sp)return D(m0,null,1e4,0);D(M.mul(m0,krHalf(sp,-1,S)),null,sp.cz,1);D(M.ch(m0,krHalf(sp,1,S),F),F,-sp.cz,1)}
+function render(){let c=camFor();if(BL&&BL.lin){const u=sstep(c01((rt-BL.t0)/BL.dur));c={eye:V.lp(BL.from.eye,c.eye,u),tgt:V.lp(BL.from.tgt,c.tgt,u),fov:lerp(BL.from.fov,c.fov,u)};if(u>=1)BL=null}else if(BL){const u=sstep(c01((rt-BL.t0)/BL.dur));{const ids=shipIds(),sep=krOn()?KR_R*2:Math.hypot(wpos(ids[0])[0]-wpos(ids[1])[0],wpos(ids[0])[2]-wpos(ids[1])[2]);c=arcBlend(BL.from,c,u,sceneC(),sep/2+30)}if(u>=1)BL=null}
  c.eye=clearEye(c.eye,BL?null:SHOT.own);CAM=c;const cam=CAM;
  VP=M.mul(M.persp(cam.fov*R,LW/LH,.3,3000),M.look(cam.eye,cam.tgt));
  const fw=V.nz([cam.tgt[0]-cam.eye[0],0,cam.tgt[2]-cam.eye[2]]),hp=project([cam.eye[0]+fw[0]*2500,0,cam.eye[2]+fw[2]*2500]),HZ=hp?hp[1]:LH*.35;
@@ -690,9 +792,9 @@ function render(){let c=camFor();if(BL&&BL.lin){const u=sstep(c01((rt-BL.t0)/BL.
    const fp=sw(id).FIRES[Math.min(nf-1,2)];L.push([M.ap(m,[fp[0],fp[1]+2,fp[2]]),[2.6*ff,1.1*ff,.3*ff]])}}
   const lamps=ids.map(id=>{const m=shipM(id);return m&&[M.ap(m,sw(id).stern),V_(id)]}).filter(Boolean).sort((a,b)=>d2(a[0],cam.eye)-d2(b[0],cam.eye));
   for(const[p,v]of lamps){if(L.length>=6)break;if(v.sinkT&&time-v.sinkT>3)continue;const lk=AR.lamp*fl;L.push([p,[1.2*lk,.65*lk,.26*lk]])}
-  while(L.length<6)L.push([[0,-999,0],[0,0,0]]);
+  krLight(L);while(L.length<6)L.push([[0,-999,0],[0,0,0]]);
   const am=V.add(V.add(AR.amb,V.sc([.5,.5,.6],flash>.1?flash:0)),V.sc([.55,.6,.75],lflash));RD.frame({vp:VP,eye:cam.eye,hz:AR.hz,amb:am,moon:AR.kd,key:AR.key,gl:AR.gl,fogc:AR.fogc,t:time,fog:AR.fog,ship:[1e5,1e5],lights:L});sceneDraw();
-  for(const id of ids)drawShip(id);
+  for(const id of ids)drawShip(id);krDraw();
   for(const f of FALLS){const m=fallM(f);f.secs.forEach((j,k)=>{RD.draw(shipBuf(f.ht,f.hw).spar[j],m);if(f.sail[k])RD.draw(f.sail[k],m)})}
   for(const d of DEB)RD.draw(BUF.deb[d.k],M.ch(M.T(d.p[0],d.p[1],d.p[2]),M.Ry(d.r[1]),M.Rx(d.r[0]),M.Rz(d.r[2])));
   drawFinale();
@@ -707,10 +809,16 @@ function render(){let c=camFor();if(BL&&BL.lin){const u=sstep(c01((rt-BL.t0)/BL.
  if(FADE){const k=(rt-FADE.t0)/.52;if(k>=1)FADE=null;else{ctx.fillStyle=`rgba(0,0,0,${Math.sin(Math.PI*k)})`;ctx.fillRect(0,0,cv.width,cv.height)}}
  if(LB>.01){const h=LB*15*S;ctx.fillStyle="#000";ctx.fillRect(0,0,cv.width,h);ctx.fillRect(0,cv.height-h,cv.width,h)}
  hud()}
+// kraken games: the monster's health along the top, the fleet's standings at the top left
+function krHud(bot){const k=KR.max?KR.hp/KR.max:1,w=150,x=LW/2-w/2,y=6;ctx.fillStyle="#000a";ctx.fillRect((x-1)*S,y*S,(w+2)*S,5*S);ctx.fillStyle=k>.5?"#c8342a":k>.2?"#e0602c":"#ff9a3a";ctx.fillRect(x*S,(y+.7)*S,w*c01(k)*S,3.6*S);
+ T(`KRAKEN ${Math.ceil(KR.hp)}`,LW/2,y+11,8,"#e8b0a0","center");
+ const rk=krRank(ST);rk.forEach((s,i)=>{const yy=10+i*9,me=s.id===ME;ctx.globalAlpha=s.bye?.45:1;T(`${i+1} ${me?"You":shipName(s)}`,6,yy,8,me?"#ffd860":colOf(s),"left");T(String(s.pts),82,yy,8,me?"#ffd860":"#d9c7a3","right");ctx.globalAlpha=1});
+ const me=meShip();if(me){const vm=V_(me.id);if(me.st>=2&&ST.ph!=="rev")T(`🔥 ${me.st} in a row · next ×${streakMult(me.st+1).toFixed(1)}`,8,LH-14-bot,8,"#ffb040","left");if(vm.emo&&rt-vm.emoT<2.5)T(vm.emo,44,LH-28-bot,11,"#fff2d0")}
+ if(ST.ph==="cat"||ST.ph==="q"){const left=phLeft();T(String(Math.ceil(left/1000)),LW/2,y+24,14,left<(ST.ph==="cat"?3000:5000)?"#ff6a4a":"#f0e0c0")}}
 function hullBar(x,y,w,f,label,col,al="left"){ctx.fillStyle="#000a";ctx.fillRect((x-1)*S,y*S,(w+2)*S,4*S);ctx.fillStyle=f>.6?"#7ad04a":f>.3?"#ffb040":"#ff4a2a";ctx.fillRect(x*S,(y+.6)*S,w*c01(f)*S,2.8*S);if(label)T(label,al==="left"?x:x+w,y-5,8,col||"#d9c7a3",al)}
 // text that belongs to the scene: drawn into the frame before the dither, so it takes the same pixel texture and colour grade
 function worldText(){
- if(ARC){const k=(rt-ARC.t0);if(k>4.6)ARC=null;else{o.globalAlpha=c01(k/.6)*c01((4.6-k)/1);castText(ARC.name,LW/2,(ST&&ST.ph==="intro"?13:30)+LB*15,13,"dim");o.globalAlpha=1}}
+ if(ARC){const k=(rt-ARC.t0);if(k>4.6)ARC=null;else{o.globalAlpha=c01(k/.6)*c01((4.6-k)/1);castText(ARC.name,LW/2,(ST&&ST.kr?40:ST&&ST.ph==="intro"?13:30)+LB*15,13,"dim");o.globalAlpha=1}}
  const w=WORDS[0];if(w&&w.born){const age=rt-w.born,pop=age<.14?lerp(1.8,1,age/.14):1+.03*Math.sin(age*18)*Math.exp(-age*2.5),al=age>w.dur-.25?c01((w.dur-age)/.25):1,px=w.size*.92;
   o.save();o.globalAlpha=al;o.translate(LW/2,LH*.6);o.rotate(Math.sin(w.t.length*7)*.025);o.font=`${px}px ${FD}`;const tw=o.measureText(w.t).width,fit=Math.min(1,LW*.88/Math.max(1,tw));o.scale(pop*fit,pop*fit);
   castText(w.t,0,0,px,w.col);o.restore();WSUB=w.sub?{t:w.sub,y:LH*.6+px*.62*pop*fit,al,c:w.sc}:null}else WSUB=null}
@@ -723,13 +831,14 @@ function castText(t,x,y,px,kind,al="center"){const P=kind==="green"?["#e4ffd0","
 function tagText(t,x,y,col){T(t,x,y,8.5,col)}
 function hud(){
  const inGame=ST&&ST.ph!=="lobby"&&!(FIN&&FIN.lose&&time-FIN.t0>1.9),bot=LB*15;
- if(inGame&&ST.sh.length===2){const me=meShip()||ST.sh[0],th=rivalOf(me),vm=V_(me.id),vt=V_(th.id);
+ if(inGame&&ST.kr){if(!FIN)krHud(bot)}
+ else if(inGame&&ST.sh.length===2){const me=meShip()||ST.sh[0],th=rivalOf(me),vm=V_(me.id),vt=V_(th.id);
   hullBar(8,LH-12-bot,70,vm.hp/HP,`${me.id===ME?"YOU":shipName(me).toUpperCase()} ${Math.round(vm.hp)}`,colOf(me));if(me.st>=2&&ST.ph!=="rev")T(`🔥 ${me.st} in a row · next ×${streakMult(me.st+1).toFixed(1)}`,8,LH-26-bot,8,"#ffb040","left");
   hullBar(LW-78,LH-12-bot,70,vt.hp/HP,`${shipName(th).toUpperCase()} ${Math.round(vt.hp)}`,colOf(th),"right");if(th.st>=2&&ST.ph!=="rev")T(`🔥 ${th.st} in a row`,LW-8,LH-26-bot,8,"#ffb040","right");
   if(vm.emo&&rt-vm.emoT<2.5)T(vm.emo,44,LH-38-bot,11,"#fff2d0");if(vt.emo&&rt-vt.emoT<2.5)T(vt.emo,LW-44,LH-38-bot,11,"#fff2d0");
   if(ST.ph==="cat"||ST.ph==="q"){const left=phLeft();T(String(Math.ceil(left/1000)),LW/2,12,16,left<(ST.ph==="cat"?3000:5000)?"#ff6a4a":"#f0e0c0")}}
  // name tags over the mastheads (crisp)
- if(inGame&&ST.sh.length===2&&CAM&&!FIN&&!ARC&&ST.ph!=="intro"){const me=meShip()||ST.sh[0];
+ if(inGame&&(ST.sh.length===2||(ST.kr&&(SHOT.k==="k_est"||SHOT.k==="shoulder")))&&CAM&&!FIN&&!ARC&&ST.ph!=="intro"){const me=meShip()||ST.sh[0];
   // name tags over the mastheads in wide shots, fading out as the camera closes in
   for(const s of ST.sh){if(s===me&&SHOT.k==="shoulder")continue;const m=shipM(s.id);if(!m)continue;const top=M.ap(m,[0,31,2]),al=c01((Math.sqrt(d2(top,CAM.eye))-30)/14);if(al<.05)continue;const q=project(top);if(!q||q[1]<6)continue;
    ctx.globalAlpha=al;const x=clamp(30,q[0],LW-30);tagText(s.id===ME?"YOU":shipName(s),x,q[1],colOf(s));if(ST.ph==="cat"&&s.c&&s!==me)tagText("✓ bet",x,q[1]+9,"#ffd860");if(ST.ph==="q"&&s!==me)tagText(`bet ${s.conf}${s.a?" ✓":""}`,x,q[1]+9,"#ffb040");ctx.globalAlpha=1}}
@@ -744,7 +853,7 @@ function netWait(){if(!ST||H&&H.solo||ST.ph==="lobby"||ST.ph==="over")return"";
  if(!H&&(hostLostAt||now()-lastStAt>5000))return"Waiting for the captain's ship…";
  if(ST.hold){const s=ST.sh.find(x=>x.id===ST.hold);return ST.hold===ME||(ST.hold==="host"&&H)?"Reconnecting…":s?`Waiting for ${shipName(s)} to reconnect…`:"Waiting for the captain's ship…"}return""}
 // solo: tap the battle to skip the rest of a reveal (scores are already settled; the ships catch up)
-function skipRev(){if(!H||!H.solo||!ST||ST.ph!=="rev"||FIN)return;TIMERS.forEach(clearTimeout);TIMERS.length=0;BALLS.length=0;WORDS.length=0;TS=1;
+function skipRev(){if(FIN&&FIN.kr&&!FIN.shown&&time-FIN.t0>.6){FIN.shown=1;gameOver(FIN.st);return}if(!H||!H.solo||!ST||ST.ph!=="rev"||FIN)return;TIMERS.forEach(clearTimeout);TIMERS.length=0;BALLS.length=0;WORDS.length=0;TS=1;
  if(ST.rd===1&&NAV.mode==="line"){navToOrbit();H.turnAt=now()}H.nextAt=Math.min(H.nextAt,now()+250)}
 $('c').addEventListener("pointerdown",skipRev);
 // ---------------- input

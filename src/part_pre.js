@@ -1,6 +1,6 @@
 const QB=/*QS*/[];
 const $=id=>document.getElementById(id),{M,V}=W3;
-const LW=384,LH=216,RS=5/3,RW=640,RH=360,R=Math.PI/180,TC=10000,TQ=25000,TI=6500,NQ=10,MAXS=2,HP=55;
+const LW=384,LH=216,RS=5/3,RW=640,RH=360,R=Math.PI/180,TC=10000,TQ=25000,TI=6500,NQ=10,MAXS=6,HP=55;
 const clamp=(a,b,c)=>Math.max(a,Math.min(b,c)),lerp=(a,b,t)=>a+(b-a)*t,c01=v=>clamp(0,v,1),easeIO=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuffle=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

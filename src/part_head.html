@@ -32,6 +32,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;imag
 .btn{font:24px VT323;letter-spacing:2px;background:#2a160c;color:#f0c890;border:2px solid var(--brass);padding:8px 22px;min-height:50px;cursor:pointer;text-transform:uppercase}
 .btn:hover{background:#3a1e10}.btn:disabled,.ghost:disabled{opacity:.35;cursor:not-allowed}
 .note{color:#a8977a;font-size:18px;margin:6px 0}
+.bots b{font:26px VT323;color:#ffd890;font-weight:400;min-width:22px;text-align:center}.bots .ghost{min-width:44px}.bots .note{margin:0}
 .lh{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;text-transform:uppercase}
 .lob{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #3a2a1c;background:#120c0acc;padding:6px 6px 6px 12px;margin-top:6px;text-align:left}
 .share{display:flex;gap:8px;justify-content:center;margin:10px auto 2px;max-width:520px}.share input{flex:1;min-width:0;max-width:none;font-size:18px;color:#f0c890;text-overflow:ellipsis}.share .btn{min-width:0;padding:6px 16px}
@@ -157,7 +158,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
   <div class="ov on" id="home"><div class="card">
    <div class="kicker">Broadside<small>ONE ON ONE · BET YOUR POWDER · TYPE TO FIRE</small></div>
    <div class="btns"><button class="btn" id="bDaily">Daily duel</button><button class="btn" id="bHost">Host a duel</button><button class="btn" id="bJoin">Join a duel</button></div>
-   <div class="row"><button class="ghost" id="bPractice">Practice vs a bot</button><span class="cwrap"><button class="ghost" id="bCust">Customize</button><span class="tip" aria-hidden="true">Customize ship before joining a duel!</span></span><button class="ghost" id="bLog">Captain's log</button></div>
+   <div class="row"><button class="ghost" id="bPractice">Practice vs bots</button><span class="cwrap"><button class="ghost" id="bCust">Customize</button><span class="tip" aria-hidden="true">Customize ship before joining a duel!</span></span><button class="ghost" id="bLog">Captain's log</button></div>
    <div class="note" id="net"></div>
   </div></div>
   <div class="ov" id="join"><div class="card">
@@ -171,6 +172,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
    <div class="kicker sm" id="sTitle">Host a duel</div>
    <div class="note">Pick the waters you'll fight in.</div>
    <div class="cats" id="cats"></div>
+   <div class="row bots" id="sBots" hidden><span class="note">Bots:</span><button class="ghost" id="sBotM" aria-label="One bot fewer">−</button><b id="sBotN">1</b><button class="ghost" id="sBotP" aria-label="One bot more">+</button><span class="note" id="sBotT"></span></div>
    <div class="note" id="sMsg"></div>
    <div class="row"><button class="ghost" id="sBack">Back</button><button class="btn" id="sGo">Open the lobby</button></div>
   </div></div>
@@ -226,6 +228,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
     <p>Bet your powder from <b style="color:#ffd890;font-weight:400">1 to 10</b> on how sure you are. Each number can be used once per duel, so save your 10 for what you know best.</p>
     <p>Then type your answer. Small misspellings and surnames count. Right: that many cannonballs hit your rival. Wrong: a third of your guns fire and miss, the rest are duds.</p><p>Right answers in a row heat your guns: <b style="color:#ffd890;font-weight:400">×1.1, ×1.2, then ×1.3</b> damage.</p>
     <p>Every hit wrecks a little more: holes, torn sails, fire, falling masts. Sink your rival or out-shoot them over ten rounds. Either way, the loser goes to the bottom.</p>
+    <p><b style="color:#ffd890;font-weight:400">Three to six ships</b> fight a kraken instead of each other. Every right answer is a cannon hit on the kraken and points for you; a wrong one costs nothing but a lash from an arm. When the rounds are done the kraken destroys every ship but the top scorer, unless the fleet kills it first, and that takes near-perfect play from everyone.</p>
    </div>
    <div class="row"><button class="ghost" id="motB">Screen shake: on</button><button class="btn" id="hClose">Aye</button></div>
   </div></div>
