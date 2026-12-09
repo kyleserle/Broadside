@@ -160,7 +160,7 @@ function aimRows(st){const R_=$('tgRows'),me=meShip();R_.innerHTML="";
   if(gone)b.classList.add("gone");if(mine)b.classList.add("me");b.disabled=gone||mine;b.classList.toggle("on",s.id===FFAIM&&!gone&&!mine);
   let nm=mine?"You":shipName(s);if(nm.length>12)nm=nm.slice(0,11)+"…";const n=document.createElement("span");n.className="nm";n.textContent=nm;b.append(n);
   if(gone){const k=document.createElement("span");k.className="sk";k.textContent=s.bye?"left":"sunk";b.append(k)}
-  else{const h=hullOf(s),f=h/(st.fh||HP),br=document.createElement("span"),i=document.createElement("i");br.className="br";i.style.width=Math.round(c01(f)*100)+"%";i.style.background=f>.6?"#93b07a":f>.3?"#ffb040":"#c4604a";br.append(i);
+  else{const h=hullOf(s),f=h/(st.fh||HP),br=document.createElement("span"),i=document.createElement("i");br.className="br";i.style.width=Math.round(c01(f)*100)+"%";i.style.background=barCol(f);br.append(i);
    const hn=document.createElement("span");hn.className="hn";hn.textContent=h;b.append(br,hn)}
   b.onclick=()=>aimPick(s.id);R_.append(b)}
  // brace for impact: no shot this round; the balls you wagered for, if you answer right, have a 70% chance to glance off

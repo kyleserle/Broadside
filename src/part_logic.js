@@ -899,8 +899,8 @@ function krHud(bot){const k=KR.max?KR.hp/KR.max:1,w=150,x=LW/2-w/2,y=6;ctx.fillS
  const rk=krRank(ST);rk.forEach((s,i)=>{const yy=10+i*9,me=s.id===ME;ctx.globalAlpha=s.bye?.45:1;T(`${i+1} ${me?"You":shipName(s)}`,6,yy,8,me?"#ffd860":colOf(s),"left");T(String(s.pts),82,yy,8,me?"#ffd860":"#d9c7a3","right");ctx.globalAlpha=1});
  const me=meShip();if(me){const vm=V_(me.id);if(me.st>=2&&ST.ph!=="rev")T(`🔥 ${me.st} in a row · next ×${streakMult(me.st+1).toFixed(1)}`,8,LH-14-bot,8,"#ffb040","left");if(vm.emo&&rt-vm.emoT<2.5)T(vm.emo,44,LH-28-bot,11,"#fff2d0")}
  if(ST.ph==="cat"||ST.ph==="q"){const left=phLeft();T(String(Math.ceil(left/1000)),LW/2,y+24,14,left<(ST.ph==="cat"?3000:5000)?"#d27a62":"#f0e0c0")}}
-const BARC=[["#93b07a","#ffb040","#c4604a"],["#b89a4a","#a8642a","#8c2418"],["#d8cba8","#a08a60","#7a2a1c"],["#6fae3c","#d08a20","#a24a36"]][SP.brass?1:SP.bars];
-function barCol(f){return BARC[f>.6?0:f>.3?1:2]}
+// hull bars run from green when whole, through ochre, to red as the ship nears the bottom
+function barCol(f){f=c01(f);const G=[104,156,70],Y=[204,164,62],R=[178,58,42],a=f>.5?Y:R,b=f>.5?G:Y,t=f>.5?(f-.5)*2:f*2;return`rgb(${[0,1,2].map(k=>Math.round(a[k]+(b[k]-a[k])*t)).join(",")})`}
 function hullBar(x,y,w,f,label,col,al="left"){ctx.fillStyle=SP.bars?"#0b0806d0":"#000a";ctx.fillRect((x-1)*S,y*S,(w+2)*S,4*S);if(SP.bars===1||SP.bars===2){ctx.strokeStyle=SP.bars===1?"#5a4022":"#c8b890";ctx.lineWidth=Math.max(1,S*.5);ctx.strokeRect((x-1)*S,y*S,(w+2)*S,4*S)}ctx.fillStyle=barCol(f);ctx.fillRect(x*S,(y+.6)*S,w*c01(f)*S,2.8*S);if(SP.bars===3){ctx.fillStyle="#0b0806";for(let k=3;k<w;k+=3.5)ctx.fillRect((x+k)*S,y*S,.7*S,4*S)}if(label)T(label,al==="left"?x:x+w,y-5,8,col||"#d9c7a3",al)}
 // text that belongs to the scene: drawn into the frame before the dither, so it takes the same pixel texture and colour grade
 function worldText(){
