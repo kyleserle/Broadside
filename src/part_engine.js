@@ -1,6 +1,9 @@
 // ---------------- canvases + 3D
-// the pixel dither runs on the GPU when it can (DQ): the finished 2D frame is uploaded as a texture and quantised in a shader with the
-// same Bayer matrix and maths as the CPU fallback in dither(). With DQ the 2D frame stays on the GPU; without it, it lives in CPU memory.
+// the pixel dither runs on the GPU when it can (DQ). The finished 640x360 frame is uploaded as a texture, resampled smoothly to the dither grid
+// (about 960 dots across), and quantised there with a 4x4 Bayer matrix, 12 levels a channel. The grid is then blown up to the screen by a whole
+// number of pixels, so every dither dot is the same size (uneven scaling is what turns ordered dither into a checkerboard).
+const DGW=960;let DLV=12;const DAMP=.92;let DGP=1,DGX=RW,DGY=RH;
+function dgSize(){DGP=Math.max(1,Math.round(cv.width/DGW));DGX=Math.ceil(cv.width/DGP);DGY=Math.ceil(cv.height/DGP)}
 const DQ=window.__cpuDither?null:(()=>{try{const c=document.createElement("canvas");c.width=RW;c.height=RH;
  const gl=c.getContext("webgl",{antialias:false,alpha:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false});if(!gl)return null;
  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x},p=gl.createProgram();
@@ -10,27 +13,38 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D T;uniform vec3 G;uniform vec2 Z;
-float q(float v,float t){return clamp(floor(v*32.+t*.9+.5),0.,32.)/32.;}
+uniform sampler2D T;uniform vec3 G;uniform vec2 Z;uniform float N,Q,L;
+float q(float v,float t){return clamp(floor(v*L+t*${DAMP}+.5),0.,L)/L;}
 void main(){float x=floor(gl_FragCoord.x),y=Z.y-1.-floor(gl_FragCoord.y),x1=mod(x,2.),y1=mod(y,2.),x2=mod(floor(x*.5),2.),y2=mod(floor(y*.5),2.);
- float t=(8.*abs(x1-y1)+4.*y1+2.*abs(x2-y2)+y2)/16.-.47;vec3 c=texture2D(T,vec2((x+.5)/Z.x,(y+.5)/Z.y)).rgb;
+ float t=(8.*abs(x1-y1)+4.*y1+2.*abs(x2-y2)+y2)/16.-.47;t+=(fract(sin(dot(vec2(x,y)+N,vec2(12.9898,78.233)))*43758.5453)-.5)*Q;
+ vec3 c=texture2D(T,vec2((x+.5)/Z.x,(y+.5)/Z.y)).rgb;
  gl_FragColor=vec4(q(c.r*G.r,t),q(c.g*G.g,t),q(c.b*G.b,t),1.);}`));
  gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;gl.useProgram(p);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
- gl.uniform1i(gl.getUniformLocation(p,"T"),0);gl.uniform2f(gl.getUniformLocation(p,"Z"),RW,RH);const uG=gl.getUniformLocation(p,"G");gl.viewport(0,0,RW,RH);
- return{run(src,G){if(gl.isContextLost())return null;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.uniform3f(uG,G[0],G[1],G[2]);gl.drawArrays(gl.TRIANGLES,0,3);return c}}}catch(e){return null}})();
-const off=document.createElement("canvas");off.width=RW;off.height=RH;const o=off.getContext("2d",DQ?{}:{willReadFrequently:true});o.setTransform(RS,0,0,RS,0,0);
+ gl.uniform1i(gl.getUniformLocation(p,"T"),0);const uZ=gl.getUniformLocation(p,"Z"),uG=gl.getUniformLocation(p,"G"),uN=gl.getUniformLocation(p,"N"),uQ=gl.getUniformLocation(p,"Q"),uL=gl.getUniformLocation(p,"L");
+ return{run(src,G,n,g){if(gl.isContextLost())return null;if(c.width!==DGX||c.height!==DGY){c.width=DGX;c.height=DGY}gl.viewport(0,0,DGX,DGY);gl.uniform2f(uZ,DGX,DGY);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.uniform3f(uG,G[0],G[1],G[2]);gl.uniform1f(uN,n);gl.uniform1f(uQ,g);gl.uniform1f(uL,DLV);gl.drawArrays(gl.TRIANGLES,0,3);return c}}}catch(e){return null}})();
+const off=document.createElement("canvas");off.width=RW;off.height=RH;const o=off.getContext("2d");o.setTransform(RS,0,0,RS,0,0);
 const glc=document.createElement("canvas");glc.width=RW;glc.height=RH;
 const cv=$('c'),ctx=cv.getContext("2d");let S=1;
-function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);S=cv.width/LW}
+function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);S=cv.width/LW;dgSize()}
 new ResizeObserver(size).observe(cv);size();
 let RD=null;try{RD=W3.renderer(glc)}catch(e){console.error(e)}
 // GPU meshes for each ship design, built the first time that design is needed
 // hull and spar buffers per ship design and hull wood, built on first use
+// deck stores: barrels, crates and a shot rack at the foot of each mast that stands on the main deck (every design gets the same kit)
+function dress(S,m){const I=S.info,y=I.DECK,BR=[.34,.21,.1],HP=[.1,.09,.08],CR=[.42,.3,.16],CS=[.22,.15,.08],IR=[.08,.08,.09];
+ const bar=(x,z,s)=>m.at(M.T(x,y,z),()=>{m.lathe([[0,0],[.25*s,0],[.3*s,.2*s],[.32*s,.4*s],[.3*s,.6*s],[.25*s,.8*s],[0,.8*s]],8,BR);for(const h of[.12,.68])m.at(M.T(0,h*s,0),()=>m.lathe([[.29*s,0],[.32*s,.02],[.32*s,.07],[.29*s,.09]],8,HP))});
+ const crate=(x,z,w,h,d,a)=>m.at(M.ch(M.T(x,y,z),M.Ry(a)),()=>{m.bx(0,h/2,0,w,h,d,CR);m.bx(0,h-.02,0,w+.03,.05,d+.03,CS);m.bx(0,.04,0,w+.03,.08,d+.03,CS)});
+ (S.MAST||[]).forEach((A,i)=>{if((A.base!=null&&A.base!==I.DECK)||A.z<I.ZB+5||A.z>I.ZS-4)return;const z=A.z+1.35,sd=i%2?1:-1;
+  bar(sd*1.05,z,1);bar(sd*1.62,z+.15,.95);bar(sd*1.3,z+.62,.9);crate(-sd*1.25,z+.1,.8,.62,.7,.3*sd);crate(-sd*1.2,z+.05,.55,.42,.5,-.4*sd+.1);
+  for(let k=0;k<6;k++)m.at(M.T(-sd*(1.05+(k%3)*.19),y+.47+Math.floor(k/3)*.15,z+.55+(k>2?.09:0)),()=>m.sphere(.085,3,IR))});}
 const SBUF={};function shipBuf(t,w){w=w||0;const key=t+"|"+w;if(SBUF[key])return SBUF[key];const S=SHIPT[t]||WS;
- return SBUF[key]=withWood(S,w,()=>({hull:S.BAND.map(c=>RD.upload(S.hull(c))),spar:S.SEC.map((s,i)=>RD.upload(S.spars(i)))}))}
+ return SBUF[key]=withWood(S,w,()=>({hull:S.BAND.map(c=>{const m=S.hull(c);dress(S,m);return RD.upload(m)}),spar:S.SEC.map((s,i)=>RD.upload(S.spars(i)))}))}
+// the same hull with the gun ports battened down (lids off, guns run in), built when a ship first braces
+function shutHull(t,w,band){const B=shipBuf(t,w);if(!B.hullS){const S=SHIPT[t]||WS;B.hullS=withWood(S,w||0,()=>{globalThis.SHUT_PORTS=1;try{return S.BAND.map(c=>{const m=S.hull(c);dress(S,m);return RD.upload(m)})}finally{globalThis.SHUT_PORTS=0}})}return B.hullS[band]}
 // your ship and colours, remembered between visits
 let MYHULL=0,MYCZ=DEFCZ,MYNAME="";try{MYHULL=+localStorage.getItem("bs-ship")||0;MYNAME=cleanName(localStorage.getItem("bs-name")||"");MYCZ=cleanCz(JSON.parse(localStorage.getItem("bs-cz")||"null"))}catch(e){}if(!SHIPT[MYHULL])MYHULL=0;
 const I=WS.info,HX=WS.hx,mkM=f=>{const m=new W3.Mesh();f(m);return m};
@@ -77,7 +91,7 @@ float fun(vec2 p){if(uVx.z<=0.)return 0.;vec2 d=p-uVx.xy;return -uVx.z/(1.+dot(d
 void main(){vec2 p=uCam.xz+aG.x*vec2(cos(aG.y),sin(aG.y));float fa=1.-smoothstep(60.,240.,aG.x);vec3 o=vec3(0.);
  for(int i=0;i<${NWV};i++){vec4 w=uW[i];if(w.z>1.8)continue;float th=w.z*dot(w.xy,p)-uWo[i]*uT;o.x+=.6*w.w*w.x*cos(th);o.z+=.6*w.w*w.y*cos(th);o.y+=w.w*sin(th);}
  vec3 P=vec3(p.x,fun(p),p.y)+o*fa*uAmp;vW=vec3(p.x,P.y,p.y);gl_Position=uVP*vec4(P,1.);}`));
- gl.attachShader(pp,sh(gl.FRAGMENT_SHADER,HEAD+`varying vec3 vW;uniform vec3 uEye,uHz,uAmb,uMoon,uSkyM,uSkyT,uDeep,uGlint,uFogC;uniform vec2 uGd;uniform vec3 uLP[6];uniform vec3 uLC[6];uniform float uFog,uCap,uRip;
+ gl.attachShader(pp,sh(gl.FRAGMENT_SHADER,HEAD+`varying vec3 vW;uniform vec3 uEye,uHz,uAmb,uMoon,uSkyM,uSkyT,uDeep,uGlint,uFogC;uniform vec2 uGd;uniform vec3 uLP[6];uniform vec3 uLC[6];uniform float uFog,uCap,uRip,uRain;uniform vec3 uGlow;uniform vec4 uSh[6];uniform vec4 uSd[6];uniform vec4 uRg[8];uniform sampler2D uSM;uniform mat4 uLVP;uniform float uShOn;
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 vec3 arm(float a,float lr,float N,float W,float k){float ph=N*(a-W*uT)-k*lr;return vec3(.5+.5*sin(ph),.5*N*cos(ph),-.5*k*cos(ph));}
@@ -90,7 +104,21 @@ void main(){vec2 p=vW.xz;float d=length(vW-uEye);vec2 g=vec2(0.);float hh=0.;
  if(mid>0.)g+=(rg(p*.85+vec2(uT*.31,uT*.17))*.085+rg(p*2.2-vec2(uT*.47,-uT*.29))*.05)*mid*uRip;
  if(near>0.)g+=(rg(p*5.3+vec2(-uT*.8,uT*.55))*.028+rg(p*11.+vec2(uT*1.3,uT*.9))*.014)*near*uRip;
  g+=rg(p*.11+uT*.03)*.03;
- float sw=0.,dk=0.,lip=0.;
+ float sw=0.,dk=0.,lip=0.,fo=0.;
+ // ships: a foam collar where the hull meets the sea, a bow wave, and a V-shaped wake trailing astern
+ for(int i=0;i<6;i++){vec4 S=uSh[i],D=uSd[i];if(D.z<=0.)continue;vec2 q=p-S.xy;float al=dot(q,S.zw),sd=dot(q,vec2(-S.w,S.z));if(abs(al)>D.x+60.||abs(sd)>40.)continue;
+  float e=(al/D.x)*(al/D.x)+(sd/D.y)*(sd/D.y),n1=vn(p*1.7+vec2(uT*.6,-uT*.4)),n2=vn(p*4.3-uT*.9);
+  float col=smoothstep(1.32,1.02,e)*(.25+.55*n1)*(.55+.45*smoothstep(-.2,1.,al/D.x));
+  float bw=smoothstep(.7,1.,al/D.x)*smoothstep(1.9,1.1,e)*(.3+.6*n2)*.8;
+  float db=-al-D.x;float wk=0.;if(db>-2.){float dd=max(db,0.),fall=exp(-dd/(15.*D.z+6.)),sc=sd-.5*D.w*dd*dd,ed=abs(sc)-(D.y*.75+dd*.3);
+   wk=(exp(-ed*ed*1.6)*.75+exp(-sc*sc/(D.y*D.y*.5+dd*.45))*.7*exp(-dd/9.))*fall*smoothstep(-2.,1.,db)*(.35+.65*n1*n2*2.);}
+  fo=max(fo,(col+bw*.6+wk*.5)*D.z);}
+ // ripple rings from splashes: a few concentric waves racing out and fading
+ for(int i=0;i<8;i++){vec4 Rg=uRg[i];if(Rg.w<=0.)continue;vec2 q=p-Rg.xy;float r=length(q)+.001,R=Rg.z*(3.2+Rg.w*1.4),env=exp(-pow((r-R)/(.9+Rg.z*.5),2.))*exp(-Rg.z*.75)*Rg.w;
+  float ph=sin((r-R)*4.2)*env;g+=q/r*ph*.22;fo=max(fo,env*smoothstep(.2,1.,ph)*.45);}
+ // rain: every patch of sea gets its own little ring on its own clock
+ float rn=uRain*(1.-smoothstep(30.,80.,d));if(rn>0.){vec2 c=floor(p*1.3),f=fract(p*1.3)-.5;float h1=hs(c),cy=uT*(.8+h1*.6)+h1*7.3,ag=fract(cy),r=length(f-(vec2(hs(c+3.1),hs(c+7.7))-.5)*.6);
+  if(hs(c+floor(cy)*1.7)<rn*.55){float rr=exp(-pow((r-ag*.36)/.028,2.))*(1.-ag)*(1.-ag)*near;g+=vec2(rr*.3,rr*.2);fo=max(fo,rr*.32);}}
  if(uVx.z>0.){vec2 dv=p-uVx.xy;float q=dot(dv,dv)/(uVx.w*uVx.w),r=length(dv)+.001,R=uVx.w;g+=uVx.z*2.*dv/(R*R)/((1.+q)*(1.+q));
   // the whirlpool: three bands of log-spiral arms, each turning rigidly (so they never wind up into noise), faster toward the throat;
   // the arms are swept inward as they turn, so the water reads as pouring down the funnel
@@ -112,25 +140,32 @@ void main(){vec2 p=vW.xz;float d=length(vW-uEye);vec2 g=vec2(0.);float hh=0.;
  sky*=.55+.75*pow(max(0.,dot(normalize(r.xz+1e-4),uGd)),3.);
  vec3 deep=uDeep+uAmb*.1+uDeep*2.*clamp(hh*2.2+.2,0.,1.)*near+vec3(.035,.03,.024)*clamp(hh*2.2+.2,0.,1.)*near*.6;
  vec3 col=mix(deep,sky,fr*.9);
- float mo=max(0.,dot(r,uMoon));col+=uGlint*(pow(mo,220.)*2.6+pow(mo,22.)*.13);
+ // ship shadows on the sea: they kill the moon/sun glitter and darken the surface a little
+ float ss=1.;if(uShOn>.5){vec4 q=uLVP*vec4(vW,1.);vec3 c=q.xyz/q.w*.5+.5;float e=max(abs(c.x-.5),abs(c.y-.5))*2.;if(e<1.&&c.z<1.){ss=0.;for(int i=0;i<4;i++){vec2 o=vec2(mod(float(i),2.)-.5,floor(float(i)*.5)-.5)*(2./1024.);ss+=step(c.z-.003,dot(texture2D(uSM,c.xy+o),vec4(1.,1./255.,1./65025.,1./16581375.)));}ss=mix(ss*.25,1.,smoothstep(.8,1.,e));}}
+ col*=.72+.28*ss;
+ float mo=max(0.,dot(r,uMoon));col+=uGlint*(pow(mo,220.)*2.6+pow(mo,22.)*.13)*ss;
  for(int i=0;i<6;i++){if(uLC[i].x+uLC[i].y+uLC[i].z<=0.)continue;vec3 L=uLP[i]-vW;float l=length(L);vec3 ld=L/l;float s=max(0.,dot(r,ld));col+=uLC[i]*(pow(s,70.)*7.+pow(s,9.)*.4)/(1.+l*l*.025)+uLC[i]*max(0.,dot(n,ld))*.05/(1.+l*l*.07);}
  float cap=near>0.?smoothstep(.27,.4,hh/max(uAmp,.3)+(vn(p*1.6+uT*.25)-.5)*.2)*near*uCap:0.;
  vec3 fc=vec3(.36,.37,.4)*(.35+uAmb*2.5);col=mix(col,fc,clamp(cap*.4,0.,1.));vec3 fw=vec3(.62,.72,.68)*(.5+uAmb*3.2);col=mix(col,fw,clamp(sw*.9+lip*.55,0.,1.));col*=1.-dk*.9;
+ col=mix(col,fw*1.08,clamp(fo,0.,.85));
+ // bioluminescent seas: disturbed water (wakes, foam, splashes, crests) glows, plus a faint drifting sparkle
+ if(uGlow.x+uGlow.y+uGlow.z>0.){float sp=pow(vn(p*2.7+vec2(uT*.13,-uT*.09)),14.)*near;col=mix(col,col*.35,clamp(fo,0.,.85));col+=uGlow*(clamp(fo,0.,1.)*1.15+cap*.14+sp*.9+(sw*.9+lip*.55)*.8);}
  col=mix(col,uFogC,1.-exp(-d*uFog));gl_FragColor=vec4(col,1.);}`));
  gl.bindAttribLocation(pp,0,"aG");gl.linkProgram(pp);if(!gl.getProgramParameter(pp,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pp));
- const U={};for(const n of["uVP","uCam","uW","uWo","uT","uAmp","uVx","uEye","uHz","uAmb","uMoon","uSkyM","uSkyT","uDeep","uGlint","uFogC","uGd","uLP","uLC","uFog","uCap","uRip"])U[n]=gl.getUniformLocation(pp,n);
+ const U={};for(const n of["uVP","uCam","uW","uWo","uT","uAmp","uVx","uEye","uHz","uAmb","uMoon","uSkyM","uSkyT","uDeep","uGlint","uFogC","uGd","uLP","uLC","uFog","uCap","uRip","uRain","uGlow","uSh","uSd","uRg","uSM","uLVP","uShOn"])U[n]=gl.getUniformLocation(pp,n);{const pv=gl.getParameter(gl.CURRENT_PROGRAM);gl.useProgram(pp);gl.uniform1i(U.uSM,1);gl.useProgram(pv)}
  // polar grid: fine rings near the camera, coarse to the horizon
  const NS=200,RINGS=[];for(let r=.4;r<4200;r*=1.034)RINGS.push(r);const G=[],IX=[];for(const r of RINGS)for(let j=0;j<=NS;j++)G.push(r,j/NS*Math.PI*2);
  for(let i=0;i<RINGS.length-1;i++)for(let j=0;j<NS;j++){const a=i*(NS+1)+j,b=a+NS+1;IX.push(a,b,a+1,a+1,b,b+1)}
  const vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(G),gl.STATIC_DRAW);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(IX),gl.STATIC_DRAW);const NI=IX.length;
- const W4=new Float32Array(WK.flatMap(w=>[w[0],w[1],w[2],w[3]])),WO=new Float32Array(WK.map(w=>w[4]));
+ const Z3=[0,0,0],Z24=new Float32Array(24),Z32=new Float32Array(32),W4=new Float32Array(WK.flatMap(w=>[w[0],w[1],w[2],w[3]])),WO=new Float32Array(WK.map(w=>w[4]));
  return{draw(o){const prev=gl.getParameter(gl.CURRENT_PROGRAM);gl.useProgram(pp);const w=o.w;
   gl.uniformMatrix4fv(U.uVP,false,new Float32Array(o.vp));gl.uniform3fv(U.uCam,o.eye);gl.uniform3fv(U.uEye,o.eye);gl.uniform4fv(U.uW,W4);gl.uniform1fv(U.uWo,WO);gl.uniform1f(U.uT,o.t);
   gl.uniform1f(U.uAmp,SEA.amp);gl.uniform4fv(U.uVx,SEA.vx);
   gl.uniform3fv(U.uHz,o.hz);gl.uniform3fv(U.uAmb,o.amb);gl.uniform3fv(U.uMoon,V.nz(o.moon));gl.uniform1f(U.uFog,o.fog);gl.uniform3fv(U.uFogC,o.fogc);
-  gl.uniform3fv(U.uSkyM,w.skyM);gl.uniform3fv(U.uSkyT,w.skyT);gl.uniform3fv(U.uDeep,w.deep);gl.uniform3fv(U.uGlint,w.glint);gl.uniform2fv(U.uGd,w.gd);gl.uniform1f(U.uCap,w.cap);gl.uniform1f(U.uRip,w.rip);
+  gl.uniform3fv(U.uSkyM,w.skyM);gl.uniform3fv(U.uSkyT,w.skyT);gl.uniform3fv(U.uDeep,w.deep);gl.uniform3fv(U.uGlint,w.glint);gl.uniform2fv(U.uGd,w.gd);gl.uniform1f(U.uCap,w.cap);gl.uniform1f(U.uRip,w.rip);gl.uniform3fv(U.uGlow,w.glow||Z3);
   const lp=new Float32Array(18),lc=new Float32Array(18);o.lights.slice(0,6).forEach(([p,c],i)=>{lp.set(p,i*3);lc.set(c,i*3)});gl.uniform3fv(U.uLP,lp);gl.uniform3fv(U.uLC,lc);
+  gl.uniform1f(U.uRain,o.rain||0);const so=!!(o.lvp&&RD.shadowTex);gl.uniform1f(U.uShOn,so?1:0);if(so){gl.uniformMatrix4fv(U.uLVP,false,new Float32Array(o.lvp));gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,RD.shadowTex);gl.activeTexture(gl.TEXTURE0)}gl.uniform4fv(U.uSh,o.sh||Z24);gl.uniform4fv(U.uSd,o.sd||Z24);gl.uniform4fv(U.uRg,o.rg||Z32);
   for(let i=1;i<4;i++)gl.disableVertexAttribArray(i);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
   gl.depthMask(false);gl.drawElements(gl.TRIANGLES,NI,gl.UNSIGNED_SHORT,0);gl.depthMask(true);for(let i=1;i<4;i++)gl.enableVertexAttribArray(i);gl.useProgram(prev)}}})():null;
 const STARS=Array.from({length:80},()=>{const a=Math.random()*Math.PI*2,e=.04+Math.random()*.9;return[Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e),Math.random()]});

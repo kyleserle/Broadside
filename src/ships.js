@@ -69,8 +69,8 @@ function hull(band){const m=new Mesh();
  for(const[z,y]of[[ZF,FC],[ZQ,QD],[ZP,PD]]){const w=hx(z,y)-.2;K.rail(m,[-w,z],[w,z],y,.75,C.gold,14)}
  // gun deck: ports with red-lined lids raised, long guns run out; closed ports on the castles
  for(const s of[-1,1]){for(const z of PORTS){const xa=s*(hx(z,PY0)+.03),xb=s*(hx(z,PY1)+.03);m.quad([xa,PY0,z-.32],[xa,PY0,z+.32],[xb,PY1,z+.32],[xb,PY1,z-.32],C.black);
-   m.at(M.ch(M.T(xb,PY1+.02,z),M.Rz(s*1.15),M.T(0,-.28,0)),()=>{m.box(.06,.56,.66,C.dark);m.bx(s*-.035,0,0,.01,.52,.6,C.inner)});
-   const e=hx(z,3.85);m.cyl([s*(e-.8),3.85,z],[s*(e+.55),3.85,z],.16,.12,8,C.iron,0,true);m.cyl([s*(e+.42),3.85,z],[s*(e+.58),3.85,z],.17,.17,8,C.iron,0,true)}
+   if(!globalThis.SHUT_PORTS)m.at(M.ch(M.T(xb,PY1+.02,z),M.Rz(s*1.15),M.T(0,-.28,0)),()=>{m.box(.06,.56,.66,C.dark);m.bx(s*-.035,0,0,.01,.52,.6,C.inner)});
+   const e=hx(z,3.85)-(globalThis.SHUT_PORTS?.8:0);m.cyl([s*(e-.8),3.85,z],[s*(e+.55),3.85,z],.16,.12,8,C.iron,0,true);m.cyl([s*(e+.42),3.85,z],[s*(e+.58),3.85,z],.17,.17,8,C.iron,0,true)}
   for(const z of[3.6,5.2,8.2,9.8,-10.8,-11.9]){const y=z>0?(z<ZP?7.55:9.1):7.15,x=s*(hx(z,y)+.02);m.bx(x,y,z,.05,.42,.46,C.black);m.bx(x+s*.02,y,z,.03,.5,.54,C.gold)}
   // channels, chains, catheads, quarter galleries
   for(const z of[-6.6,0.2,7.4]){const y=z>ZQ?7.9:6.0;m.bx(s*(hx(z,y)+.24),y,z+.4,.46,.12,2.8,C.black)}
@@ -156,7 +156,7 @@ function hull(band){const m=new Mesh();
  K.deck(m,F,ZB+.8,ZS-.1,DECK,C.deck,40);
  // guns run out through square ports in the bulwark; sweep ports for the oars below
  for(const s of[-1,1]){for(const z of PORTS){const x=s*(hx(z,PY)+.02);m.bx(x,PY,z,.05,.5,.55,C.black);
-   const e=hx(z,PY);m.cyl([s*(e-.9),PY,z],[s*(e+.5),PY,z],.14,.11,8,C.iron,0,true);m.cyl([s*(e+.38),PY,z],[s*(e+.52),PY,z],.15,.15,8,C.iron,0,true);
+   const e=hx(z,PY)-(globalThis.SHUT_PORTS?.8:0);m.cyl([s*(e-.9),PY,z],[s*(e+.5),PY,z],.14,.11,8,C.iron,0,true);m.cyl([s*(e+.38),PY,z],[s*(e+.52),PY,z],.15,.15,8,C.iron,0,true);
    m.bx(s*(e-.75),DECK+.2,z,.6,.4,.7,C.dark)}
   for(let z=-9.5;z<9;z+=1.8){const zz=z+.9;if(zz>8.6)continue;m.bx(s*(hx(zz,3.45)+.02),3.45,zz,.04,.16,.18,C.black)}
   // catheads and a long wale capping the bulwark
@@ -231,8 +231,8 @@ function hull(band){const m=new Mesh();
  for(const[z,y]of[[ZF,FC],[ZQ,QD]]){const w=hx(z,y)-.2;K.rail(m,[-w,z],[w,z],y,.7,C.dark,12)}
  // ports with raised lids, red inside, long guns run out
  for(const s of[-1,1]){for(const z of PORTS){const ya=PY-.32,yb=PY+.32,xa=s*(hx(z,ya)+.03),xb=s*(hx(z,yb)+.03);m.quad([xa,ya,z-.33],[xa,ya,z+.33],[xb,yb,z+.33],[xb,yb,z-.33],C.black);
-   m.at(M.ch(M.T(xb,yb+.02,z),M.Rz(s*1.15),M.T(0,-.3,0)),()=>{m.box(.06,.6,.68,C.black);m.bx(s*-.035,0,0,.01,.54,.62,C.inner)});
-   const e=hx(z,PY);m.cyl([s*(e-.8),PY,z],[s*(e+.55),PY,z],.16,.12,8,C.iron,0,true);m.cyl([s*(e+.42),PY,z],[s*(e+.58),PY,z],.17,.17,8,C.iron,0,true)}
+   if(!globalThis.SHUT_PORTS)m.at(M.ch(M.T(xb,yb+.02,z),M.Rz(s*1.15),M.T(0,-.3,0)),()=>{m.box(.06,.6,.68,C.black);m.bx(s*-.035,0,0,.01,.54,.62,C.inner)});
+   const e=hx(z,PY)-(globalThis.SHUT_PORTS?.8:0);m.cyl([s*(e-.8),PY,z],[s*(e+.55),PY,z],.16,.12,8,C.iron,0,true);m.cyl([s*(e+.42),PY,z],[s*(e+.58),PY,z],.17,.17,8,C.iron,0,true)}
   for(const z of[-6.8,-.2,6.4]){const y=z>ZQ?6.2:5.25;m.bx(s*(hx(z,y)+.22),y,z+.4,.42,.12,2.6,C.black)}
   m.bx(s*(hx(-10.6,FC+.6)+.35),FC+.6,-10.6,1,.26,.26,C.dark);
   // quarter galleries

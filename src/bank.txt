@@ -1083,7 +1083,6 @@ History|Cold War|Which country gained independence from Britain in 1947, with Ne
 History|Pirates|Which pirate was known as Calico Jack?|John Rackham;Jack Rackham;Rackham|2
 History|Pirates|Which woman pirate disguised as a man sailed with Anne Bonny?|Mary Read;Read|2
 History|Pirates|Which Ottoman admiral and corsair was nicknamed Redbeard?|Barbarossa;Hayreddin Barbarossa;Hayreddin|2
-History|Pirates|What document licensed a privateer to attack enemy ships?|Letter of marque;Letters of marque|3
 History|Pirates|Which Irish pirate queen met Elizabeth I in 1593?|Grace O'Malley;Grainne O'Malley;Granuaile;O'Malley|3
 History|Pirates|Whose pirate ship Whydah sank off Cape Cod in 1717?|Black Sam Bellamy;Samuel Bellamy;Sam Bellamy;Bellamy|3
 History|Pirates|Which English pirate seized the Mughal treasure ship Ganj-i-Sawai in 1695?|Henry Every;Henry Avery;Every;Avery|3

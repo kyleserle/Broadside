@@ -1,74 +1,181 @@
 // ---------------- FREE-FOR-ALL: three to six ships, each aims in secret at one rival before the question; last ship afloat wins
 // Targets stay with the host (H.tg) until the reveal. Volleys land in answer order, so a ship sunk by a faster rival never fires.
 // The reveal: about five seconds on one volley (your own, or the one that sank you), then the whole round again from overhead.
-const PCOL=["#f2c45a","#ff7a5e","#7ec8ff","#8fe07a","#d99cff","#ff9fcf"],PCOLF=PCOL.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
-const FFHP=n=>[30,30,30,30,27,24,22][Math.min(6,n)]||22,FF_R=n=>34+n*3.5,FFA=5000,FFB=10000;
-// no ship loses more than this in one round (hits past it glance off), so nobody can be sunk before round 4
-const FFCAP=h=>Math.floor((h-1)/3);
-const FFKEYS=["dn","out","srd","kb","tg","kills","nf","wst","dl","gl"];
+const PCOL=["#c9a55c","#c47c66","#7d9cb8","#8ea878","#a58bb0","#6fa59c"],PCOLF=PCOL.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
+const FFHP=n=>[30,30,30,30,28,26,25][Math.min(6,n)]||25,FF_R=n=>34+n*3.5,FFA=5000,FFB=10000;
+// every cannonball has this chance to miss: a little luck in every broadside
+const FFMISS=.2;
+// brace: instead of aiming, a ship braces for as many balls as it wagered; each of those has this chance to glance off. Twice a match.
+const FFGLANCE=.7,FFBRACES=2;
+const FFKEYS=["dn","out","srd","kb","tg","kills","nf","wst","dl","gl","brc","br","brf","bk","gb","bgl"];
 const ffOn=()=>!!(ST&&ST.ff&&ST.ph!=="lobby");
 const ffLive=st=>st.sh.filter(s=>!s.out&&!s.bye);
 const seatOf=s=>ST?ST.sh.findIndex(x=>x.id===s.id):-1;
 let PMODE="kr";try{if(localStorage.getItem("bs-mode")==="ff")PMODE="ff"}catch(e){}
 function setMode(m){PMODE=m==="ff"?"ff":"kr";try{localStorage.setItem("bs-mode",PMODE)}catch(e){}if(H&&ST&&ST.ph==="lobby"&&!H.solo){ST.md=PMODE;pushState()}}
 // ---- host
-function ffStartShips(){for(const s of ST.sh){for(const k of FFKEYS)delete s[k];if(ST.ff)Object.assign(s,{dn:0,out:0,srd:0,kb:"",tg:"",kills:0})}H.tg={};H.lastTg={};H.hitBy={}}
+function ffStartShips(){for(const s of ST.sh){for(const k of FFKEYS)delete s[k];if(ST.ff)Object.assign(s,{dn:0,out:0,srd:0,kb:"",tg:"",kills:0,brc:0})}H.tg={};H.lastTg={};H.hitBy={}}
 // a bot leans toward whoever hit it last round, a rival it can finish, and the strongest hull
-function ffBotAim(s,r){const L=ffLive(ST).filter(x=>x!==s);if(!L.length)return"";const hl=x=>hullOf(x),mx=Math.max(...L.map(hl)),mn=Math.min(...L.map(hl)),pv=H.hitBy[s.id]||[];
+function ffBotAim(s,r){const L=ffLive(ST).filter(x=>x!==s);if(!L.length)return"";{const n=(H.hitBy[s.id]||[]).length,f=hullOf(s)/ST.fh;if((s.brc||0)<FFBRACES&&(n>=2||(n>=1&&f<.45))&&r()<.5)return"BR"}const hl=x=>hullOf(x),mx=Math.max(...L.map(hl)),mn=Math.min(...L.map(hl)),pv=H.hitBy[s.id]||[];
  const w=L.map(x=>1+(pv.includes(x.id)?1.6:0)+(hl(x)===mn&&hl(x)<=ST.fh*.33?1.2:0)+(hl(x)===mx?.6:0));let k=r()*w.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){k-=w[i];if(k<=0)return L[i].id}return L[L.length-1].id}
-function ffAimOk(id,tg){const t=ST.sh.find(x=>x.id===tg);return!!(t&&t.id!==id&&!t.out&&!t.bye)}
-function ffDefaultAim(s){const p=H.lastTg[s.id];if(ffAimOk(s.id,p))return p;const L=ffLive(ST).filter(x=>x!==s);return L.length?L[Math.floor(Math.random()*L.length)].id:""}
-function ffResolve(q){const order=ffLive(ST).sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms),cap=FFCAP(ST.fh),tk={};H.hitBy={};
- for(const s of ST.sh){s.nf=0;s.wst=0;s.dl=0;s.gl=0;if(s.out||s.bye){s.tg="";Object.assign(s,{txt:"",ok:0,ms:-1,dmg:0,miss:0,mult:1});continue}
+function ffAimOk(id,tg){if(tg==="BR"){const s=ST.sh.find(x=>x.id===id);return!!(s&&!s.out&&(s.brc||0)<FFBRACES)}const t=ST.sh.find(x=>x.id===tg);return!!(t&&t.id!==id&&!t.out&&!t.bye)}
+function ffDefaultAim(s){const p=H.lastTg[s.id];if(p!=="BR"&&ffAimOk(s.id,p))return p;const L=ffLive(ST).filter(x=>x!==s);return L.length?L[Math.floor(Math.random()*L.length)].id:""}
+function ffResolve(q){const order=ffLive(ST).sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);H.hitBy={};
+ const rem={};for(const s of ST.sh){Object.assign(s,{nf:0,wst:0,dl:0,gl:0,br:0,brf:0,bk:0,gb:0,bgl:0});if(s.out||s.bye){s.tg="";Object.assign(s,{txt:"",ok:0,ms:-1,dmg:0,miss:0,mult:1});continue}
   const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;s.tg=H.tg[s.id]||ffDefaultAim(s);H.lastTg[s.id]=s.tg;
   if(s.ok){s.st=(s.st||0)+1;s.mult=streakMult(s.st);s.dmg=Math.round(s.conf*s.mult);s.miss=0;s.tms+=s.ms;s.lg.push(s.dmg)}
-  else{s.st=0;s.mult=1;s.dmg=0;s.miss=Math.max(1,Math.round(s.conf*.3));s.duds+=s.conf;s.lg.push(-s.conf)}}
- for(const s of order){if(s.out){s.nf=1;continue}const t=ST.sh.find(x=>x.id===s.tg);if(!t||!s.ok)continue;if(t.out||t.bye){s.wst=1;continue}
-  const d=Math.min(s.dmg,cap-(tk[t.id]||0));tk[t.id]=(tk[t.id]||0)+d;s.dl=d;s.gl=s.dmg-d;s.pts+=d;s.hits+=d;t.dn+=d;if(!d)continue;(H.hitBy[t.id]=H.hitBy[t.id]||[]).push(s.id);if(t.dn>=ST.fh){t.out=1;t.srd=ST.rd;t.kb=s.id;s.kills++}}}
+  else{s.st=0;s.mult=1;s.dmg=0;s.miss=Math.max(1,Math.round(s.conf*.3));s.duds+=s.conf;s.lg.push(-s.conf)}
+  if(s.tg==="BR"){s.brc=(s.brc||0)+1;if(s.ok)rem[s.id]=s.br=s.conf;else s.brf=1}}
+ for(const s of order){if(s.tg==="BR")continue;if(s.out){s.nf=1;continue}const t=ST.sh.find(x=>x.id===s.tg);if(!t||!s.ok)continue;if(t.out||t.bye){s.wst=1;continue}
+  // the first balls into a braced ship meet the brace (70% glance off); the rest take the usual 20% miss
+  let d=0,bk=0,gb=0,gl=0;for(let k=0;k<s.dmg;k++){if(rem[t.id]>0){rem[t.id]--;bk++;if(Math.random()<FFGLANCE)gb++;else d++}else if(Math.random()<FFMISS)gl++;else d++}
+  Object.assign(s,{dl:d,gl,bk,gb});t.bgl+=gb;s.pts+=d;s.hits+=d;t.dn+=d;if(!d)continue;(H.hitBy[t.id]=H.hitBy[t.id]||[]).push(s.id);if(t.dn>=ST.fh){t.out=1;t.srd=ST.rd;t.kb=s.id;s.kills++}}}
 function ffRank(st){return[...st.sh].sort((a,b)=>(b.id===st.win)-(a.id===st.win)||(a.bye||0)-(b.bye||0)||(a.out||0)-(b.out||0)||(a.out&&b.out?(b.srd||0)-(a.srd||0):(a.dn||0)-(b.dn||0))||b.pts-a.pts||a.tms-b.tms)}
 // the reveal plan: every volley that went off this round, in answer order, spread across the overhead window
-function ffVolleys(st){return[...st.sh].filter(s=>!s.bye&&(!s.out||s.srd===st.rd)&&!s.nf&&s.tg).sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms).map(s=>({id:s.id,tg:s.tg,ok:s.ok,wst:s.wst,n:s.ok?s.dmg:s.conf,dl:s.dl||0}))}
-function ffPlan(st){const t0=900+(st.wait||0),L=ffVolleys(st),step=Math.min(1500,8200/Math.max(1,L.length));L.forEach((v,i)=>{v.at=t0+FFA+700+i*step});return{list:L,total:t0+FFA+FFB+300,ff:{t0}}}
+function ffVolleys(st){return[...st.sh].filter(s=>!s.bye&&(!s.out||s.srd===st.rd)&&!s.nf&&s.tg&&s.tg!=="BR").sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms).map(s=>({id:s.id,tg:s.tg,ok:s.ok,wst:s.wst,n:s.ok?s.dmg:s.conf,dl:s.dl||0,gl:s.gl||0,bk:s.bk||0,gb:s.gb||0}))}
+const ffSunk=st=>st.sh.filter(s=>s.out&&s.srd===st.rd&&!s.bye).sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);
+function ffPlan(st){const t0=900+(st.wait||0),L=ffVolleys(st),step=Math.min(1500,8200/Math.max(1,L.length));L.forEach((v,i)=>{v.at=t0+FFA+700+i*step});return{list:L,total:t0+FFA+FFB+300+ffSunk(st).length*SINKD,ff:{t0}}}
 // ---- client: the reveal
 let FFAIM="",FLOATS=[];
-function ffFeat(st,L){const me=st.sh.find(s=>s.id===ME);if(me){const m=L.find(v=>v.id===ME);if(m)return m;if(me.out&&me.srd===st.rd){const k=L.find(v=>v.id===me.kb);if(k)return k}}
+function ffFeat(st,L){const me=st.sh.find(s=>s.id===ME);if(me&&me.tg==="BR"){const k=L.filter(v=>v.tg===ME&&v.ok&&!v.wst).sort((a,b)=>b.n-a.n)[0];if(k)return k}if(me){const m=L.find(v=>v.id===ME);if(m)return m;if(me.out&&me.srd===st.rd){const k=L.find(v=>v.id===me.kb);if(k)return k}}
  return L.filter(v=>v.ok&&!v.wst).sort((a,b)=>b.n-a.n)[0]||L[0]||null}
-function onRevFF(st){const plan=ffPlan(st),t0=plan.ff.t0,f=ffFeat(st,plan.list);REVN=0;FLOATS=[];
+function onRevFF(st){const plan=ffPlan(st),t0=plan.ff.t0,me=st.sh.find(s=>s.id===ME),bm=!!(me&&me.tg==="BR"&&!me.bye),f=bm?null:ffFeat(st,plan.list);REVN=0;FLOATS=[];
+ for(const s of st.sh)V_(s.id).hatch=s.br&&s.id!==ME?{t0:time-9}:null;
  // each ship's hull after this round is a floor: balls take it down to there and no further; it sinks when that floor is zero
- for(const s of st.sh){const v=V_(s.id);v.fl=hullOf(s);if(v.hp<v.fl)v.hp=v.fl}
- if(f){const o={f:f.id,t:f.tg};later(()=>setShot("f_chase",true,{...o,own:f.id}),Math.max(0,t0-450));later(()=>ffVolley(st,f,1),t0);
-  later(()=>setShot(pickShot(f.ok&&!f.wst?["i_close","i_low","i_deck"]:MISS_SHOTS,"f_chase"),true,{...o,own:f.tg}),t0+1550);
-  later(()=>setShot("i_wide",true,{...o,own:f.tg}),t0+3500)}
+ for(const s of st.sh){const v=V_(s.id);v.fl=hullOf(s);if(v.hp<v.fl)v.hp=v.fl;v.bsh=s.br||0;v.ba=0}
+ const shields=()=>{for(const s of st.sh)V_(s.id).bsh=s.br||0};
+ if(bm)ffBraceScene(st,me,t0);
+ else if(f){const o={f:f.id,t:f.tg},k=ffPovPick();later(()=>setShot(k,true,{...o,own:k==="v_inc"?null:f.id}),Math.max(0,t0-450));later(()=>ffVolley(st,f,1),t0);
+  }
  else setShot("ff_top",false,{dur:1.4});
- later(()=>setShot("ff_top",false,{dur:1.5}),t0+FFA);
+ // everyone glides up to the overhead together, on the host's clock
+ later(()=>{setShot("ff_top",false,{dur:2,keep:1});shields()},t0+FFA);
  for(const v of plan.list)later(()=>ffVolley(st,v,0,v===f),v.at);
+ // then, once the overhead is done, each ship that went down this round gets its scene, and everyone watches
+ ffSunk(st).forEach((s,i)=>{const at=t0+FFA+FFB+i*SINKD;later(()=>setShot("v_sink",false,{dur:1.3,id:s.id,an:Math.random()*6.28}),at);later(()=>ffSinkScene(st,s),at+1100)});
  later(()=>ffSettle(st),plan.total-500)}
+// ---- the featured volley is filmed from one angle in the pool, a fresh one each round
+const FF_POV=["f_chase","v_deck","v_port","v_water","f_side","v_inc","f_gun","f_quarter","f_mast","f_bird","i_tele","i_wide"];let POVL="";
+function ffPovPick(){const L=FF_POV.filter(k=>k!==POVL);return POVL=L[Math.floor(Math.random()*L.length)]}
+function ffPov(k,a){if(k==="v_sink"){const p=LAY[SHOT.id];if(!p)return{eye:[0,30,60],tgt:[0,0,0],fov:50};const an=(SHOT.an||0)+a*.07;return{eye:[p.x+Math.cos(an)*38,11+a*.3,p.z+Math.sin(an)*38],tgt:[p.x,6.5,p.z],fov:50}}
+ if(k==="v_brace"){const id=SHOT.v,I=sw(id).info,s=SHOT.sg||1,zc=(I.ZB+I.ZS)/2;return{eye:loc(id,[s*(18-a*.5),I.DECK+3.4,zc+4-a*.7]),tgt:loc(id,[s*1.2,I.PY+.4,zc+1-a*.3]),fov:46}}
+ const g=dg(),S=sw(g.f),I=S.info;
+ // on deck: standing behind your guns, looking over the rail
+ if(k==="v_deck"){const z=(I.ZB+I.ZS)/2+a*.25;return{eye:loc(g.f,[g.sf*(S.HX(z,I.DECK)-3),I.DECK+3.4,z]),tgt:V.add(g.pt,[0,5,0]),fov:60}}
+ // gun port: just behind a muzzle, framed by the hatch
+ if(k==="v_port"){const z=S.PORTS[1%S.PORTS.length];return{eye:loc(g.f,[g.sf*(S.HX(z,I.PY)+.7),I.PY+1.1,z+2.4]),tgt:V.add(g.pt,[0,4,0]),fov:34}}
+ // waterline: low on the sea between the ships, the balls arcing overhead
+ if(k==="v_water"){const P=V.lp(g.pf,g.pt,.32);return{eye:wet(V.add(P,[g.n[0]*9,1.4,g.n[2]*9])),tgt:V.add(V.lp(g.pf,g.pt,.8),[0,9-a*.6,0]),fov:62}}
+ // incoming: from behind the target, the volley flying at the lens
+ return{eye:V.add(g.pt,[g.d[0]*42+g.n[0]*13,15,g.d[2]*42+g.n[2]*13]),tgt:V.add(V.lp(g.pt,g.pf,.5),[0,4,0]),fov:50}}
+// the gun-port hatch: a dark wooden frame drawn under the HUD while the camera looks out of the port
+let PORTA=0,PORTR=0;
+function ffPort(){PORTA+=((SHOT.k==="v_port"&&!BL?1:0)-PORTA)*Math.min(1,(rt-PORTR)*7);PORTR=rt;if(PORTA<.02)return;
+ const w=ctx.canvas.width,h=ctx.canvas.height,m=Math.round(Math.min(w,h)*.11),x0=Math.round(m*1.4),y0=m,x1=w-x0,y1=h-Math.round(m*1.2),u=Math.max(1,Math.round(S));
+ ctx.save();ctx.globalAlpha=PORTA;ctx.beginPath();ctx.rect(0,0,w,h);ctx.rect(x0-2*u,y0-2*u,x1-x0+4*u,y1-y0+4*u);ctx.clip("evenodd");
+ ctx.fillStyle="#0b0705";ctx.fillRect(0,0,w,h);ctx.fillStyle="#1c120a";for(let y=3*u;y<h;y+=7*u)ctx.fillRect(0,y,w,u);
+ ctx.fillStyle="#4a3119";ctx.fillRect(x0-6*u,y0-6*u,x1-x0+12*u,4*u);ctx.fillRect(x0-6*u,y1+2*u,x1-x0+12*u,4*u);ctx.fillRect(x0-6*u,y0-6*u,4*u,y1-y0+12*u);ctx.fillRect(x1+2*u,y0-6*u,4*u,y1-y0+12*u);
+ ctx.fillStyle="#7a6650";for(const[x,y]of[[x0-5*u,y0-5*u],[x1+3*u,y0-5*u],[x0-5*u,y1+3*u],[x1+3*u,y1+3*u]])ctx.fillRect(x,y,2*u,2*u);ctx.restore()}
+// ---- brace: the camera holds on your ship while the gun-port lids slam shut, one after another
+function ffBraceScene(st,me,t0){const L=ffLive(st).filter(s=>s.id!==ME),sg=L.length?sideToward(ME,L[0].id):1,ok=!!me.br;
+ later(()=>setShot("v_brace",true,{v:ME,own:ME,sg}),Math.max(0,t0-450));
+ later(()=>{if(ok){V_(ME).hatch={t0:time,snd:1};word("BRACE!",`hatches shut · ${plural(me.br,"cannonball")} braced`,"gold",44,2.6)}},t0);
+ if(!ok)later(()=>{bad();word("FAILED TO BRACE","wrong answer · the hatches stay open","red",40,2.6)},t0+700)}
+const HT0=.45,HTK=.2;
+function lidAng(h,k){return sstep(c01((time-h.t0-HT0-k*HTK)/.22))}
+// a lid per hull band and side: its outer face matches the band, so a shut port disappears into the hull; the inside is red
+const LIDB={};function lidBuf(S,band,sd){const k=S.name+band+sd;if(!LIDB[k]){const out=(S.BAND&&S.BAND[band])||[.66,.48,.17];
+ LIDB[k]=RD.upload(mkM(m=>{m.bx(sd*.03,-.35,0,.05,.7,.76,out);m.bx(-sd*.02,-.35,0,.04,.68,.72,[.58,.1,.06]);for(const y of[-.14,-.56])m.bx(sd*.06,y,0,.02,.05,.76,[.1,.09,.08])}))}return LIDB[k]}
+function ffHatches(){if(!RD||!ST||!ST.ff||ST.ph!=="rev")return;
+ for(const s of ST.sh){const v=V_(s.id),h=v.hatch;if(!h||v.sinkT)continue;const m=shipM(s.id);if(!m)continue;const S=sw(s.id),I=S.info,P=S.PORTS,n=P.length,y1=I.PY+.32,band=bandOf(s.id);
+  // the lids shut bow to stern, one after another
+  P.forEach((z,k)=>{const u=lidAng(h,k);if(h.snd&&u>.95&&k>=(h.ks||0)){h.ks=k+1;noise(.07,.12,500);tone(80+k*4,.1,"triangle",.05)}
+   for(const sd of[-1,1]){const x=sd*(S.HX(z,y1)+.04),cl=Math.atan2(S.HX(z,I.PY-.3)-S.HX(z,y1),.62),a=lerp(1.2,cl,u);RD.draw(lidBuf(S,band,sd),M.ch(m,M.T(x,y1,z),M.Rz(sd*a)))}});
+}}
+// ---- seven ways to go down, each a short scene in the ship's own frame, the same for everyone watching
+const SINKS=[["settle","goes down"],["capsize","capsizes"],["keg","blows up · the powder magazine"],["split","breaks in two"],["bow","plunges bow first"],["stern","slides under stern first"],["burn","burns to the waterline"]],SINKD=6800;
+function sinkPick(id,rd){let h=(rd||1)*7919;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return h%SINKS.length}
+function sinkScene(id,k){const v=V_(id);if(!LAY[id]||v.ks||v.hide)return;const S=sw(id),I=S.info,T0=time,sd=k%2?1:-1,kind=SINKS[k][0],dk=(a,b,c)=>c01((a-b)/(c-b)),W=(x,y,z)=>M.ap(shipM(id),[x,y,z]);
+ const brk=(ax,ry,gap)=>{v.split={cz:-1+Math.random()*2,ax:0,ry:0,gap:0,to:[ax,ry,gap],t0:time}};
+ const blast=(q,big)=>{addDebris(q,[0,1,0],big?40:18,1);crack();crunch(0,1);splash([q[0],0,q[2]],24,1.6);shake=Math.max(shake,id===ME?7:3.5);flash=Math.max(flash,big?.3:.1);if(big){boom(1.2);noise(1.6,.4,180)}
+  for(let i=0;i<(big?70:24);i++){const f=big?1.6:1;P.push({p:[...q],v:[(Math.random()-.5)*14*f,2+Math.random()*12*f,(Math.random()-.5)*14*f],life:.7+Math.random()*.7,max:1.4,col:[255,140+Math.random()*90,50],sz:.5+Math.random()*.7,grow:2,g:2,kind:"fire"})}
+  for(let i=0;i<(big?26:10);i++)P.push({p:[...q],v:[(Math.random()-.5)*4,2+Math.random()*3,(Math.random()-.5)*4],life:4.5,max:4.5,col:[55,50,46],sz:1.3,grow:2.4,g:-.2,kind:"smoke",sd:Math.random()})};
+ const groan=()=>{tone(55,1.8,"sawtooth",.05,.5);noise(2.2,.25,240)};
+ v.sinkT=time;v.sinkSp={settle:1.1,keg:1.5,split:1.3}[kind]||1;v.boost=1;const pose=!["settle","keg","split"].includes(kind);
+ const ev={settle:[[.1,groan]],capsize:[[.2,groan],[1.5,()=>splash(W(sd*7,I.WL,0),30,1.8)],[2.4,()=>{column(W(sd*12,0,-4));column(W(sd*12,0,6))}]],
+  keg:[[.2,()=>{tone(900,.5,"square",.02,.3);noise(.5,.08,3000)}],[.75,()=>{blast(W(0,I.DECK+1,-1),1);brk(.32,.55,4.5)}],[1.6,groan]],
+  split:[[.25,()=>{crack();blast(W(0,I.DECK,0),0);brk(.6,.18,1.4)}],[1.2,groan]],
+  bow:[[.2,groan],[1.6,()=>column(W(0,0,I.ZB))]],stern:[[.2,groan],[1.6,()=>column(W(0,0,I.ZS))]],
+  burn:[[.05,()=>{noise(2.5,.2,900);tone(80,2,"sawtooth",.03,.6)}],[3.2,groan]]}[kind].map(e=>({t:e[0],f:e[1]}));
+ v.ks=(v2,dt)=>{const a=time-T0;for(const e of ev)if(!e.done&&a>=e.t){e.done=1;e.f()}
+  const L=v.split;if(L){const q=sstep(c01((time-L.t0)/.7));L.ax=L.to[0]*q;L.ry=L.to[1]*q;L.gap=L.to[2]*q}
+  if(pose){if(a>6.6){v.hide=1;return}
+   if(kind==="capsize"){v.heel=sd*172*sstep(dk(a,.3,3.3));v.pitch=0;v.sink=1.5*sstep(dk(a,.3,3.3))+Math.pow(dk(a,3.4,6.6),1.6)*16}
+   else if(kind==="bow"||kind==="stern"){const g=kind==="bow"?-1:1;v.pitch=g*56*sstep(dk(a,.4,3.6));v.heel=sd*6*dk(a,0,3);v.sink=2*dk(a,.2,2)+Math.pow(dk(a,2.2,6.6),1.4)*22}
+   else{v.heel=sd*7*dk(a,0,5);v.pitch=-3*dk(a,0,5);v.sink=Math.pow(dk(a,.6,6.6),1.25)*11.5;if(a<5.8&&Math.random()<.95)for(let i=0;i<3;i++){const z=I.ZB+2+Math.random()*(I.ZS-I.ZB-4),q=W((Math.random()-.5)*2*S.HX(z,I.DECK),I.DECK+.6,z);
+     P.push({p:q,v:[(Math.random()-.5),2+Math.random()*3,(Math.random()-.5)],life:.6+Math.random()*.5,max:1.1,col:[255,130+Math.random()*90,40],sz:.5+Math.random()*.5,grow:1.6,g:-1,kind:"fire"});if(Math.random()<.35)P.push({p:V.add(q,[0,2,0]),v:[(Math.random()-.5)*.6,1.5,(Math.random()-.5)*.6],life:4,max:4,col:[45,40,38],sz:1,grow:2,g:-.15,kind:"smoke",sd:Math.random()})}}}}}
 function ffVolley(st,v,feat,rep){const s=st.sh.find(x=>x.id===v.id),t=st.sh.find(x=>x.id===v.tg);if(!s||!t||!LAY[s.id]||!LAY[t.id])return;
- const mine=s.id===ME,atMe=t.id===ME,who=mine?"You":shipName(s),whom=atMe?"you":shipName(t),col=PCOLF[Math.max(0,seatOf(s))%6],sp=feat?120:55,o={col,hx:PCOL[Math.max(0,seatOf(s))%6],ov:!feat,rp:!!rep};
+ const mine=s.id===ME,atMe=t.id===ME,who=mine?"You":shipName(s),whom=atMe?"you":shipName(t),col=PCOLF[Math.max(0,seatOf(s))%6],sp=feat?120:55,o={col,hx:PCOL[Math.max(0,seatOf(s))%6],ov:!feat,rp:!!feat};
  if(feat){if(v.wst)word("TOO LATE!",`${atMe?"you were":whom+" was"} already going down`,"dim",40,1.8);
-  else if(v.ok){if(mine)good();word("BROADSIDE!",`${who} ${mine?"hit":"hits"} ${whom} · ${plural(v.dl,"hit")}${v.n>v.dl?` · ${v.n-v.dl} glance off`:""}`,"green",42,1.6)}
+  else if(v.ok&&!v.dl&&v.gb){if(atMe)good();else if(mine)bad();word("BRACED!",`${atMe?"you shrug":whom+" shrugs"} off ${mine?"your":who+"'s"} volley · ${v.gb} glanced`,"gold",42,1.8)}
+  else if(v.ok){if(mine)good();word("BROADSIDE!",`${who} ${mine?"hit":"hits"} ${whom} · ${v.n>v.dl?`${v.dl} of ${v.n} hit`:plural(v.dl,"hit")}${v.gb?` · ${v.gb} glanced`:""}`,"green",42,1.6)}
   else{if(mine)bad();word("MISFIRE!",`${who} ${mine?"miss":"misses"} ${whom} · wrong answer`,"red",42,1.6)}}
- // hits that count strike the hull; the ones past the round's limit glance off into the sea beside her
- if(v.ok&&!v.wst){for(let k=0;k<v.n;k++)later(()=>k<v.dl?shot(s.id,t.id,k,k===v.dl-1,v.dl,{...o,pop:k===v.dl-1&&!feat?`−${v.dl}`:null}):missShot(s.id,t.id,k,0,o),150+k*sp)}
+ // the misses are scattered through the volley; the hits strike the hull
+ if(v.ok&&!v.wst){const bk=Math.min(v.bk||0,v.n),A=shuffle([...Array(bk)].map((_,k)=>k<(v.gb||0)?"g":"h")),B=shuffle([...Array(v.n-bk)].map((_,k)=>k<(v.gl||0)?"m":"h")),pat=[...A,...B];let h=0;
+  for(let k=0;k<v.n;k++){const c=pat[k],bc=k<bk?1:0;if(c==="h"){const j=++h;later(()=>shot(s.id,t.id,k,j===v.dl,v.dl,{...o,bc,pop:j===v.dl&&!feat?`−${v.dl}`:null}),150+k*sp)}
+   else if(c==="g")later(()=>shot(s.id,t.id,k,false,v.dl,{...o,bc,gla:1}),150+k*sp);else later(()=>missShot(s.id,t.id,k,0,o),150+k*sp)}}
  else if(v.ok){for(let k=0;k<Math.min(v.n,6);k++)later(()=>missShot(s.id,t.id,k,0,o),150+k*sp)}
  else{const ms=s.miss||1;for(let k=0;k<v.n;k++)later(()=>k<ms?missShot(s.id,t.id,k,0,{...o,pop:k===0&&!feat?"miss":null}):dud(s.id,t.id,k),150+k*sp)}}
-function ffSink(id,quiet){const v=V_(id);if(v.sinkT)return;v.sinkT=time;v.sinkSp=1.2;v.boost=1;const st=FIN?FIN.st:ST,s=st&&st.sh.find(x=>x.id===id);if(quiet||!s)return;
- const k=st.sh.find(x=>x.id===s.kb),me=id===ME;word(me?"YOU'RE SUNK!":"SUNK!",`${me?"you go":shipName(s)+" goes"} down${k?` · sunk by ${k.id===ME?"you":shipName(k)}`:""}`,"red",44,2.2);
- noise(3,.35,250,.2);tone(60,2.5,"sawtooth",.05,.4,.2);if(me){bad();hitFeel(12)}else if(k&&k.id===ME)good()}
-function ffSettle(st){for(const s of st.sh){const v=V_(s.id);v.hp=hullOf(s);if(s.out)ffSink(s.id,!!v.sinkT)}}
+function ffGlance(b){const p=b.b,v=LAY[b.to]?V_(b.to):null;if(v)v.bfl=time;const c=LAY[b.to]?[LAY[b.to].x,0,LAY[b.to].z]:p,out=V.nz([p[0]-c[0],0,p[2]-c[2]]),fd=V.nz([b.b[0]-b.a[0],0,b.b[2]-b.a[2]]);
+ for(let i=0;i<14;i++)P.push({p:[...p],v:[out[0]*(2+Math.random()*5)+(Math.random()-.5)*4,1+Math.random()*4,out[2]*(2+Math.random()*5)+(Math.random()-.5)*4],life:.5,max:.5,col:[255,225,110],sz:.13,grow:0,g:5,kind:"spark"});
+ P.push({p:[...p],v:[0,0,0],life:.2,max:.2,col:[255,230,130],sz:1,grow:12,g:0,kind:"shock"});
+ const L=7+Math.random()*7,dx=out[0]*.75+fd[0]*.5,dz=out[2]*.75+fd[2]*.5,nb=[p[0]+dx*L,0,p[2]+dz*L];nb[1]=waveH(nb[0],nb[2],time);
+ BALLS.push({a:[...p],b:nb,t:0,dur:.45+L/60,h:2+Math.random()*2,to:null,from:b.from,plop:1,ov:b.ov,col:b.col});
+ tone(1500+Math.random()*300,.09,"triangle",.03,.5);tone(720,.14,"square",.012,.6);noise(.06,.05,4200)}
+function ffSink(id){const v=V_(id);if(v.sinkT)return;v.sinkT=time;v.sinkSp=1.2;v.boost=1}
+function ffSinkScene(st,s){const k=sinkPick(s.id,st.rd),kb=st.sh.find(x=>x.id===s.kb),me=s.id===ME;sinkScene(s.id,k);
+ word(me?"YOU'RE SUNK!":"SUNK!",`${me?"you":shipName(s)} ${SINKS[k][1]}${kb?` · sunk by ${kb.id===ME?"you":shipName(kb)}`:""}`,"red",36,3.2,.24);if(me){bad();hitFeel(12)}else if(kb&&kb.id===ME)good()}
+function ffSettle(st){for(const s of st.sh){const v=V_(s.id);v.hp=hullOf(s);if(s.out)ffSink(s.id)}}
 function ffRows(st,R_){const me=meShip(),rows=[...st.sh].filter(s=>!s.bye&&(!s.out||s.srd===st.rd)).sort((a,b)=>(b===me)-(a===me)||(a.ms<0)-(b.ms<0)||a.ms-b.ms);
  for(const s of rows){const d=document.createElement("div");d.className=(s.ok&&!s.nf&&!s.wst&&s.dl?"ok":"no")+" ffr";d.style.borderLeft=`4px solid ${colOf(s)}`;const a=document.createElement("span"),q=document.createElement("q"),b=document.createElement("em");
   a.append(`${s.id===ME?"You":shipName(s)}: `);q.textContent=s.txt?`“${s.txt}”`:"no answer";a.append(q,s.ok?" ✓":" ✗");
   const t=st.sh.find(x=>x.id===s.tg),tn=t?(t.id===ME?"you":shipName(t)):"";
-  b.textContent=s.nf?"sunk before firing":!t?"":s.wst?`→ ${tn} · too late`:s.ok&&!s.dl?`→ ${tn} · all ${s.gl} glanced off`:s.ok?`→ ${tn} · ${plural(s.dl,"hit")}${s.gl?`, ${s.gl} glanced`:""}${s.mult>1?` ×${s.mult.toFixed(1)}`:""}`:`→ ${tn} · missed`;
+  const gx=s.gb?` · ${s.gb} glanced`:"";
+  if(s.tg==="BR"){b.textContent=s.ok?"braced":"failed to brace";if(s.ok){b.style.color="#ffd25e";d.className="ok ffr"}}
+  else b.textContent=s.nf?"sunk before firing":!t?"":s.wst?`→ ${tn} · too late`:s.ok&&!s.dl?`→ ${tn} · ${s.gb?`0 of ${s.dmg} hit${gx}`:`all ${s.gl} missed`}`:s.ok?`→ ${tn} · ${s.gl||s.gb?`${s.dl} of ${s.dmg} hit`:plural(s.dl,"hit")}${gx}${s.mult>1?` ×${s.mult.toFixed(1)}`:""}`:`→ ${tn} · missed`;
   d.append(a,b);R_.append(d)}}
 // ---- client: the aim picker, shown with the powder
-function ffAimUI(st){const el=$('aim'),me=meShip();el.innerHTML="";el.hidden=!st.ff;if(!st.ff)return;
- if(!me||me.out){el.textContent=me?"You're sunk. Watching the fight.":"Watching the fight";el.className="aim note";return}el.className="aim";
- const L=ffLive(st).filter(s=>s.id!==ME);if(!L.some(s=>s.id===FFAIM))FFAIM=L.length?L[Math.floor(Math.random()*L.length)].id:"";
- const lab=document.createElement("span");lab.textContent="Aim at";el.append(lab);
- for(const s of L){const b=document.createElement("button");b.type="button";b.style.setProperty("--c",colOf(s));b.textContent=`${shipName(s)} · ${hullOf(s)}`;b.classList.toggle("on",s.id===FFAIM);b.setAttribute("aria-pressed",s.id===FFAIM?"true":"false");b.disabled=!!me.c||!!myPick;
-  b.onclick=()=>{if(myPick||me.c)return;FFAIM=s.id;ffAimUI(ST);tone(620,.04,"square",.02)};el.append(b)}}
+// the target picker: the name-and-hull list in the top left grows and slides to the middle of the battle; tap a ship to lock it in,
+// and it slides back. The right panel keeps one line: the target, and a way to change it.
+let AIMV=0,AIMT=null,FFBRD=0;
+function ffAimUI(st){const el=$('aim'),me=meShip();el.innerHTML="";el.hidden=!st.ff;if(!st.ff){aimClose(1);return}el.className="aim aimln";
+ if(!me||me.out){el.textContent=me?"You're sunk. Watching the fight.":"Watching the fight";aimClose(1);return}
+ const L=ffLive(st).filter(s=>s.id!==ME);if(FFAIM==="BR"&&(FFBRD!==st.rd||(me.brc||0)>=FFBRACES))FFAIM="";if(FFAIM!=="BR"&&!L.some(s=>s.id===FFAIM))FFAIM=L.length?L[Math.floor(Math.random()*L.length)].id:"";
+ const t=st.sh.find(s=>s.id===FFAIM),locked=!!(myPick||me.c);
+ if(FFAIM==="BR"){const b=document.createElement("b");b.style.color="#ffd25e";b.textContent="Bracing";el.append(b)}
+ else if(t){const b=document.createElement("b");b.style.color=colOf(t);b.textContent=shipName(t);el.append("Target: ",b)}
+ if(!locked){const c=document.createElement("button");c.type="button";c.textContent="Change";c.onclick=()=>aimOpen(ST);el.append(c)}}
+function aimRows(st){const R_=$('tgRows'),me=meShip();R_.innerHTML="";
+ for(const s of st.sh){const b=document.createElement("button");b.type="button";b.className="tr";b.style.setProperty("--c",colOf(s));const gone=s.bye||s.out,mine=s.id===ME;
+  if(gone)b.classList.add("gone");if(mine)b.classList.add("me");b.disabled=gone||mine;b.classList.toggle("on",s.id===FFAIM&&!gone&&!mine);
+  let nm=mine?"You":shipName(s);if(nm.length>12)nm=nm.slice(0,11)+"…";const n=document.createElement("span");n.className="nm";n.textContent=nm;b.append(n);
+  if(gone){const k=document.createElement("span");k.className="sk";k.textContent=s.bye?"left":"sunk";b.append(k)}
+  else{const h=hullOf(s),f=h/(st.fh||HP),br=document.createElement("span"),i=document.createElement("i");br.className="br";i.style.width=Math.round(c01(f)*100)+"%";i.style.background=f>.6?"#7ad04a":f>.3?"#ffb040":"#ff4a2a";br.append(i);
+   const hn=document.createElement("span");hn.className="hn";hn.textContent=h;b.append(br,hn)}
+  b.onclick=()=>aimPick(s.id);R_.append(b)}
+ // brace for impact: no shot this round; the balls you wagered for, if you answer right, have a 70% chance to glance off
+ if(me&&!me.out){const left=FFBRACES-(me.brc||0),b=document.createElement("button");b.type="button";b.className="tr brc";b.disabled=left<=0;b.classList.toggle("on",FFAIM==="BR");
+  const n=document.createElement("span");n.className="nm";n.textContent="Brace for impact";const k=document.createElement("span");k.className="bk";k.textContent=left>0?`${left} left`:"used";b.append(n,k);b.onclick=()=>aimPick("BR");R_.append(b)}}
+function aimOpen(st){const me=meShip();if(!st||!st.ff||st.ph!=="cat"||!me||me.out||myPick||me.c)return;clearTimeout(AIMT);aimRows(st);const o=$('aimOv');o.hidden=false;AIMV=1;
+ // one straight slide from the corner to the middle: work out the scale and offset from the list's own size
+ const L=o.firstElementChild,W=o.clientWidth,Hh=o.clientHeight,w=L.offsetWidth,h=L.offsetHeight,k=Math.min(2.05,W*.8/w,Hh*.72/h),x=(W-w*k)/2-L.offsetLeft,y=Hh*.56-h*k/2-L.offsetTop;
+ L.style.setProperty("--to",`translate(${x}px,${y}px) scale(${k})`);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("open")))}
+function aimClose(now){const o=$('aimOv');clearTimeout(AIMT);if(!o)return;o.classList.remove("open");if(now||o.hidden){o.hidden=true;AIMV=0;return}AIMT=setTimeout(()=>{o.hidden=true;AIMV=0},480)}
+function aimPick(id){const me=meShip(),br=id==="BR";if(!ST||ST.ph!=="cat"||!me||myPick||me.c||!(br?(me.brc||0)<FFBRACES:ffLive(ST).some(s=>s.id===id&&s.id!==ME)))return;FFAIM=id;if(br)FFBRD=ST.rd;tone(620,.05,"square",.025);
+ [...$('tgRows').children].forEach((b,k)=>b.classList.toggle("on",b.classList.contains("brc")?br:!!(ST.sh[k]&&ST.sh[k].id===id)));ffAimUI(ST);
+ // tell the host straight away (powder 0 = aim only), so the target holds even if the powder timer runs out
+ if(H)hostPick(ME,ST.rd,0,id);else if(GR)GR.emit("pick",{rd:ST.rd,c:0,tg:id}).catch(()=>{});
+ AIMT=setTimeout(()=>aimClose(),260)}
 // the ship your camera looks at over the rail while you answer: your target
 function ffThem(me){const L=ST.sh.filter(s=>s.id!==me&&!s.out&&!s.bye);return(L.find(s=>s.id===FFAIM)||L[0]||ST.sh.find(s=>s.id!==me)).id}
 // ---- camera: the whole ring from above, your own ship nearest the lens
@@ -78,7 +185,7 @@ function ffCam(k,a){const R0=navR(),C=[OC[0],0,OC[1]];
  return{eye:[C[0]+Math.cos(an)*o,h,C[2]+Math.sin(an)*o],tgt:[C[0]+Math.cos(an)*R0*.1,0,C[2]+Math.sin(an)*R0*.1],fov:52}}
 // ---- HUD: every ship in its seat colour with its hull, top left; tags with hull bars over the ships in the overhead
 function ffHud(bot){const st=ST,me=meShip();
- st.sh.forEach((s,i)=>{const y=10+i*9,v=V_(s.id),gone=s.bye||(s.out&&(st.ph!=="rev"||v.sinkT));let nm=s.id===ME?"You":shipName(s);if(nm.length>12)nm=nm.slice(0,11)+"…";
+ if(!AIMV)st.sh.forEach((s,i)=>{const y=10+i*9,v=V_(s.id),gone=s.bye||(s.out&&(st.ph!=="rev"||v.sinkT));let nm=s.id===ME?"You":shipName(s);if(nm.length>12)nm=nm.slice(0,11)+"…";
   ctx.globalAlpha=gone?.42:1;T(nm,6,y,8,colOf(s),"left");if(gone)T(s.bye?"left":"sunk",92,y,8,"#a08a70","right");else ffBar(66,y-1.5,26,v.hp/st.fh);ctx.globalAlpha=1});
  if(me){const vm=V_(me.id);if(me.st>=2&&st.ph!=="rev"&&!me.out)T(`🔥 ${me.st} in a row · next ×${streakMult(me.st+1).toFixed(1)}`,8,LH-14-bot,8,"#ffb040","left");if(vm.emo&&rt-vm.emoT<2.5)T(vm.emo,44,LH-28-bot,11,"#fff2d0")}
  if(st.ph==="cat"||st.ph==="q"){const left=phLeft();T(String(Math.ceil(left/1000)),LW/2,12,16,left<(st.ph==="cat"?3000:5000)?"#ff6a4a":"#f0e0c0")}}
@@ -90,8 +197,15 @@ function ffTags(){if(!CAM||FIN||!ST)return;const top=SHOT.k==="ff_top"||SHOT.k==
  // damage as it lands, in the shooter's colour, rising off the ship it hit
  for(let i=FLOATS.length;i--;){const f=FLOATS[i],k=(rt-f.t)/1.6;if(k>=1){FLOATS.splice(i,1);continue}if(!top)continue;const m=shipM(f.id);if(!m)continue;const q=project(M.ap(m,[0,24,2]));if(!q)continue;
   ctx.globalAlpha=c01((1-k)*2.5);T(f.txt,clamp(22,q[0]+10,LW-12),q[1]-14-k*14,10,f.col,"left");ctx.globalAlpha=1}}
+function ffShield(){if(!ST||ST.ph!=="rev"||FIN||!CAM)return;const u=S,ov=SHOT.k==="ff_top";
+ for(const s of ST.sh){const v=V_(s.id);if(!s.br)continue;v.ba=(v.ba||0)+((ov&&v.bsh>0&&!v.sinkT?1:0)-(v.ba||0))*Math.min(1,(rt-(v.bat||rt))*2.2);v.bat=rt;if(v.ba<.02)continue;
+  const m=shipM(s.id);if(!m)continue;const S2=sw(s.id),I=S2.info,y=I.DECK+.4,fl=v.bfl?c01(1-(time-v.bfl)/.4):0,Q=[];
+  for(const sd of[1,-1])for(let i=0;i<=16;i++){const t=i/16,z=sd>0?lerp(I.ZB,I.ZS,t):lerp(I.ZS,I.ZB,t),q=project(M.ap(m,[sd*(S2.HX(z,y)+.35),y,z]));if(!q){Q.length=0;break}Q.push(q)}
+  if(Q.length<34)continue;ctx.save();ctx.globalAlpha=v.ba;ctx.beginPath();Q.forEach((q,i)=>i?ctx.lineTo(q[0]*u,q[1]*u):ctx.moveTo(q[0]*u,q[1]*u));ctx.closePath();
+  ctx.shadowColor="rgba(255,205,80,.9)";ctx.shadowBlur=(5+fl*6)*u;ctx.strokeStyle=`rgba(255,222,120,${.42+fl*.45})`;ctx.lineWidth=Math.max(1,1.2*u);ctx.stroke();ctx.stroke();ctx.restore();
+  const top=project(M.ap(m,[0,24,2]));if(top&&v.bsh>0){ctx.globalAlpha=v.ba;T(String(v.bsh),clamp(12,top[0],LW-12),top[1]-19,12,"#ffd25e");ctx.globalAlpha=1}}}
 // ---- finale and results
-function onOverFF(st){const w=st.sh.find(s=>s.id===st.win),last=ffLive(st).length<=1;FIN={t0:time,st,win:st.win,ff:1,shown:0};WORDS.length=0;for(const s of st.sh)if(s.out)ffSink(s.id,true);
+function onOverFF(st){const w=st.sh.find(s=>s.id===st.win),last=ffLive(st).length<=1;FIN={t0:time,st,win:st.win,ff:1,shown:0};WORDS.length=0;for(const s of st.sh)if(s.out)ffSink(s.id);
  if(w){setShot("k_sole",false,{v:w.id,dur:2});word(last?"LAST SHIP AFLOAT":"THE GUNS FALL SILENT",w.id===ME?(last?"you alone sail home":"your hull held best"):`${shipName(w)} ${last?"alone sails home":"held the strongest hull"}`,"gold",42,3.2);if(w.id===ME)good()}
  else{setShot("ff_top",false,{dur:2});word("ALL HANDS LOST","","dim",40,2.4)}}
 function ffFin(a){if(a>4.4&&!FIN.shown){FIN.shown=1;gameOver(FIN.st)}}

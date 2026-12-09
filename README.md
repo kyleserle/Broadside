@@ -4,7 +4,9 @@ A trivia duel at cannon range. Two ships circle each other; every right answer f
 
 ## Play
 
-`index.html` is the whole game, built and ready. The Daily duel and practice against bots work anywhere with no setup.
+`index.html` is the whole game, built and ready. Practice against bots works anywhere with no setup. (The Daily duel is switched off for now; its button is hidden in `src/part_head.html`.)
+
+The **Graphics** button picks High, Low or auto (Low on phones). High adds wakes, sail cloth, smoke banks, shadows and layered weather.
 
 Duels with friends need a live relay between the players' browsers. Nothing is stored: it only carries moves and who is in which lobby.
 
@@ -46,7 +48,7 @@ The free Supabase plan allows 200 players connected at once. A paused free proje
 - The kraken has 60 health per ship, which takes near-perfect play from the whole fleet. If the fleet kills it, everyone survives and the top scorer wins.
 - Otherwise, after the last round it destroys every ship but the top scorer, last place first, each in one of nine different ways. A tie at the top goes to sudden-death questions between the tied captains.
 - Its body shows 40 stages of damage: wounds that open and spread, severed arms, burst eyes, a cracked beak.
-- Practice takes one to five bots; with two or more you pick Kraken or Free-for-all. The Daily is always one-on-one.
+- Practice takes one to five bots; with two or more you pick Kraken or Free-for-all.
 
 ### Free-for-all mode
 
@@ -69,12 +71,12 @@ This joins the parts in `src/` into `index.html`:
 | `src/part_head.html` | Page markup, styles and menus |
 | `src/part_pre.js` | Constants and small helpers |
 | `src/part_engine.js` | WebGL renderer, ship meshes, sound and music |
-| `src/part_arena.js` | Sea, sky, arenas and the Maelstrom |
+| `src/part_arena.js` | Sea, sky and the nine arenas, including the Maelstrom and the Phosphor Sea |
 | `src/part_ffa.js` | Free-for-all: secret targets, resolving volleys in answer order, the overhead replay, seat colours and results |
 | `src/part_kraken.js` | The kraken: model, arms, damage stages, attacks and the nine kill scenes |
 | `src/part_logic.js` | Game rules, multiplayer, questions, menus, Daily, Captain's log |
 | `api/config.js` | Vercel function: hands the page its Supabase URL and public key |
-| `src/part_dither.js` | Dither pass |
+| `src/part_dither.js` | The grainy 90s dither pass |
 | `src/w3.js` | Small WebGL and maths library |
 | `src/warship.js`, `src/ships.js` | The brig, Galleon, Xebec and Black Corsair, flags and hull woods |
 | `src/net_sb.js` | Web multiplayer: the room interface over Supabase Realtime |

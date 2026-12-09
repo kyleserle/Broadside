@@ -29,8 +29,8 @@ function hull(band){const m=new Mesh(),NZ=84,NT=28;
    m.bx(x,YS(za)+.3,(za+zb)/2,.32,.42,zb-za+.01,i%3==1?[.5,.47,.4]:C.hammock)}}
   // gun band ports, raised lids (red inside), carronades on slides
   for(const z of PORTS){const xa=s*(hx(z,PY0)+.03),xb=s*(hx(z,PY1)+.03);m.quad([xa,PY0,z-.3],[xa,PY0,z+.3],[xb,PY1,z+.3],[xb,PY1,z-.3],C.black);
-   m.at(M.ch(M.T(xb,PY1+.02,z),M.Rz(s*1.2),M.T(0,-.27,0)),()=>{m.box(.06,.54,.62,C.black);m.bx(s*-.035,0,0,.01,.5,.58,C.inner)});
-   const e=hx(z,4.4);m.cyl([s*(e-1.1),4.42,z],[s*(e+.32),4.42,z],.2,.15,8,C.iron,0,true);m.cyl([s*(e+.2),4.42,z],[s*(e+.36),4.42,z],.2,.2,8,C.iron,0,true);
+   if(!globalThis.SHUT_PORTS)m.at(M.ch(M.T(xb,PY1+.02,z),M.Rz(s*1.2),M.T(0,-.27,0)),()=>{m.box(.06,.54,.62,C.black);m.bx(s*-.035,0,0,.01,.5,.58,C.inner)});
+   const e=hx(z,4.4)-(globalThis.SHUT_PORTS?.8:0);m.cyl([s*(e-1.1),4.42,z],[s*(e+.32),4.42,z],.2,.15,8,C.iron,0,true);m.cyl([s*(e+.2),4.42,z],[s*(e+.36),4.42,z],.2,.2,8,C.iron,0,true);
    m.bx(s*(e-.75),4.18,z,1.6,.26,.5,C.wood);m.bx(s*(e-1.35),4.3,z,.3,.5,.55,C.dark)}
   // channels, deadeyes, catheads, anchors, quarter lanterns
   for(const z of[-7.9,1.9])m.bx(s*(hx(z,4.9)+.22),4.9,z+.5,.42,.12,3.1,C.black);

@@ -34,6 +34,27 @@ canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;imag
 .note{color:#a8977a;font-size:18px;margin:6px 0}
 .aim{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;margin:0 0 8px}.aim span{color:var(--dim);font-size:17px;margin-right:2px}.aim button{font:18px VT323;background:#120c0a;color:var(--c);border:1px solid #3a2a1c;border-left:4px solid var(--c);padding:3px 10px;min-height:38px;cursor:pointer}.aim button.on{background:#2a160c;border-color:var(--c);color:#fff2c0;box-shadow:0 0 0 1px var(--c)}.aim button:disabled:not(.on){opacity:.35;cursor:default}.aim.note{display:block;text-align:center}
 .mode{justify-content:center;gap:0;margin-top:6px}
+#aimOv{position:absolute;inset:0;pointer-events:none;container-type:size;z-index:3;--u:calc(100cqw/384);--e:cubic-bezier(.2,.8,.2,1)}
+#aimOv .tgl{position:absolute;left:calc(4*var(--u));top:calc(3.5*var(--u));padding:calc(2*var(--u));transform-origin:0 0;transform:translate(0,0) scale(1);transition:transform .45s var(--e),background-color .35s,box-shadow .35s;background:#0d080600;box-shadow:0 0 0 calc(.5*var(--u)) #3a2a1c00}
+#aimOv.open .tgl{transform:var(--to);background:#0d0806f4;box-shadow:0 0 0 calc(.5*var(--u)) #3a2a1c}
+#aimOv .tgh{position:absolute;left:0;right:0;bottom:100%;margin-bottom:calc(1.5*var(--u));text-align:center;font:calc(9*var(--u))/1 "Pirata One",serif;color:#f0c890;text-shadow:0 calc(.5*var(--u)) 0 #000;opacity:0;transition:opacity .3s;white-space:nowrap}
+#aimOv .tgh small{display:block;font:calc(4.6*var(--u))/1.2 VT323;color:#a8977a;margin-top:calc(.8*var(--u))}
+#aimOv.open .tgh{opacity:1;transition-delay:.25s}
+#aimOv .tr{display:flex;align-items:center;height:calc(9*var(--u));padding:0;margin:0;border:0;background:none;font:calc(8*var(--u))/1 VT323;color:var(--c);text-align:left;cursor:default;pointer-events:none;text-shadow:0 0 calc(.6*var(--u)) #000,0 0 calc(.6*var(--u)) #000;outline:calc(.4*var(--u)) solid #0000;transition:background-color .15s,outline-color .15s}
+#aimOv .tr .nm{width:calc(60*var(--u));white-space:nowrap;overflow:hidden}
+#aimOv .tr .br{width:calc(26*var(--u));height:calc(2.4*var(--u));background:#000b;box-shadow:0 0 0 calc(.6*var(--u)) #000b}#aimOv .tr .br i{display:block;height:100%}
+#aimOv .tr .sk{width:calc(26*var(--u));text-align:right;color:#a08a70}
+#aimOv .tr .hn{width:calc(12*var(--u));text-align:right;color:#d9c7a3;opacity:0;transition:opacity .3s}
+#aimOv.open .tr .hn{opacity:1}
+#aimOv .tr.gone{opacity:.42}
+#aimOv.open .tr.me{opacity:.55}
+#aimOv.open .tr:not(:disabled){pointer-events:auto;cursor:pointer}
+#aimOv.open .tr:not(:disabled):hover{background:#2a160c}
+#aimOv .tr.on{background:#3a200c;outline-color:var(--c)}
+#aimOv .tr.brc{--c:#ffd25e;margin-top:calc(2.5*var(--u));opacity:0;transition:opacity .3s,background-color .15s,outline-color .15s;outline:calc(.4*var(--u)) dashed #ffd25e66}
+#aimOv.open .tr.brc{opacity:1}#aimOv.open .tr.brc:disabled{opacity:.4}
+#aimOv .tr .bk{width:calc(38*var(--u));text-align:right;color:#d9c7a3}
+.aimln{text-align:center;color:var(--dim);font-size:18px;margin:0 0 8px}.aimln b{font-weight:400}.aimln button{font:17px VT323;background:#120c0a;color:#d9c7a3;border:1px solid #3a2a1c;padding:2px 10px;margin-left:8px;min-height:30px;cursor:pointer}
 .bots b{font:26px VT323;color:#ffd890;font-weight:400;min-width:22px;text-align:center}.bots .ghost{min-width:44px}.bots .note{margin:0}
 .lh{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;text-transform:uppercase}
 .lob{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #3a2a1c;background:#120c0acc;padding:6px 6px 6px 12px;margin-top:6px;text-align:left}
@@ -76,7 +97,15 @@ h2{font:400 clamp(36px,8vw,58px)/1 "IM Fell English SC",serif;color:#ffc847;marg
 pre{font:19px VT323;background:#120c0a;border:1px solid #3a2a1c;padding:8px 10px;text-align:left;white-space:pre-wrap;margin:8px 0 10px}
 .qp{margin-top:10px}
 .qflag{display:block;width:min(240px,46vw);aspect-ratio:4/3;margin:6px auto 8px;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #3a2a1c;box-shadow:0 0 0 3px #0d0807,0 6px 18px #0008}.qflag.sm{width:96px;margin:2px auto 4px}.qflag[hidden]{display:none}
-.tbar{height:8px;background:#1a1210;border:1px solid #3a2a1c}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c0281a,#e0782c 40%,#ffc847);transform-origin:left}
+/* the round timer is a slow match: a twisted cord that burns down from the right, a spitting spark at its end, ash behind it */
+.tbar{height:12px;position:relative;background:#0c0806;border:1px solid #2a1c12;overflow:visible}
+.tbar::before{content:"";position:absolute;left:2px;right:2px;top:4px;height:2px;background:repeating-linear-gradient(90deg,#3b2d24 0 3px,#17100c 3px 6px);opacity:.8}
+.tbar i{position:absolute;left:2px;top:2px;height:6px;width:calc((100% - 4px)*var(--k,0));border-radius:3px;background:repeating-linear-gradient(118deg,#c9a266 0 2px,#8a6638 2px 4px,#ad8650 4px 6px);box-shadow:inset 0 1px 0 #fff3,inset 0 -1px 0 #0007,0 1px 0 #0008}
+.tbar i.lit::before{content:"";position:absolute;right:-1px;top:0;width:12px;height:100%;border-radius:3px;background:linear-gradient(90deg,#0000,#4a1a08 45%,#ff5a14 85%,#ffd070)}
+.tbar i.lit::after{content:"";position:absolute;right:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 14%,#ffd040 26%,#ff7a1a 44%,#ff3a0a00 70%);filter:drop-shadow(0 0 5px #ff8a2a);animation:fz .11s steps(2) infinite alternate}
+.tbar i.low.lit::after{width:24px;height:24px;margin-top:-12px;right:-12px;animation-duration:.07s}
+@keyframes fz{from{transform:scale(.78) rotate(0)}to{transform:scale(1.18) rotate(45deg)}}
+#emo{display:none!important}
 .qmeta{display:flex;justify-content:space-between;color:var(--dim);font-size:18px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
 .qt{font-size:clamp(24px,4.4vw,34px);line-height:1.15;color:#f6e6c0;margin:4px 0 10px;min-height:2.3em}
 .ans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -98,9 +127,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 
 [hidden]{display:none!important}
 .panel{min-height:210px}
-.kick{text-align:center;color:#c9b48a;letter-spacing:3px;text-transform:uppercase;font-size:18px;margin:0 0 4px}
+.kick{text-align:center;color:#86d4c0;letter-spacing:4px;text-transform:uppercase;font-size:24px;margin:2px 0 6px;text-shadow:0 2px 0 #000,0 0 14px #3fb59a40}
 .res em b{font-weight:400;color:#ffb040}
-.catbig{font:400 clamp(38px,8vw,58px)/1 "IM Fell English SC",serif;color:#f0c890;text-align:center;margin:6px 0 2px;text-shadow:0 3px 0 #000}
+.catbig{font:400 clamp(38px,8vw,58px)/1 "IM Fell English SC",serif;color:#ffd25e;text-align:center;margin:6px 0 2px;text-shadow:0 3px 0 #000,0 0 22px #ffae3a55}
 .hint{text-align:center;color:var(--dim);font-size:18px;margin-bottom:10px}
 .conf{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
 .conf button{font:clamp(22px,4vw,32px)/1 VT323;background:#1e110a;color:#f0dcb0;border:2px solid #5a4024;min-height:58px;cursor:pointer;padding:0}
@@ -145,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
  .top{grid-column:1/-1;margin-bottom:4px;align-items:center}h1{font-size:26px}.sub{display:none}.top .icon{min-height:34px;padding:2px 10px;font-size:17px}
  .stage{grid-column:1;width:min(64vw,calc((100vh - 58px)*16/9))}.qp{grid-column:2;margin-top:0;max-height:calc(100vh - 54px);overflow:auto}
  .conf{grid-template-columns:repeat(5,1fr)!important;gap:4px}.conf button{min-height:40px;font-size:24px}
- .qmeta{font-size:15px;margin-top:2px}.catbig{font-size:34px;margin:2px 0}.kick{font-size:15px}.hint{font-size:15px;margin-bottom:6px}
+ .qmeta{font-size:15px;margin-top:2px}.catbig{font-size:34px;margin:2px 0}.kick{font-size:19px;letter-spacing:3px}.hint{font-size:15px;margin-bottom:6px}
  .qt{font-size:22px;min-height:0;margin:2px 0 6px}#rQ{font-size:17px!important}.truth{font-size:22px;margin:0 0 6px}.truth.big{font-size:30px}
  .typ{gap:4px}.typ input{font-size:22px;padding:6px 8px;min-width:0}.typ .btn{min-width:0;padding:4px 12px;min-height:44px}.wager{font-size:15px;margin-top:4px}
  .res{gap:3px}.res div{font-size:17px;padding:4px 8px}.emo{margin-top:6px;justify-content:center}.emo button{min-height:32px}.ov{position:fixed;inset:0;z-index:20;padding:10px 14px}.ov .card{max-width:640px}}
@@ -155,12 +184,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 </style></head><body>
 <div class="wrap">
  <div class="top"><div><h1>Broadside</h1><div class="sub">A trivia duel at cannon range</div></div>
-  <div class="row"><button class="icon" id="menuB" hidden>Menu</button><button class="icon" id="fsB" hidden>Full screen</button><button class="icon" id="help">How to play</button><button class="icon" id="mute">Sound: on</button><button class="icon" id="music">Music: on</button></div></div>
+  <div class="row"><button class="icon" id="menuB" hidden>Menu</button><button class="icon" id="fsB" hidden>Full screen</button><button class="icon" id="help">How to play</button><button class="icon" id="mute">Sound: on</button><button class="icon" id="music">Music: on</button><button class="icon" id="gfx">Graphics: auto</button></div></div>
  <div class="stage">
   <canvas id="c"></canvas>
+  <div id="aimOv" hidden><div class="tgl"><div class="tgh">Pick your target<small>tap a ship · nobody knows until the guns fire</small></div><div id="tgRows"></div></div></div>
   <div class="ov on" id="home"><div class="card">
    <div class="kicker">Broadside<small>ONE ON ONE · BET YOUR POWDER · TYPE TO FIRE</small></div>
-   <div class="btns"><button class="btn" id="bDaily">Daily duel</button><button class="btn" id="bHost">Host a duel</button><button class="btn" id="bJoin">Join a duel</button></div>
+   <div class="btns"><button class="btn" id="bDaily" hidden>Daily duel</button><button class="btn" id="bHost">Host a duel</button><button class="btn" id="bJoin">Join a duel</button></div>
    <div class="row"><button class="ghost" id="bPractice">Practice vs bots</button><span class="cwrap"><button class="ghost" id="bCust">Customize</button><span class="tip" aria-hidden="true">Customize ship before joining a duel!</span></span><button class="ghost" id="bLog">Captain's log</button></div>
    <div class="note" id="net"></div>
   </div></div>
@@ -233,7 +263,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
     <p>Bet your powder from <b style="color:#ffd890;font-weight:400">1 to 10</b> on how sure you are. Each number can be used once per duel, so save your 10 for what you know best.</p>
     <p>Then type your answer. Small misspellings and surnames count. Right: that many cannonballs hit your rival. Wrong: a third of your guns fire and miss, the rest are duds.</p><p>Right answers in a row heat your guns: <b style="color:#ffd890;font-weight:400">×1.1, ×1.2, then ×1.3</b> damage.</p>
     <p>Every hit wrecks a little more: holes, torn sails, fire, falling masts. Sink your rival or out-shoot them over ten rounds. Either way, the loser goes to the bottom.</p>
-    <p><b style="color:#ffd890;font-weight:400">Three to six ships</b> pick a mode in the lobby.</p><p><b style="color:#ffd890;font-weight:400">Kraken:</b> the fleet fights a kraken instead of each other. Every right answer is a cannon hit on the kraken and points for you; a wrong one costs nothing but a lash from an arm. When the rounds are done the kraken destroys every ship but the top scorer, unless the fleet kills it first, and that takes near-perfect play from everyone.</p><p><b style="color:#ffd890;font-weight:400">Free-for-all:</b> before each question, aim in secret at one rival. Nobody knows who aimed where until the guns go off. Volleys land in answer order, so a ship sunk by a faster rival never fires. A ship can lose at most a third of its hull in one round, so nobody sinks before round 4. Last ship afloat wins; after ten rounds, the strongest hull.</p>
+    <p><b style="color:#ffd890;font-weight:400">Three to six ships</b> pick a mode in the lobby.</p><p><b style="color:#ffd890;font-weight:400">Kraken:</b> the fleet fights a kraken instead of each other. Every right answer is a cannon hit on the kraken and points for you; a wrong one costs nothing but a lash from an arm. When the rounds are done the kraken destroys every ship but the top scorer, unless the fleet kills it first, and that takes near-perfect play from everyone.</p><p><b style="color:#ffd890;font-weight:400">Free-for-all:</b> before each question, aim in secret at one rival. Nobody knows who aimed where until the guns go off. Volleys land in answer order, so a ship sunk by a faster rival never fires. Every cannonball has a 1 in 5 chance to miss. Twice a match you can brace instead of aiming: answer right and the balls you wagered for each have a 70% chance to glance off. Last ship afloat wins; after ten rounds, the strongest hull.</p>
    </div>
    <div class="row"><button class="ghost" id="motB">Screen shake: on</button><button class="btn" id="hClose">Aye</button></div>
   </div></div>

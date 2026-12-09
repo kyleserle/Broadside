@@ -1,19 +1,19 @@
 // ---------------- arenas: lighting, sky, sea, weather and scenery. Looks only: nothing here touches the rules.
 // kd: key light (moon/sun) direction · gl: horizon glow direction · w: sea colours · amp: swell · dg: dither channel gains
 const ARENAS=[
- {name:"Blood Dusk",tag:"red sunset, drifting cloud",sky:[[0,"#020104"],[.55,"#0d0509"],[.86,"#3a0f08"],[1,"#8a3a1a"]],stars:1,kd:[-.35,.4,-1],disc:{r:6,c:"#cbb890",g:"rgba(210,190,150,.35)",gr:40},
+ {name:"Blood Dusk",mist:0.25,tag:"red sunset, drifting cloud",sky:[[0,"#020104"],[.55,"#0d0509"],[.86,"#3a0f08"],[1,"#8a3a1a"]],stars:1,kd:[-.35,.4,-1],disc:{r:6,c:"#cbb890",g:"rgba(210,190,150,.35)",gr:40},
   key:[.17,.19,.27],hz:[.62,.2,.09],gl:[.1,.2,-1],amb:[.1,.09,.12],fog:.005,
   w:{skyM:[.05,.02,.028],skyT:[.006,.003,.01],deep:[.008,.014,.021],glint:[.62,.64,.7],cap:1,rip:1},amp:1,
   cloud:{c:[.07,.025,.03],l:[.55,.2,.09],cov:.34,a:.55,sp:1.2},rain:50,bolt:22,dg:[1.3,1.14,1.04],vig:"#5a4040",lamp:1,snd:[500,.2,0]},
- {name:"Moonlit Calm",tag:"still night, full moon",sky:[[0,"#010208"],[.5,"#040a1a"],[.85,"#0c1a32"],[1,"#1a3050"]],stars:2.2,kd:[.25,.42,-1],disc:{r:10,c:"#eef0f4",g:"rgba(170,195,235,.42)",gr:80},
+ {name:"Moonlit Calm",mist:0.35,tag:"still night, full moon",sky:[[0,"#010208"],[.5,"#040a1a"],[.85,"#0c1a32"],[1,"#1a3050"]],stars:2.2,kd:[.25,.42,-1],disc:{r:10,c:"#eef0f4",g:"rgba(170,195,235,.42)",gr:80},
   key:[.3,.37,.52],hz:[.16,.27,.44],gl:[.25,.25,-1],amb:[.06,.08,.13],fog:.0032,fogc:[.05,.085,.14],
   w:{skyM:[.02,.04,.08],skyT:[.003,.006,.014],deep:[.004,.01,.02],glint:[1.2,1.25,1.4],cap:.12,rip:.5},amp:.42,
   cloud:{c:[.03,.045,.08],l:[.4,.46,.6],cov:.2,a:.45,sp:.6},rain:0,bolt:0,dg:[1,1.1,1.32],vig:"#3a4458",lamp:1,snd:[260,.08,0]},
- {name:"Thunderstorm",tag:"rain, lightning, big swell",sky:[[0,"#020305"],[.5,"#06080c"],[.85,"#12171d"],[1,"#262e36"]],stars:0,kd:[.2,.6,-.6],
+ {name:"Thunderstorm",mist:0.7,tag:"rain, lightning, big swell",sky:[[0,"#020305"],[.5,"#06080c"],[.85,"#12171d"],[1,"#262e36"]],stars:0,kd:[.2,.6,-.6],
   key:[.09,.11,.14],hz:[.17,.21,.25],gl:[.3,.15,-1],amb:[.07,.08,.1],fog:.009,fogc:[.07,.085,.1],
   w:{skyM:[.03,.04,.05],skyT:[.01,.012,.016],deep:[.006,.01,.013],glint:[.3,.34,.4],cap:2.4,rip:1.7},amp:1.9,
   cloud:{c:[.025,.03,.04],l:[.17,.19,.23],cov:.92,a:.94,sp:5},rain:340,wind:.45,bolt:6,dg:[1.05,1.12,1.25],vig:"#2c3238",lamp:1,snd:[900,.3,.11]},
- {name:"The Maelstrom",tag:"a whirlpool between the ships",sky:[[0,"#010302"],[.5,"#04100c"],[.85,"#0e221c"],[1,"#22443a"]],stars:0,kd:[-.3,.6,-.6],
+ {name:"The Maelstrom",mist:0.8,tag:"a whirlpool between the ships",sky:[[0,"#010302"],[.5,"#04100c"],[.85,"#0e221c"],[1,"#22443a"]],stars:0,kd:[-.3,.6,-.6],
   key:[.1,.15,.14],hz:[.2,.36,.3],gl:[-.2,.15,-1],amb:[.06,.09,.08],fog:.006,fogc:[.06,.11,.095],
   w:{skyM:[.02,.05,.045],skyT:[.006,.012,.012],deep:[.004,.014,.012],glint:[.4,.55,.5],cap:1.8,rip:1.5},amp:1.25,
   cloud:{c:[.02,.04,.035],l:[.16,.3,.25],cov:.86,a:.92,sp:16},rain:210,wind:.3,bolt:7,dg:[1,1.2,1.12],vig:"#26362f",lamp:1,snd:[380,.34,.08],
@@ -26,15 +26,15 @@ const ARENAS=[
   key:[.95,.78,.55],hz:[.95,.72,.46],gl:[.55,.2,-1],amb:[.33,.35,.42],fog:.0024,fogc:[.62,.64,.66],
   w:{skyM:[.34,.48,.64],skyT:[.18,.32,.58],deep:[.02,.11,.12],glint:[1.8,1.5,1],cap:.5,rip:.9},amp:.7,
   cloud:{c:[.62,.62,.68],l:[1,.93,.8],cov:.3,a:.8,sp:1.5},rain:0,bolt:0,dg:[1,1.02,1.02],vig:"#8c7c6c",lamp:.25,snd:[380,.07,0],scen:"islands"},
- {name:"Fog Bank",tag:"thick mist and lanterns",sky:[[0,"#0d0f11"],[.55,"#1d2124"],[1,"#363c40"]],stars:0,kd:[-.3,.5,-1],disc:{r:8,c:"rgba(205,210,215,.3)",g:"rgba(160,170,180,.16)",gr:60},
-  key:[.12,.13,.15],hz:[.3,.33,.36],gl:[.1,.2,-1],amb:[.12,.13,.15],fog:.019,fogc:[.2,.22,.235],
-  w:{skyM:[.16,.18,.19],skyT:[.1,.11,.12],deep:[.01,.014,.016],glint:[.3,.32,.35],cap:.3,rip:.7},amp:.55,
-  cloud:null,rain:0,bolt:0,dg:[1.08,1.1,1.14],vig:"#383c40",lamp:1.8,snd:[240,.1,0],scen:"fog"},
- {name:"Ice Floes",tag:"icebergs, northern lights",sky:[[0,"#060a18"],[.4,"#16223e"],[.78,"#5a5070"],[.93,"#b88a86"],[1,"#e6b29a"]],stars:.7,aurora:1,kd:[.3,.25,-1],
+ {name:"Phosphor Sea",tag:"moonless night, glowing water",sky:[[0,"#020308"],[.5,"#060b18"],[.84,"#0e1c2c"],[1,"#1a3a44"]],stars:1,kd:[.2,.6,-1],
+  key:[.1,.13,.2],hz:[.1,.24,.28],gl:[.25,.12,-1],amb:[.07,.09,.13],fog:.0035,fogc:[.03,.07,.09],
+  w:{skyM:[.04,.07,.11],skyT:[.015,.025,.05],deep:[.004,.01,.016],glint:[.35,.5,.65],cap:.55,rip:.8,glow:[.08,.62,.55]},amp:.6,
+  cloud:null,rain:0,bolt:0,dg:[.95,1.06,1.12],vig:"#102a30",lamp:1.4,snd:[300,.08,0],scen:"glow"},
+ {name:"Ice Floes",mist:0.5,tag:"icebergs, northern lights",sky:[[0,"#060a18"],[.4,"#16223e"],[.78,"#5a5070"],[.93,"#b88a86"],[1,"#e6b29a"]],stars:.7,aurora:1,kd:[.3,.25,-1],
   key:[.34,.38,.5],hz:[.9,.62,.55],gl:[.3,.1,-1],amb:[.16,.18,.24],fog:.0038,fogc:[.3,.29,.36],
   w:{skyM:[.12,.14,.22],skyT:[.03,.05,.1],deep:[.01,.03,.04],glint:[.9,.8,.85],cap:.35,rip:.7},amp:.55,
   cloud:{c:[.18,.18,.27],l:[.9,.62,.56],cov:.24,a:.5,sp:.8},snow:120,rain:0,bolt:0,dg:[1.02,1.08,1.2],vig:"#465062",lamp:1,snd:[600,.16,0],scen:"ice"},
- {name:"Volcano Isle",tag:"eruptions and falling ash",sky:[[0,"#030101"],[.5,"#110404"],[.84,"#360b04"],[1,"#6c1e08"]],stars:.3,kd:[-.2,.35,-1],
+ {name:"Volcano Isle",mist:0.3,tag:"eruptions and falling ash",sky:[[0,"#030101"],[.5,"#110404"],[.84,"#360b04"],[1,"#6c1e08"]],stars:.3,kd:[-.2,.35,-1],
   key:[.13,.08,.07],hz:[.95,.32,.08],gl:[-.18,.12,-1],amb:[.1,.06,.05],fog:.0028,fogc:[.24,.075,.03],
   w:{skyM:[.08,.025,.015],skyT:[.01,.004,.003],deep:[.01,.006,.005],glint:[1.2,.55,.2],cap:.7,rip:1},amp:.9,
   cloud:{c:[.05,.025,.02],l:[.62,.2,.06],cov:.55,a:.82,sp:1.4},ash:150,rain:0,bolt:0,dg:[1.3,1.1,1],vig:"#5a3020",lamp:1,snd:[200,.22,0],scen:"volcano"}];
@@ -70,7 +70,8 @@ function boltNow(){lflash=.55+Math.random()*.3;const x=30+Math.random()*(LW-60),
  BOLT={t:rt,pts};noise(2.6,.28,160,.3+Math.random()*1.2);noise(.4,.12,900,.05)}
 // ---- weather drawn over the 3D image: rain streaks, snow, falling ash and rising embers
 function drawWeather(){
- if(AR.rain){const n=AR.rain,w=AR.wind||.08;o.fillStyle=`rgba(175,180,190,${n>200?.2:.14})`;for(let i=0;i<n;i++){const sp=230+(i%7)*25,x=((i*53.7+time*sp*w)%LW+LW)%LW,y=(i*97.3+time*sp)%LH;o.fillRect(x,y,.6,n>200?3:2)}}
+ if(AR.rain){const n=AR.rain,w=AR.wind||.08;o.fillStyle=`rgba(175,180,190,${n>200?.17:.12})`;for(let i=0;i<n;i++){const sp=230+(i%7)*25,x=((i*53.7+time*sp*w)%LW+LW)%LW,y=(i*97.3+time*sp)%LH;o.fillRect(x,y,.5,n>200?2.6:1.8)}
+  if(GFX.hi){const nn=Math.round(n/5);o.strokeStyle=`rgba(200,206,215,${n>200?.3:.2})`;o.lineWidth=.7;o.beginPath();for(let i=0;i<nn;i++){const sp=520+(i%5)*60,L=7+(i%4)*2.5,x=((i*131.7+time*sp*w*1.3)%(LW+40)+LW+40)%(LW+40)-20,y=((i*71.9+time*sp)%(LH+30))-15;o.moveTo(x,y);o.lineTo(x-w*L*1.6,y-L)}o.stroke()}}
  if(AR.snow){o.fillStyle="rgba(235,240,250,.6)";for(let i=0;i<AR.snow;i++){const x=((i*53.7+Math.sin(time*.7+i)*8+time*7)%LW+LW)%LW,y=(i*97.3+time*(12+(i%5)*3))%LH,s=i%3?.6:1;o.fillRect(x,y,s,s)}}
  if(AR.ash){o.fillStyle="rgba(120,110,105,.5)";for(let i=0;i<AR.ash;i++){const x=((i*53.7+Math.sin(time*.5+i)*6+time*4)%LW+LW)%LW,y=(i*97.3+time*(8+(i%4)*2.5))%LH;o.fillRect(x,y,.7,.5)}
   for(let i=0;i<24;i++){const x=((i*71.3+Math.sin(time*1.3+i)*10)%LW+LW)%LW,y=LH-((i*37.1+time*(10+i%5*3))%LH),f=.5+.5*Math.sin(time*9+i*3);o.fillStyle=`rgba(255,${130+f*60|0},40,${.35+.4*f})`;o.fillRect(x,y,.7,.7)}}}
@@ -94,7 +95,7 @@ function buildScene(k,seed){const S={bufs:[],draws:[],up:null,sky:null};S.free=(
  if(k==="fleet"){S.fleet=[];const lv=[0,2,1,7,3,9,0,6];for(let i=0;i<8;i++){const a=-2.6+i*.72+(r()-.5)*.3,dist=150+r()*230,[x,z]=at(a,dist),lvl=lv[i],v={alive:[1,1,1,1,1,1],built:0};
    for(let j=0;j<6;j++)if(v.alive[j]&&WS.FALL[j]<=lvl)killSec(v,j);const sails=[];for(let j=0;j<6;j++)if(v.alive[j])sails[j]=up(WS.sails(j,lvl,9+i*7+j));
    S.fleet.push({x,z,yaw:a+(r()<.5?0:Math.PI)+(r()-.5)*.5,band:i%2,lvl,alive:v.alive,sails,line:up(WS.lines(lvl,v.alive,9+i)),sc:1.25+r()*.25,sink:lvl>=9?3.2:lvl*.08,pitch:lvl>=9?-13:0,heel:lvl>=9?18:(r()-.5)*4,next:r()*4,bob:r()*6})}}
- if(k==="fog"){S.bell=6}
+ if(k==="glow"){for(let i=0;i<7;i++){const a=r()*6.283,[x,z]=at(a,170+r()*260);S.draws.push([up(rockMesh(6+r()*10,14+r()*26,Math.floor(r()*1e6))),M.ch(M.T(x,0,z),M.Ry(r()*6.283))])}S.chime=4}
  return S}
 // irregular island: sand rim, jungle slopes, rocky crown; optional palms on the shore
 function islandMesh(Rr,Ht,seed,palms,bare){const r=rng(seed),m=new W3.Mesh(),NA=30,us=[1.14,1,.94,.84,.7,.55,.4,.26,.12,0],ph=[r()*9,r()*9,r()*9,r()*9];
@@ -153,8 +154,8 @@ function sceneUpdate(dt){
    AP.push({p,v:[0,0,0],life:6,max:6,sz:.8+Math.random()*1.4,grow:.5,g:0,k:"foam",sw:1,sd:Math.random()});if(Math.random()<.55){const a2=Math.random()*6.283,r2=1+Math.random()*5,q=[Math.cos(a2)*r2,0,Math.sin(a2)*r2];q[1]=waveH(q[0],q[2],time);AP.push({p:q,v:[0,3+Math.random()*3,0],life:5,max:5,sz:2,grow:2.2,g:-.1,k:"mist",sw:1,sd:Math.random()})}
    if(Math.random()<.5){const a3=Math.random()*6.283,r3=6+Math.random()*8,q=[Math.cos(a3)*r3,0,Math.sin(a3)*r3];q[1]=waveH(q[0],q[2],time)+.3;AP.push({p:q,v:[0,0,0],life:2.2,max:2.2,sz:1.2+Math.random(),grow:1.8,g:0,k:"mist",sw:1,sd:Math.random()})}
    if(rr<16&&Math.random()<.5)AP.push({p:[p[0],waveH(p[0],p[2],time)+.6,p[2]],v:[0,.4,0],life:3.5,max:3.5,sz:2.2,grow:1.4,g:-.05,k:"mist",sw:1,sd:Math.random()})}}
- if(AR.scen==="fog"){if(AP.length<46&&Math.random()<dt*20){const a=Math.random()*6.283,rr=8+Math.random()*110;AP.push({p:[OC[0]+Math.cos(a)*rr,1+Math.random()*5,OC[1]+Math.sin(a)*rr],v:[.5+Math.random()*.4,0,(Math.random()-.5)*.3],life:22,max:22,sz:16+Math.random()*14,grow:.3,g:0,k:"fogw",sd:Math.random()})}
-  S.bell-=dt;if(S.bell<=0){S.bell=8+Math.random()*7;tone(510,2.4,"sine",.028,1,0);tone(1290,1.6,"sine",.01,1,0);tone(510,2.4,"sine",.02,1,.9)}}
+ if(AR.scen==="glow"){if(AP.length<36&&Math.random()<dt*8){const a=Math.random()*6.283,rr=10+Math.random()*90,x=OC[0]+Math.cos(a)*rr,z=OC[1]+Math.sin(a)*rr;AP.push({p:[x,0,z],v:[(Math.random()-.5)*.3,0,(Math.random()-.5)*.3],life:6+Math.random()*5,max:11,sz:.12+Math.random()*.16,grow:0,g:0,k:"mote",sd:Math.random(),ph:Math.random()*6})}
+  S.chime-=dt;if(S.chime<=0){S.chime=9+Math.random()*8;const f=[660,784,880,990][Math.floor(Math.random()*4)];tone(f,2.2,"sine",.012,1,0);tone(f*1.5,1.6,"sine",.006,1,.35)}}
  if(AR.scen==="islands"&&Math.random()<dt*.12){const f=1100+Math.random()*500;for(let k=0;k<2+Math.floor(Math.random()*2);k++)tone(f,.22,"sine",.012,.7,k*.26)}
  if(AR.scen==="ice"&&Math.random()<dt*.07){noise(1.4,.05,260);tone(64,1.2,"sawtooth",.012,1.5)}}
 function sceneParticles(pq){for(const p of AP){if(p.dl&&p.max-p.life<p.dl)continue;const a=c01(p.life/p.max),in_=c01((p.max-p.life)*2);switch(p.k){
@@ -163,9 +164,9 @@ function sceneParticles(pq){for(const p of AP){if(p.dl&&p.max-p.life<p.dl)contin
   case"bomb":pq(p.p,p.sz,0,[1,.45,.12],1,-.9*Math.min(1,a*2));break;
   case"smoke":{let c=p.c;if(p.hot){const v=ARX?ARX.glow||0:0;c=lerp3([.5,.16,.05],c,c01((p.max-p.life)/6-v*.3))}pq(p.p,p.sz,0,c,3+p.sd*.9,a*in_*.6);break}
   case"spray":pq(p.p,p.sz,0,[.6,.62,.6],2,.6*a);break;
-  case"foam":{const y=waveH(p.p[0],p.p[2],time)+.08,b=.3+.25*a;pq([p.p[0],y,p.p[2]],p.sz,1,[b*.9,b,b*.95],3+p.sd*.9,.45*a*in_);break}
+  case"foam":{const y=waveH(p.p[0],p.p[2],time)+.08,b=.3+.25*a,gw=AR.w.glow;gw?pq([p.p[0],y,p.p[2]],p.sz,1,gw,3+p.sd*.9,-.5*a*in_):pq([p.p[0],y,p.p[2]],p.sz,1,[b*.9,b,b*.95],3+p.sd*.9,.45*a*in_);break}
   case"mist":pq(p.p,p.sz,0,[.34,.44,.41],3+p.sd*.9,.26*a*in_);break;
-  case"fogw":{const c=V.sc(AR.fogc,1.25);pq(p.p,p.sz,0,c,3+p.sd*.9,.16*Math.min(a*3,1)*in_);break}}}}
+  case"mote":{const g=AR.w.glow||[.1,.6,.5],fk=.55+.45*Math.sin(time*2.3+p.ph),y=waveH(p.p[0],p.p[2],time)+.15+p.sd*.4;pq([p.p[0],y,p.p[2]],p.sz,0,g,1,-Math.min(1,a*2)*in_*fk*.8);break}}}}
 // the volcano's glow on the sky, behind everything
 function skyGlow(cam,HZ){if(AR.scen!=="volcano"||!ARX)return;const p=project([ARP.x,190,ARP.z]);if(!p)return;const k=.35+.5*ARX.glow+.06*Math.sin(time*3);
  const g=o.createRadialGradient(p[0],p[1],2,p[0],p[1],90);g.addColorStop(0,`rgba(255,120,40,${k*.55})`);g.addColorStop(1,"rgba(0,0,0,0)");o.fillStyle=g;o.fillRect(p[0]-90,p[1]-90,180,180)}
