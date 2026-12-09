@@ -12,7 +12,7 @@ const HX=(z,t)=>B(z)*(1-Math.pow(1-c01(t),KF(z)))*(1-.08*ss(.78,1,t));
 const hx=(z,y)=>{const yk=YK(z),ys=YS(z);return HX(z,(y-yk)/(ys-yk))};
 const P=(z,t,s)=>[s*HX(z,t),YK(z)+(YS(z)-YK(z))*t,z];
 const C={copper:[.52,.30,.17],black:[.075,.07,.065],hullw:[.075,.07,.065],ochre:[.66,.48,.17],red:[.50,.12,.07],inner:[.46,.11,.06],deck:[.52,.40,.27],wood:[.40,.27,.15],dark:[.12,.08,.05],
- iron:[.10,.10,.11],mast:[.46,.34,.20],canvas:[.84,.79,.66],rope:[.09,.07,.05],win:[1,.62,.28],brass:[.72,.54,.22],hammock:[.58,.55,.47],pale:[.85,.8,.7]};
+ iron:[.10,.10,.11],mast:[.46,.34,.20],canvas:[.63,.57,.45],rope:[.09,.07,.05],win:[1,.62,.28],brass:[.72,.54,.22],hammock:[.58,.55,.47],pale:[.85,.8,.7]};if(SP.pal)C.mast=C.mast.map(v=>v*(1-.32*SP.pal));
 const PORTS=[-9.6,-7.48,-5.36,-3.24,-1.12,1,3.12,5.24,7.36,9.48],PY0=4.12,PY1=4.66;
 // ---------- hull (one mesh per band colour)
 function hull(band){const m=new Mesh(),NZ=84,NT=28;
@@ -26,7 +26,7 @@ function hull(band){const m=new Mesh(),NZ=84,NT=28;
    m.quad([a0,DECK,z0],[a1,DECK,z1],[b1,YS(z1),z1],[b0,YS(z0),z0],C.inner);
    if(i%2==0){const z2=ZB+(ZS-ZB)*(i+2)/NZ;m.cyl([s*hx(z0,YS(z0)-.02)*.98,YS(z0)+.05,z0],[s*hx(z2,YS(z2)-.02)*.98,YS(z2)+.05,z2],.11,.11,5,C.black)}}
   for(const[z0,z1]of[[-11.5,-8.6],[-5.8,1.5],[4.2,10.4]]){const n=Math.round((z1-z0)/.5);for(let i=0;i<n;i++){const za=z0+(z1-z0)*i/n,zb=z0+(z1-z0)*(i+1)/n,x=s*(hx((za+zb)/2,YS(za))-.12);
-   m.bx(x,YS(za)+.3,(za+zb)/2,.32,.42,zb-za+.01,i%3==1?[.5,.47,.4]:C.hammock)}}
+   m.bx(x,YS(za)+.3,(za+zb)/2,.32,.42,zb-za+.01,(i%3==1?[.5,.47,.4]:C.hammock).map(v=>v*(1-.5*SP.pal)))}}
   // gun band ports, raised lids (red inside), carronades on slides
   for(const z of PORTS){const xa=s*(hx(z,PY0)+.03),xb=s*(hx(z,PY1)+.03);m.quad([xa,PY0,z-.3],[xa,PY0,z+.3],[xb,PY1,z+.3],[xb,PY1,z-.3],C.black);
    if(!globalThis.SHUT_PORTS)m.at(M.ch(M.T(xb,PY1+.02,z),M.Rz(s*1.2),M.T(0,-.27,0)),()=>{m.box(.06,.54,.62,C.black);m.bx(s*-.035,0,0,.01,.5,.58,C.inner)});
@@ -68,13 +68,13 @@ function spars(i){const s=SEC[i],m=new Mesh(),A=MAST[s.m],r0=[.4,.24,.13][s.k],r
  if(s.k===2){const t=mp(s.m,A.G+.2);m.at(M.T(t[0],t[1]+.12,t[2]),()=>m.sphere(.13,3,C.black))}
  const y=yardY(s.m,s.k),c=mp(s.m,y),len=A.yl[s.k];m.cyl([0,y,c[2]-.38],[-len/2,y,c[2]-.38],.17-.04*s.k,.07,6,C.dark);m.cyl([0,y,c[2]-.38],[len/2,y,c[2]-.38],.17-.04*s.k,.07,6,C.dark);
  if(s.k===0){m.cyl([-len*.45,y+.12,c[2]-.55],[len*.45,y+.12,c[2]-.55],.32,.32,7,C.canvas)}// furled course
- if(s.m===1&&s.k===0){m.cyl(mp(1,A.L-1.6),[0,A.L+1.1,c[2]+8.6],.14,.08,6,C.dark);m.cyl(mp(1,DECK+1.6),[0,DECK+2.0,c[2]+13.4],.18,.11,6,C.dark)}// gaff and boom
+ if(s.m===1&&s.k===0){m.cyl(mp(1,A.L-1.6),[0,A.L+1.1,c[2]+8.6],.14,.08,6,C.dark);m.cyl(mp(1,DECK+3.4),[0,DECK+3.8,c[2]+13.4],.18,.11,6,C.dark)}// gaff and boom
  if(s.m===0&&s.k===0){m.cyl([0,5.3,-13.2],[0,9.0,-22.6],.36,.2,8,C.mast);m.cyl([0,8.2,-20.8],[0,10.4,-28.4],.14,.07,6,C.mast);m.cyl([0,8.6,-21.6],[0,6.4,-21.9],.06,.05,4,C.dark)}// bowsprit, jib-boom, dolphin striker
  return m}
 const SAILS=[];// {sec,type,...}
 for(let m=0;m<2;m++)for(const k of[1,2]){const top=yardY(m,k),bot=yardY(m,k-1),c=mp(m,(top+bot)/2);SAILS.push({sec:SEC.findIndex(s=>s.m===m&&s.k===k),type:"sq",ty:top-.15,by:bot+.2,tw:MAST[m].yl[k]*.92,bw:MAST[m].yl[k-1]*.9,z:c[2]-.45,belly:1.1+.3*k})}
-SAILS.push({sec:1,type:"tri",a:mp(0,20.5),b:[0,10.2,-28],c:[0,6.2,-17.5],belly:.9});SAILS.push({sec:1,type:"tri",a:mp(0,17.2),b:[0,8.7,-22],c:[0,5.9,-15],belly:.7});
-SAILS.push({sec:3,type:"gaff",a:mp(1,MAST[1].L-1.3),b:[0,MAST[1].L+.95,MAST[1].z+.0+8.4],c:[0,DECK+2.15,MAST[1].z+12.8],d:mp(1,DECK+1.9),belly:.9});
+SAILS.push({sec:1,type:"tri",a:mp(0,20.5),b:[0,10.2,-28],c:[0,6.2,-17.5],belly:.9});SAILS.push({sec:1,type:"tri",a:V.add(mp(0,17.2),[-.25,0,0]),b:[-.25,8.7,-22],c:[-.25,5.9,-15],belly:-.7});
+SAILS.push({sec:3,type:"gaff",a:mp(1,MAST[1].L-1.3),b:[0,MAST[1].L+.95,MAST[1].z+.0+8.4],c:[0,DECK+3.95,MAST[1].z+12.8],d:mp(1,DECK+3.6),belly:.9});
 const hash=(a,b,c)=>{let h=a*374761393+b*668265263+c*2147483647;h=(h^(h>>>13))*1274126177;return((h^(h>>>16))>>>0)/4294967296};
 const HOLE=[0,.03,.06,.1,.15,.2,.27,.34,.42,.5];
 function sails(i,lvl,seed){const s=new Mesh(),soot=Math.min(.55,lvl*.06),cv=C.canvas.map(v=>v*(1-soot)),ember=[1,.42,.12];
@@ -82,8 +82,10 @@ function sails(i,lvl,seed){const s=new Mesh(),soot=Math.min(.55,lvl*.06),cv=C.ca
   const pt=S.type==="sq"?(u,v)=>{const w=lerp(S.tw,S.bw,v),b=S.belly*Math.pow(Math.sin(Math.PI*u),.7)*Math.sin(Math.PI*v),fl=lvl>3?(hash(seed,n*31+Math.round(u*nu),Math.round(v*nv))-.5)*.25*lvl*.1:0;return[w*(u-.5),lerp(S.ty,S.by,v)+fl,S.z-b]}
    :S.type==="tri"?(u,v)=>{const p=V.add(S.a,V.add(V.sc(V.sub(S.b,S.a),u*(1-v)),V.sc(V.sub(S.c,S.a),v)));p[0]+=S.belly*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v+.1))*(1-v);return p}
    :(u,v)=>{const top=V.lp(S.a,S.b,u),bot=V.lp(S.d,S.c,u),p=V.lp(top,bot,v);p[0]+=S.belly*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);return p};
-  for(let a=0;a<nu;a++)for(let b=0;b<nv;b++){const h=hash(seed,n*97+a,b);if(h<hole)continue;const nearHole=lvl>=2&&(hash(seed,n*97+a+1,b)<hole||hash(seed,n*97+a,b+1)<hole);
-   const col=burn&&h<hole+burn?ember:nearHole?cv.map(v=>v*.62):cv,k=burn&&h<hole+burn?2:0;s.quad(pt(a/nu,b/nv),pt((a+1)/nu,b/nv),pt((a+1)/nu,(b+1)/nv),pt(a/nu,(b+1)/nv),col,k)}}
+  const NU=Math.round(nu*SP.sub),NV=Math.round(nv*SP.sub),e=.004,nrm=(u,v)=>{if(S.type==="tri")v=Math.min(v,.96);const a=V.sub(pt(Math.min(1,u+e),v),pt(Math.max(0,u-e),v)),b=V.sub(pt(u,Math.min(1,v+e)),pt(u,Math.max(0,v-e)));return V.nz(V.cr(a,b))};
+  for(let a2=0;a2<NU;a2++)for(let b2=0;b2<NV;b2++){const a=Math.floor(a2*nu/NU),b=Math.floor(b2*nv/NV),h=hash(seed,n*97+a,b);if(h<hole)continue;const nearHole=lvl>=2&&(hash(seed,n*97+a+1,b)<hole||hash(seed,n*97+a,b+1)<hole);
+   const col=burn&&h<hole+burn?ember:nearHole?cv.map(v=>v*.62):cv,k=burn&&h<hole+burn?2:6,u0=a2/NU,v0=b2/NV,u1=(a2+1)/NU,v1=(b2+1)/NV,P=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
+   const Q=P.map(([u,v])=>pt(u,v)),N=P.map(([u,v])=>nrm(u,v));s.tri(Q[0],Q[1],Q[2],col,k,N[0],N[1],N[2]);s.tri(Q[0],Q[2],Q[3],col,k,N[0],N[2],N[3])}}
  return s}
 // ---------- rigging: each line belongs to a section, and has a rank at which it is shot through (then it hangs slack)
 const RIG=[];const rl=(a,b,sec)=>RIG.push({a,b,sec});
@@ -103,4 +105,4 @@ function flags(t,kind,pat){pat=pat||flagPat(DEFCZ);const s=new Mesh(),A=MAST[1],
  const pt=mp(1,A.G+.1),pf=(i,j)=>{const z=i/10*5.5,w=.32*(1-i/10);return[Math.sin(z*1.4-t*7)*.3*(z/5.5),pt[1]-j*w,pt[2]+.1+z]};for(let i=0;i<10;i++)s.quad(pf(i,0),pf(i+1,0),pf(i+1,1),pf(i,1),kind?[.55,.05,.04]:[.6,.48,.15]);return s}
 // ---------- fire spots (ship-local), revealed in order as damage grows
 const FIRES=[[0,DECK+.3,-1.9],[1.6,DECK+.4,6.2],[-1.8,DECK+.4,-8.5],[0,DECK+1.4,-4.2],[2.2,YS(4)+.2,4],[-2.4,YS(-3)+.2,-3],[0,DECK+.5,9],[1.9,DECK+.3,-6],[-1.2,DECK+.3,3.5],[0,DECK+.2,-11.5]];
-return{name:"Brig",HX:hx,FLAGSEC:3,hull,spars,sails,lines,flags,SEC,FALL,hx,YS,PORTS,FIRES,WOOD:["hullw","wood","dark"],BAND:[C.ochre,C.red],info:{ZB,ZS,DECK,WL,FLOOR,PY:4.42},stern:[0,YS(ZS)+1.2,ZS+.3],MAST,C}})();
+return{name:"Brig",HX:hx,FLAGSEC:3,hull,spars,sails,SAILS,lines,flags,SEC,FALL,hx,YS,PORTS,FIRES,WOOD:["hullw","wood","dark"],BAND:[C.ochre,C.red],info:{ZB,ZS,DECK,WL,FLOOR,PY:4.42},stern:[0,YS(ZS)+1.2,ZS+.3],MAST,C}})();

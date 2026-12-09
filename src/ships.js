@@ -25,23 +25,42 @@ function rigMasts(MAST){const mp=(m,y)=>[0,y,MAST[m].z+(y-MAST[m].base)*MAST[m].
  SEC.forEach((s,i)=>{s.i=i;s.pivot=mp(s.m,s.y0+(s.k?1.2:0));s.parent=s.k?i-1:-1});return{mp,SEC}}
 // sails: square (sq), triangular (tri: also used for lateens) and gaff, with holes, scorching and burning edges as damage grows
 function sailer(SAILS,canvas,worn=0){return(i,lvl,seed)=>{const s=new Mesh(),soot=Math.min(.55,lvl*.06),cv=canvas.map(v=>v*(1-soot)),ember=[1,.42,.12];
- for(let n=0;n<SAILS.length;n++){const S=SAILS[n];if(S.sec!==i)continue;const nu=S.nu||7,nv=S.nv||6,hole=(HOLE[lvl]||0)+worn,burn=lvl>=7?.1+(lvl-7)*.07:0;
+ for(let n=0;n<SAILS.length;n++){const S=SAILS[n];if(S.sec!==i)continue;const nu=S.nu||7,nv=S.nv||6,hole=HOLE[lvl]||0,burn=lvl>=7?.1+(lvl-7)*.07:0;
   const pt=S.type==="sq"?(u,v)=>{const w=lerp(S.tw,S.bw,v),b=S.belly*Math.pow(Math.sin(Math.PI*u),.7)*Math.sin(Math.PI*v),fl=lvl>3?(hash(seed,n*31+Math.round(u*nu),Math.round(v*nv))-.5)*.25*lvl*.1:0;return[w*(u-.5),lerp(S.ty,S.by,v)+fl,S.z-b]}
    :S.type==="tri"?(u,v)=>{const p=V.add(S.a,V.add(V.sc(V.sub(S.b,S.a),u*(1-v)),V.sc(V.sub(S.c,S.a),v)));p[0]+=S.belly*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v+.1))*(1-v);return p}
    :(u,v)=>{const top=V.lp(S.a,S.b,u),bot=V.lp(S.d,S.c,u),p=V.lp(top,bot,v);p[0]+=S.belly*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);return p};
-  for(let a=0;a<nu;a++)for(let b=0;b<nv;b++){const h=hash(seed,n*97+a,b);if(h<hole)continue;const nearHole=(lvl>=2||worn)&&(hash(seed,n*97+a+1,b)<hole||hash(seed,n*97+a,b+1)<hole);
-   const stripe=S.stripe&&a%2?S.stripe:null,base=stripe?stripe.map(v=>v*(1-soot)):cv,col=burn&&h<hole+burn?ember:nearHole?base.map(v=>v*.62):base,k=burn&&h<hole+burn?2:0;
-   s.quad(pt(a/nu,b/nv),pt((a+1)/nu,b/nv),pt((a+1)/nu,(b+1)/nv),pt(a/nu,(b+1)/nv),col,k)}}
+  const NU=Math.round(nu*SP.sub),NV=Math.round(nv*SP.sub),nrm=sailN(pt,S.type==="tri");
+  // tears: a base cell may hold one, an irregular blot stretched a little along the cloth, its edge roughened by noise.
+  // Battle damage follows the ship's seed; a design's built-in wear (worn) uses a fixed seed so it looks the same every time.
+  const H=[];for(let a=0;a<nu;a++)for(let b=0;b<nv;b++){const h=hash(seed,n*97+a,b),w=worn?hash(7919,n*97+a,b):1,bt=h<hole,sd=bt?seed:7919;if(!bt&&w>=worn)continue;const k=bt?1:.62;
+   H.push([(a+.2+.6*hash(sd,n*7+a,b+50))/nu,(b+.2+.6*hash(sd,n*7+a,b+90))/nv,(.4+.5*hash(sd,a+11,b+n))*k/nu,(.48+.6*hash(sd,a+23,b+n))*k/nv])}
+  const ns=H.length?(seed%997)+n*13:0,fld=(u,v)=>{let m=9;for(const h of H){const du=(u-h[0])/h[2],dv=(v-h[1])/h[3],d=du*du+dv*dv;if(d<m)m=d}return Math.sqrt(m)+(vnz(ns,u*nu*2.6,v*nv*2.6)-.5)*.6+(vnz(ns+5,u*nu*7,v*nv*7)-.5)*.22};
+  for(let a2=0;a2<NU;a2++)for(let b2=0;b2<NV;b2++){const a=Math.floor(a2*nu/NU),stripe=S.stripe&&a%2?S.stripe:null,base=stripe?stripe.map(v=>v*(1-soot)):cv,u0=a2/NU,v0=b2/NV,u1=(a2+1)/NU,v1=(b2+1)/NV;
+   if(!H.length||Math.min(fld(u0,v0),fld(u1,v0),fld(u1,v1),fld(u0,v1),fld((u0+u1)/2,(v0+v1)/2))>1.5){sailQ(s,pt,nrm,u0,v0,u1,v1,base,6);continue}
+   // near a tear: split the cell 3x3 and cut each piece by the tear's edge, keeping corner triangles so the edge comes out jagged
+   const R=3,F=[];for(let x=0;x<=R;x++){F[x]=[];for(let y=0;y<=R;y++)F[x][y]=fld(lerp(u0,u1,x/R),lerp(v0,v1,y/R))}
+   for(let x=0;x<R;x++)for(let y=0;y<R;y++){const C=[[x,y],[x+1,y],[x+1,y+1],[x,y+1]],q=C.map(([i,j])=>F[i][j]),inn=q.map(z=>z<1),cnt=inn.filter(Boolean).length;if(cnt>1)continue;
+    const av=(q[0]+q[1]+q[2]+q[3])/4,hot=burn&&av<1+burn*3,col=hot?ember:av<1.18?base.map(v=>v*.5):av<1.38?base.map(v=>v*.74):base,kk=hot?2:6,UV=C.map(([i,j])=>[lerp(u0,u1,i/R),lerp(v0,v1,j/R)]);
+    if(!cnt){sailQ(s,pt,nrm,UV[0][0],UV[0][1],UV[2][0],UV[2][1],col,kk);continue}
+    const o=inn.indexOf(true),T=[1,2,3].map(d=>UV[(o+d)%4]);s.tri(pt(...T[0]),pt(...T[1]),pt(...T[2]),col,kk,nrm(...T[0]),nrm(...T[1]),nrm(...T[2]))}}}
  return s}}
+// smooth value noise from the hash, for roughening tear edges
+function vnz(sd,x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,F=f*f*(3-2*f),G=g*g*(3-2*g),a=hash(sd,i,j),b=hash(sd,i+1,j),c=hash(sd,i,j+1),d=hash(sd,i+1,j+1);return a+(b-a)*F+(c-a)*G+(a-b-c+d)*F*G}
+// a sail cell as two triangles with normals taken from the sail's own curve, so the cloth shades smoothly
+function sailN(pt,tri){const e=.004;return(u,v)=>{if(tri)v=Math.min(v,.96);const a=V.sub(pt(Math.min(1,u+e),v),pt(Math.max(0,u-e),v)),b=V.sub(pt(u,Math.min(1,v+e)),pt(u,Math.max(0,v-e)));return V.nz(V.cr(a,b))}}
+function sailQ(s,pt,nrm,u0,v0,u1,v1,col,k){const P=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>pt(u,v)),N=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>nrm(u,v));
+ s.tri(P[0],P[1],P[2],col,k,N[0],N[1],N[2]);s.tri(P[0],P[2],P[3],col,k,N[0],N[2],N[3])}
 // rigging: each line belongs to a section and is shot through (left hanging slack) as damage grows
 function liner(RIG,rope){return(lvl,alive,seed)=>{const L=new Lines(),cut=CUT[lvl]||0;
  for(let n=0;n<RIG.length;n++){const l=RIG[n];if(!alive[l.sec])continue;const h=hash(seed,n,7);if(h<cut){const len=Math.hypot(l.b[0]-l.a[0],l.b[1]-l.a[1],l.b[2]-l.a[2]),top=l.a[1]>l.b[1]?l.a:l.b;
    L.seg(top,[top[0]+(h-.5)*1.5,top[1]-len*.45,top[2]+(hash(seed,n,9)-.5)*1.5],rope);continue}L.seg(l.a,l.b,rope)}return L}}
 // shrouds with ratlines from a masthead down to points along the rail on both sides
-function shrouds(rl,F,G,mp,m,yTop,zc,sec,n=5,ext=.35){for(const s of[-1,1]){const top=mp(m,yTop),ch=[];for(let k=0;k<n;k++){const zz=zc-.6+k*.55;ch.push([s*(F.hx(zz,G.YS(zz)-.15)+ext),G.YS(zz)-.05,zz])}
+function shrouds(rl,F,G,mp,m,yTop,zc,sec,n=5,ext=.35,sides=[-1,1]){for(const s of sides){const top=mp(m,yTop),ch=[];for(let k=0;k<n;k++){const zz=zc-.6+k*.55;ch.push([s*(F.hx(zz,G.YS(zz)-.15)+ext),G.YS(zz)-.05,zz])}
   for(const c of ch)rl([s*.35,top[1],top[2]],c,sec);const y0=ch[0][1];
   for(let y=y0+.6;y<top[1]-1.4;y+=.55)for(let k=0;k<n-1;k++){const f=(y-y0)/(top[1]-y0);rl(V.lp(ch[k],[s*.35,top[1],top[2]],f),V.lp(ch[k+1],[s*.35,top[1],top[2]],f),sec)}}}
-return{ss,c01,lerp,hash,form,skin,inner,deck,bulkhead,rail,rigMasts,sailer,liner,shrouds,M,V,Mesh,Lines}})();
+return{ss,c01,lerp,hash,form,skin,inner,deck,bulkhead,rail,rigMasts,sailer,liner,shrouds,sailN,sailQ,M,V,Mesh,Lines}})();
+// the brig (warship.js) shares the same sail builder, so all four designs tear the same way
+WS.sails=SHIPKIT.sailer(WS.SAILS,WS.C.canvas);
 
 // ===== GALLEON: a Spanish war galleon of the 1600s. High forecastle and stepped stern castle, gun ports along the lower hull,
 // a gilded stern with two tiers of lit gallery windows and three lanterns, beakhead with a lion, steep bowsprit with a spritsail,
@@ -49,7 +68,7 @@ return{ss,c01,lerp,hash,form,skin,inner,deck,bulkhead,rail,rigMasts,sailer,liner
 const GAL=(()=>{const K=SHIPKIT,{M,V,Mesh,ss,c01,lerp}=K;
 const ZB=-13,ZS=12.5,ZM=-1,WL=2.5,DECK=4.4,FC=6.7,QD=6.9,PD=8.6,ZF=-9.3,ZQ=2.3,ZP=7.1;
 const C={tar:[.16,.12,.08],wood:[.3,.18,.1],sternw:[.17,.1,.06],dark:[.13,.08,.05],black:[.07,.06,.05],gold:[.8,.6,.22],deck:[.5,.39,.26],inner:[.42,.12,.07],
- mast:[.44,.32,.19],canvas:[.82,.76,.62],rope:[.09,.07,.05],iron:[.1,.1,.11],win:[1,.62,.28],pale:[.82,.76,.62],ochre:[.66,.48,.17],red:[.52,.13,.08]};
+ mast:[.44,.32,.19],canvas:[.62,.56,.44],rope:[.09,.07,.05],iron:[.1,.1,.11],win:[1,.62,.28],pale:[.82,.76,.62],ochre:[.66,.48,.17],red:[.52,.13,.08]};if(SP.pal)C.mast=C.mast.map(v=>v*(1-.32*SP.pal));
 const G={ZB,ZS,TH:.2,TT:.5,
  B:z=>z<ZM?4.3*Math.pow(Math.max(0,1-((z-ZM)/(ZB-ZM))**2),.5):4.3*(1-.33*((z-ZM)/(ZS-ZM))**2),
  YK:z=>(z<-8?1.4*((-8-z)/5)**2:0)+(z>9?.5*((z-9)/3.5)**2:0),
@@ -101,7 +120,7 @@ function hull(band){const m=new Mesh();
 const MAST=[{z:-7,rk:-.02,base:DECK,tops:[16.4,23.0],yl:[13.5,8.6]},{z:-.3,rk:.01,base:DECK,tops:[18.8,26.2,31.0],yl:[15.6,10.2,5.6]},{z:7.4,rk:.03,base:QD,tops:[19.2],yl:[0]}];
 const{mp,SEC}=K.rigMasts(MAST),FALL=[8,5,9,6,3,7];
 const yardY=(m,k)=>{const A=MAST[m],t=A.tops;return k===0?t[0]-1.2:t[k-1]+(t[k]-t[k-1])*(k===1?.66:.56)};
-const LAT={a:[0,20.2,7.4+6.9],b:[0,9.1,7.4-5.4]};// mizzen lateen yard, high aft end and low fore end
+const LAT={a:[.55,20.2,7.4+6.9],b:[.55,9.1,7.4-5.4]};// mizzen lateen yard, high aft end and low fore end
 function spars(i){const s=SEC[i],m=new Mesh(),A=MAST[s.m];if(s.m===2){m.cyl(mp(2,s.y0),mp(2,s.y1),.3,.16,8,C.mast);m.cyl(LAT.b,LAT.a,.14,.07,6,C.dark);
   const t=mp(2,A.tops[0]);m.at(M.T(t[0],t[1]-.6,t[2]),()=>m.lathe([[.55,0],[.7,.55],[0,.55]],10,C.dark));return m}
  const r0=[.44,.26,.14][s.k],r1=[.34,.17,.08][s.k];m.cyl(mp(s.m,s.y0),mp(s.m,s.y1),r0,r1,9,C.mast);
@@ -116,7 +135,7 @@ const SAILS=[];
 for(const[m,k]of[[0,0],[0,1],[1,0],[1,1],[1,2]]){const top=yardY(m,k),bot=k?yardY(m,k-1)+.3:(m?7.6:8.4),c=mp(m,(top+bot)/2),yl=MAST[m].yl;
  SAILS.push({sec:SEC.findIndex(s=>s.m===m&&s.k===k),type:"sq",ty:top-.15,by:bot,tw:yl[k]*.92,bw:(k?yl[k-1]:yl[k])*(k?.88:.98),z:c[2]-.5,belly:1.2+.25*k})}
 SAILS.push({sec:0,type:"sq",ty:10.15,by:7.3,tw:6.4,bw:5.9,z:-19.5,belly:.8,nu:5,nv:4});// spritsail under the bowsprit
-SAILS.push({sec:5,type:"tri",a:LAT.a,b:LAT.b,c:[0,QD+1.6,12.2],belly:1.4});
+SAILS.push({sec:5,type:"tri",a:V.add(LAT.a,[.05,0,0]),b:V.add(LAT.b,[.05,0,0]),c:[.5,QD+1.6,12.2],belly:1.4});
 // rigging
 const RIG=[],rl=(a,b,sec)=>RIG.push({a,b,sec});
 for(let m=0;m<2;m++){const A=MAST[m],s0=SEC.findIndex(s=>s.m===m&&s.k===0),s1=s0+1;K.shrouds(rl,F,G,mp,m,A.tops[0]-.6,A.z-.6,s0);
@@ -139,7 +158,7 @@ return{name:"Galleon",HX:hx,hx,YS,FLAGSEC:2,hull,spars,sails:K.sailer(SAILS,C.ca
 const XEB=(()=>{const K=SHIPKIT,{M,V,Mesh,ss,c01,lerp}=K;
 const ZB=-12.5,ZS=11,ZM=-1,WL=2.2,DECK=3.6,PY=4.15;
 const C={tar:[.15,.11,.08],wood:[.33,.2,.11],dark:[.13,.08,.05],black:[.07,.06,.05],gold:[.78,.6,.24],deck:[.52,.41,.27],inner:[.4,.16,.09],
- mast:[.46,.33,.2],canvas:[.86,.8,.66],rope:[.09,.07,.05],iron:[.1,.1,.11],win:[1,.62,.28],ochre:[.66,.48,.17],red:[.5,.12,.07]};
+ mast:[.46,.33,.2],canvas:[.64,.58,.45],rope:[.09,.07,.05],iron:[.1,.1,.11],win:[1,.62,.28],ochre:[.66,.48,.17],red:[.5,.12,.07]};if(SP.pal)C.mast=C.mast.map(v=>v*(1-.32*SP.pal));
 const G={ZB,ZS,TH:.08,TT:.6,
  B:z=>z<ZM?3.5*Math.pow(Math.max(0,1-((z-ZM)/(ZB-ZM))**2),.6):3.5*(1-.45*((z-ZM)/(ZS-ZM))**2),
  YK:z=>(z<-8?1.6*((-8-z)/4.5)**2:0)+(z>7?.9*((z-7)/4)**2:0),
@@ -185,21 +204,20 @@ function hull(band){const m=new Mesh();
 // ---- masts: three lateen masts raked forward, each with a pole topmast (two sections apiece)
 const MAST=[{z:-8.6,rk:-.12,base:DECK,tops:[13.6,18.6]},{z:-.8,rk:-.05,base:DECK,tops:[15.6,21.2]},{z:7.0,rk:-.01,base:DECK,tops:[11.8,15.8]}];
 const{mp,SEC}=K.rigMasts(MAST),FALL=[8,4,9,5,7,3];
-const LY=[[13.0,.70,9.6,9.4],[15.0,.70,9.8,12.2],[11.2,.70,6.6,8.8]].map(([y,a,fl,al],m)=>{const P=mp(m,y),d=[0,Math.sin(a),Math.cos(a)],x=.42;
+const LY=[[13.0,.70,9.6,9.4],[15.0,.70,9.8,12.2],[11.2,.70,6.6,8.8]].map(([y,a,fl,al],m)=>{const P=mp(m,y),d=[0,Math.sin(a),Math.cos(a)],x=m===1?-.5:.5;
  return{P:[x,P[1],P[2]],lo:[x,P[1]-d[1]*fl,P[2]-d[2]*fl],hi:[x,P[1]+d[1]*al,P[2]+d[2]*al]}});
 function spars(i){const s=SEC[i],m=new Mesh(),k=s.k;m.cyl(mp(s.m,s.y0),mp(s.m,s.y1),k?.17:.34,k?.07:.2,8,C.mast);
  if(k===0){const L=LY[s.m];m.cyl(L.lo,L.P,.08,.17,6,C.dark);m.cyl(L.P,L.hi,.17,.06,6,C.dark);const t=mp(s.m,MAST[s.m].tops[0]);m.at(M.T(t[0],t[1]-.3,t[2]),()=>m.box(.7,.5,.7,C.dark))}
- else{const t=mp(s.m,s.y1);m.at(M.T(t[0],t[1]+.08,t[2]),()=>m.sphere(.12,3,C.gold));if(s.m<2){const y=s.y1-1.1,c=mp(s.m,y);m.cyl([-3.2,y,c[2]-.3],[3.2,y,c[2]-.3],.09,.05,6,C.dark)}}
+ else{const t=mp(s.m,s.y1);m.at(M.T(t[0],t[1]+.08,t[2]),()=>m.sphere(.12,3,C.gold));}
  return m}
 const SAILS=[];
-for(let m=0;m<3;m++){const L=LY[m],clew=[.3,DECK+1.3,[-3.6,6.3,13.2][m]];SAILS.push({sec:SEC.findIndex(s=>s.m===m&&s.k===0),type:"tri",a:L.hi,b:L.lo,c:clew,belly:1.6-.3*(m===2),nu:7,nv:6})}
-for(let m=0;m<2;m++){const A=MAST[m],y=A.tops[1]-1.1,c=mp(m,y),b=mp(m,A.tops[0]+.4);SAILS.push({sec:SEC.findIndex(s=>s.m===m&&s.k===1),type:"sq",ty:y-.1,by:b[1],tw:6,bw:6.6,z:c[2]-.45,belly:.8,nu:5,nv:4})}
+for(let m=0;m<3;m++){const L=LY[m],sg=m===1?-1:1,clew=[.45*sg,DECK+1.3,[-3.6,6.3,13.2][m]];SAILS.push({sec:SEC.findIndex(s=>s.m===m&&s.k===0),type:"tri",a:L.hi,b:L.lo,c:clew,belly:(1.6-.3*(m===2))*sg,nu:7,nv:6})}
 {const L=LY[2];SAILS.push({sec:5,type:"tri",a:mp(2,15.3),b:[.2,L.P[1]+.4,mp(2,L.P[1]+.4)[2]],c:L.hi,belly:.7,nu:5,nv:4})}
 const RIG=[],rl=(a,b,sec)=>RIG.push({a,b,sec});
-for(let m=0;m<3;m++){const A=MAST[m],s0=SEC.findIndex(s=>s.m===m&&s.k===0),L=LY[m];K.shrouds(rl,F,G,mp,m,A.tops[0]-.5,mp(m,DECK)[2]+.4,s0,3,.15);
- rl(L.lo,[0,m?DECK+.4:4.4,m?L.lo[2]+.6:ZB-4.9],s0);rl(L.hi,[.3,DECK+1.3,[-3.6,6.3,13.2][m]],s0);rl(mp(m,A.tops[0]-.2),L.P,s0);rl([.3,DECK+1.3,[-3.6,6.3,13.2][m]],[hx(mp(m,DECK)[2]+5,YS(mp(m,DECK)[2]+5))-.1,YS(mp(m,DECK)[2]+5),mp(m,DECK)[2]+5],s0);
- const s1=s0+1,tt=mp(m,A.tops[1]-.3);for(const sd of[-1,1])rl([sd*.15,tt[1],tt[2]],[sd*.45,A.tops[0]-.1,mp(m,A.tops[0])[2]],s1);if(m<2)rl(tt,[0,4.4,ZB-4.9],s1);else rl(tt,[0,PYP+.6,PZ-.2],s1)}
-rl(mp(1,15),mp(0,DECK+1),2);rl(mp(2,11.4),mp(1,DECK+1),4);
+for(let m=0;m<3;m++){const A=MAST[m],s0=SEC.findIndex(s=>s.m===m&&s.k===0),L=LY[m];K.shrouds(rl,F,G,mp,m,A.tops[0]-.5,mp(m,DECK)[2]+.4,s0,3,.15,[-1]);
+ const sg=m===1?-1:1;rl(L.lo,[0,m?DECK+.4:4.4,m?L.lo[2]+.6:ZB-4.9],s0);rl(L.hi,[.45*sg,DECK+1.3,[-3.6,6.3,13.2][m]],s0);rl(mp(m,A.tops[0]-.2),L.P,s0);rl([.45*sg,DECK+1.3,[-3.6,6.3,13.2][m]],[hx(mp(m,DECK)[2]+5,YS(mp(m,DECK)[2]+5))-.1,YS(mp(m,DECK)[2]+5),mp(m,DECK)[2]+5],s0);
+ const s1=s0+1,tt=mp(m,A.tops[1]-.3);for(const sd of[-1,1])rl([-.15,tt[1],tt[2]],[-.45,A.tops[0]-.1,mp(m,A.tops[0])[2]+sd*.25],s1);if(m<2)rl(V.add(tt,[-.2,0,0]),[-.25,4.4,ZB-4.9],s1);else rl(V.add(tt,[-.2,0,0]),[-.3,PYP+.6,PZ-.2],s1)}
+rl(V.add(mp(1,15),[-.3,0,0]),V.add(mp(0,DECK+1),[-.4,0,0]),2);rl(V.add(mp(2,11.4),[.3,0,0]),V.add(mp(1,DECK+1),[.4,0,0]),4);
 // flag on the stern staff: a swallow-tailed ensign, black with a bone bar or red with a gold one
 function flags(t,kind,pat){pat=pat||flagPat(DEFCZ);const s=new Mesh(),st=[0,PYP+5.4,PZ+.1],nx=16,ny=10,F2=(i,j)=>{const z=i/nx*3.4,y=j/ny*2.1;return[Math.sin(z*2.2-t*5.8)*.28*(z/3.4+.12),st[1]-.15-y,st[2]+.1+z]};
  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const u=(i+.5)/nx,v=(j+.5)/ny;if(u>.8&&Math.abs(v-.5)<(u-.8)*1.8)continue;s.quad(F2(i,j),F2(i+1,j),F2(i+1,j+1),F2(i,j+1),pat(i,j))}
@@ -272,8 +290,8 @@ const SAILS=[];
 for(const[m,k]of[[0,0],[0,1],[1,0],[1,1],[2,1]]){const top=yardY(m,k),bot=k?yardY(m,0)+.3:DECK+3.2,c=mp(m,(top+bot)/2),yl=MAST[m].yl;
  SAILS.push({sec:SEC.findIndex(s=>s.m===m&&s.k===k),type:"sq",ty:top-.15,by:bot,tw:yl[k]*.92,bw:(k&&yl[0]?yl[0]:yl[k])*(k?.88:.98),z:c[2]-.5,belly:1.1+.2*k})}
 SAILS.push({sec:4,type:"gaff",a:V.add(GF.a,[0,0,.3]),b:GF.b,c:V.add(BOOM.c,[0,.2,0]),d:V.add(BOOM.d,[0,.2,.3]),belly:.9});
-SAILS.push({sec:1,type:"tri",a:mp(0,21.6),b:[0,11.6,-24.8],c:[0,7.4,-14.6],belly:.9});
-SAILS.push({sec:0,type:"tri",a:mp(0,14.6),b:[0,9.9,-20.6],c:[0,6.6,-12.6],belly:.8});
+SAILS.push({sec:1,type:"tri",a:V.add(mp(0,21.6),[.2,0,0]),b:[.2,11.6,-24.8],c:[.2,7.4,-14.6],belly:.9});
+SAILS.push({sec:0,type:"tri",a:V.add(mp(0,14.6),[-.3,0,0]),b:[-.3,9.9,-20.6],c:[-.3,6.6,-12.6],belly:-.8});
 const RIG=[],rl=(a,b,sec)=>RIG.push({a,b,sec});
 for(let m=0;m<3;m++){const A=MAST[m],s0=SEC.findIndex(s=>s.m===m&&s.k===0),s1=s0+1;K.shrouds(rl,F,G,mp,m,A.tops[0]-.6,A.z-.4,s0);
  for(const sd of[-1,1]){const tt=mp(m,A.tops[1]-.3);for(let q=0;q<3;q++)rl([sd*.18,tt[1],tt[2]],[sd*1.0,A.tops[0]-.4,mp(m,A.tops[0])[2]+q*.5-.3],s1)}

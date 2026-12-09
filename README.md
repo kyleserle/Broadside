@@ -6,7 +6,7 @@ A trivia duel at cannon range. Two ships circle each other; every right answer f
 
 `index.html` is the whole game, built and ready. Practice against bots works anywhere with no setup. (The Daily duel is switched off for now; its button is hidden in `src/part_head.html`.)
 
-The **Graphics** button picks High, Low or auto (Low on phones). High adds wakes, sail cloth, smoke banks, shadows and layered weather.
+The **Graphics** button picks High, Low or auto (Low on phones). High adds wakes, sail cloth, smoke banks, shadows and layered weather. Each arena also stages its own moment every so often, such as crows at Blood Dusk, a lightning strike in the storm or lava from the volcano.
 
 Duels with friends need a live relay between the players' browsers. Nothing is stored: it only carries moves and who is in which lobby.
 

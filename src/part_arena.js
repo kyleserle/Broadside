@@ -1,11 +1,11 @@
 // ---------------- arenas: lighting, sky, sea, weather and scenery. Looks only: nothing here touches the rules.
 // kd: key light (moon/sun) direction · gl: horizon glow direction · w: sea colours · amp: swell · dg: dither channel gains
 const ARENAS=[
- {name:"Blood Dusk",mist:0.25,tag:"red sunset, drifting cloud",sky:[[0,"#020104"],[.55,"#0d0509"],[.86,"#3a0f08"],[1,"#8a3a1a"]],stars:1,kd:[-.35,.4,-1],disc:{r:6,c:"#cbb890",g:"rgba(210,190,150,.35)",gr:40},
+ {name:"Blood Dusk",rays:[.9,.45,.28],milky:.25,mist:0.25,tag:"red sunset, drifting cloud",sky:[[0,"#020104"],[.55,"#0d0509"],[.86,"#3a0f08"],[1,"#8a3a1a"]],stars:1,kd:[-.35,.4,-1],disc:{r:6,c:"#cbb890",g:"rgba(210,190,150,.35)",gr:40},
   key:[.17,.19,.27],hz:[.62,.2,.09],gl:[.1,.2,-1],amb:[.1,.09,.12],fog:.005,
   w:{skyM:[.05,.02,.028],skyT:[.006,.003,.01],deep:[.008,.014,.021],glint:[.62,.64,.7],cap:1,rip:1},amp:1,
   cloud:{c:[.07,.025,.03],l:[.55,.2,.09],cov:.34,a:.55,sp:1.2},rain:50,bolt:22,dg:[1.3,1.14,1.04],vig:"#5a4040",lamp:1,snd:[500,.2,0]},
- {name:"Moonlit Calm",mist:0.35,tag:"still night, full moon",sky:[[0,"#010208"],[.5,"#040a1a"],[.85,"#0c1a32"],[1,"#1a3050"]],stars:2.2,kd:[.25,.42,-1],disc:{r:10,c:"#eef0f4",g:"rgba(170,195,235,.42)",gr:80},
+ {name:"Moonlit Calm",rays:[.45,.55,.75],milky:.35,mist:0.35,tag:"still night, full moon",sky:[[0,"#010208"],[.5,"#040a1a"],[.85,"#0c1a32"],[1,"#1a3050"]],stars:2.2,kd:[.25,.42,-1],disc:{r:10,c:"#eef0f4",g:"rgba(170,195,235,.42)",gr:80},
   key:[.3,.37,.52],hz:[.16,.27,.44],gl:[.25,.25,-1],amb:[.06,.08,.13],fog:.0032,fogc:[.05,.085,.14],
   w:{skyM:[.02,.04,.08],skyT:[.003,.006,.014],deep:[.004,.01,.02],glint:[1.2,1.25,1.4],cap:.12,rip:.5},amp:.42,
   cloud:{c:[.03,.045,.08],l:[.4,.46,.6],cov:.2,a:.45,sp:.6},rain:0,bolt:0,dg:[1,1.1,1.32],vig:"#3a4458",lamp:1,snd:[260,.08,0]},
@@ -18,19 +18,19 @@ const ARENAS=[
   w:{skyM:[.02,.05,.045],skyT:[.006,.012,.012],deep:[.004,.014,.012],glint:[.4,.55,.5],cap:1.8,rip:1.5},amp:1.25,
   cloud:{c:[.02,.04,.035],l:[.16,.3,.25],cov:.86,a:.92,sp:16},rain:210,wind:.3,bolt:7,dg:[1,1.2,1.12],vig:"#26362f",lamp:1,snd:[380,.34,.08],
   vortex:[0,0,24,8],spin:3.2,noIntro:1,scen:"whirl"},
- {name:"Fleet Action",tag:"a great battle all around",sky:[[0,"#17130f"],[.5,"#2b231c"],[.85,"#584331"],[1,"#8c6a48"]],stars:0,kd:[-.25,.2,-1],disc:{r:12,c:"#f0cf98",g:"rgba(240,190,120,.35)",gr:64},
+ {name:"Fleet Action",rays:[1,.7,.4],tag:"a great battle all around",sky:[[0,"#17130f"],[.5,"#2b231c"],[.85,"#584331"],[1,"#8c6a48"]],stars:0,kd:[-.25,.2,-1],disc:{r:12,c:"#f0cf98",g:"rgba(240,190,120,.35)",gr:64},
   key:[.5,.4,.28],hz:[.72,.5,.3],gl:[-.25,.15,-1],amb:[.2,.18,.16],fog:.0062,fogc:[.3,.24,.18],
   w:{skyM:[.2,.16,.12],skyT:[.09,.08,.07],deep:[.02,.028,.03],glint:[1.2,.95,.6],cap:.8,rip:1},amp:1,
   cloud:{c:[.12,.1,.09],l:[.62,.46,.3],cov:.6,a:.75,sp:1},rain:0,bolt:0,dg:[1.15,1.1,1],vig:"#4a4036",lamp:.45,snd:[420,.14,0],scen:"fleet"},
- {name:"Island Cove",tag:"golden afternoon, palm islands",sky:[[0,"#2f5f9e"],[.45,"#5f92c4"],[.8,"#d9b98a"],[1,"#f3d29a"]],stars:0,kd:[.55,.3,-1],disc:{r:11,c:"#fff6da",g:"rgba(255,230,170,.5)",gr:95},
+ {name:"Island Cove",rays:[1,.86,.6],tag:"golden afternoon, palm islands",sky:[[0,"#2f5f9e"],[.45,"#5f92c4"],[.8,"#d9b98a"],[1,"#f3d29a"]],stars:0,kd:[.55,.3,-1],disc:{r:11,c:"#fff6da",g:"rgba(255,230,170,.5)",gr:95},
   key:[.95,.78,.55],hz:[.95,.72,.46],gl:[.55,.2,-1],amb:[.33,.35,.42],fog:.0024,fogc:[.62,.64,.66],
   w:{skyM:[.34,.48,.64],skyT:[.18,.32,.58],deep:[.02,.11,.12],glint:[1.8,1.5,1],cap:.5,rip:.9},amp:.7,
   cloud:{c:[.62,.62,.68],l:[1,.93,.8],cov:.3,a:.8,sp:1.5},rain:0,bolt:0,dg:[1,1.02,1.02],vig:"#8c7c6c",lamp:.25,snd:[380,.07,0],scen:"islands"},
- {name:"Phosphor Sea",tag:"moonless night, glowing water",sky:[[0,"#020308"],[.5,"#060b18"],[.84,"#0e1c2c"],[1,"#1a3a44"]],stars:1,kd:[.2,.6,-1],
+ {name:"Phosphor Sea",milky:.9,tag:"moonless night, glowing water",sky:[[0,"#020308"],[.5,"#060b18"],[.84,"#0e1c2c"],[1,"#1a3a44"]],stars:1,kd:[.2,.6,-1],
   key:[.1,.13,.2],hz:[.1,.24,.28],gl:[.25,.12,-1],amb:[.07,.09,.13],fog:.0035,fogc:[.03,.07,.09],
   w:{skyM:[.04,.07,.11],skyT:[.015,.025,.05],deep:[.004,.01,.016],glint:[.35,.5,.65],cap:.55,rip:.8,glow:[.08,.62,.55]},amp:.6,
   cloud:null,rain:0,bolt:0,dg:[.95,1.06,1.12],vig:"#102a30",lamp:1.4,snd:[300,.08,0],scen:"glow"},
- {name:"Ice Floes",mist:0.5,tag:"icebergs, northern lights",sky:[[0,"#060a18"],[.4,"#16223e"],[.78,"#5a5070"],[.93,"#b88a86"],[1,"#e6b29a"]],stars:.7,aurora:1,kd:[.3,.25,-1],
+ {name:"Ice Floes",milky:.3,mist:0.5,tag:"icebergs, northern lights",sky:[[0,"#060a18"],[.4,"#16223e"],[.78,"#5a5070"],[.93,"#b88a86"],[1,"#e6b29a"]],stars:.7,aurora:1,kd:[.3,.25,-1],
   key:[.34,.38,.5],hz:[.9,.62,.55],gl:[.3,.1,-1],amb:[.16,.18,.24],fog:.0038,fogc:[.3,.29,.36],
   w:{skyM:[.12,.14,.22],skyT:[.03,.05,.1],deep:[.01,.03,.04],glint:[.9,.8,.85],cap:.35,rip:.7},amp:.55,
   cloud:{c:[.18,.18,.27],l:[.9,.62,.56],cov:.24,a:.5,sp:.8},snow:120,rain:0,bolt:0,dg:[1.02,1.08,1.2],vig:"#465062",lamp:1,snd:[600,.16,0],scen:"ice"},
@@ -42,27 +42,53 @@ for(const a of ARENAS){a.kd=V.nz(a.kd);a.fogc=a.fogc||V.sc(a.hz,.42);const g=Mat
 let AR=ARENAS[0],ARI=0,ARX=null,ARC=null,AREA_E=null,lflash=0,BOLT=null;const AP=[];
 const dayArena=()=>Math.floor(rng(DAY*31+5)()*ARENAS.length);
 function setArena(i){i=((i|0)%ARENAS.length+ARENAS.length)%ARENAS.length;if(ARX&&ARI===i)return;ARI=i;AR=ARENAS[i];
- if(ARX&&ARX.free)ARX.free();AP.length=0;BOLT=null;lflash=0;SEA.amp=AR.amp;SEA.vx=AR.vortex?[...AR.vortex]:[0,0,0,6];
- AR.ctex=AR.ctex||(AR.cloud?cloudTex(AR.cloud,i*97+11):null);ARX=RD?buildScene(AR.scen,i):null;setAmb()}
-// ---- sky: a wrap-around cloud band, aurora curtains and lightning, all drawn in 2D behind the 3D scene
-function cloudTex(cl,seed){const W=1024,Hh=110,cv=document.createElement("canvas");cv.width=W;cv.height=Hh;const c=cv.getContext("2d"),im=c.createImageData(W,Hh),d=im.data,r=rng(seed);
- const oct=[[8,3,.5],[16,6,.25],[32,12,.15],[64,24,.1]].map(([px,py,a])=>({px,py,a,g:Array.from({length:px*(py+1)},()=>r())}));
- const vn=(o,x,y)=>{const X=x*o.px,Y=y*o.py,i=Math.floor(X),j=Math.floor(Y),fx=X-i,fy=Y-j,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy),G=(a,b)=>o.g[((b%(o.py+1))*o.px)+((a%o.px)+o.px)%o.px];
+ if(ARX&&ARX.free)ARX.free();AP.length=0;BOLT=null;lflash=0;sigReset();SEA.amp=AR.amp;SEA.vx=AR.vortex?[...AR.vortex]:[0,0,0,6];
+ AR.ctex=AR.ctex||(AR.cloud?cloudTex(AR.cloud,i*97+11):null);if(AR.milky&&!AR.mtex)AR.mtex=milkyTex(i*31+5);ARX=RD?buildScene(AR.scen,i):null;setAmb()}
+// ---- sky: layered clouds (a towering bank along the horizon with sunlit edges, a thin high layer), a milky way on starry nights,
+// aurora curtains and lightning, all drawn in 2D behind the 3D scene. The textures wrap round the full horizon.
+function noiseTex(W,H,seed,oct,px){const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),im=c.createImageData(W,H),d=im.data,r=rng(seed);
+ const O=oct.map(([px,py,a])=>({px,py,a,g:Array.from({length:px*(py+2)},()=>r())}));
+ const vn=(o,x,y)=>{const X=x*o.px,Y=y*o.py,i=Math.floor(X),j=Math.floor(Y),fx=X-i,fy=Y-j,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy),G=(a,b)=>o.g[(((b%(o.py+2))+o.py+2)%(o.py+2))*o.px+((a%o.px)+o.px)%o.px];
   return lerp(lerp(G(i,j),G(i+1,j),sx),lerp(G(i,j+1),G(i+1,j+1),sx),sy)};
- for(let y=0;y<Hh;y++){const v=y/Hh;for(let x=0;x<W;x++){let n=0;for(const o of oct)n+=vn(o,x/W,v)*o.a;n=c01((n-.5)*1.5+.5);
-  const thr=.78-cl.cov*.55,a=c01((n-thr)/.16)*cl.a*c01(v*5)*(1-c01((v-.92)/.08)*.4),lit=c01(.15+Math.pow(v,1.6)*.55+(n-thr-.12)*1.6*(1-v*.5)),i=(y*W+x)*4;
-  d[i]=255*lerp(cl.c[0],cl.l[0],lit);d[i+1]=255*lerp(cl.c[1],cl.l[1],lit);d[i+2]=255*lerp(cl.c[2],cl.l[2],lit);d[i+3]=255*a}}
- c.putImageData(im,0,0);return cv}
+ const fb=(x,y)=>{let n=0;for(const o of O)n+=vn(o,x,y)*o.a;return n};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=px(fb,x/W,y/H),i=(y*W+x)*4;d[i]=q[0]*255;d[i+1]=q[1]*255;d[i+2]=q[2]*255;d[i+3]=q[3]*255}c.putImageData(im,0,0);return cv}
+// the horizon bank: billows squashed toward the horizon, lit on their tops, dark in their bellies; and a second texture of just the bright rims
+function cloudTex(cl,seed){const thr=.78-cl.cov*.55,rim=[],W=2048,H=200;
+ const body=noiseTex(W,H,seed,[[6,3,.42],[12,6,.25],[24,12,.15],[48,22,.1],[96,40,.08]].map(([x,y,w])=>[x,Math.round(y*(1+cl.cov*1.3)),w]),(fb,u,v)=>{const yy=v+.8*v*v*v,n=c01((fb(u,yy)-.5)*1.6+.5),nu=c01((fb(u,yy-.035)-.5)*1.6+.5);
+  const a=c01((n-thr)/.13)*cl.a*c01(v*6)*(1-c01((v-.94)/.06)*.35),th=c01((n-thr)/.35),lit=c01(.18+Math.pow(v,1.5)*.4+(n-nu)*5.5),dk=1-.3*th*(1-lit);
+  rim.push(c01((n-nu)*9)*a);return[lerp(cl.c[0],cl.l[0],lit)*dk,lerp(cl.c[1],cl.l[1],lit)*dk,lerp(cl.c[2],cl.l[2],lit)*dk,a]});
+ let k=0;const rimT=noiseTex(W,H,seed,[[1,1,0]],()=>{const a=rim[k++];return[Math.min(1,cl.l[0]*1.3+.12),Math.min(1,cl.l[1]*1.3+.1),Math.min(1,cl.l[2]*1.25+.08),a]});
+ // a thin high layer: long streaks for fair skies, ragged scud when it is overcast
+ const hi=noiseTex(1024,96,seed+7,[[3,8,.5],[7,16,.25],[14,34,.15],[28,60,.1]].map(([x,y,w])=>[Math.round(x*(1+cl.cov*2.5)),y,w]),(fb,u,v)=>{const n=fb(u,v),a=c01((n-(.62-cl.cov*.25))/.18)*c01(v*4)*c01((1-v)*4),lit=.55+.45*v;
+  return[lerp(cl.c[0],cl.l[0],lit),lerp(cl.c[1],cl.l[1],lit),lerp(cl.c[2],cl.l[2],lit),a]});
+ return{body,rimT,hi}}
+function milkyTex(seed){const r=rng(seed);return noiseTex(1024,140,seed,[[5,4,.5],[11,8,.3],[23,16,.2]],(fb,u,v)=>{const g=Math.exp(-Math.pow((v-.5)/.2,2)),n=fb(u,v),dust=c01((n-.42)*2.2);
+  const st=r()<.012+g*.05?.5+r()*.5:0;return[.6+st*.4,.64+st*.36,.78+st*.2,Math.min(1,g*dust*.32+st*(.3+g*.6))]})}
+// one wrapped band across the screen: x0 is where the texture starts, Wd its full width on screen
+let RIMC=null;const scrC=()=>{if(!RIMC){RIMC=document.createElement("canvas");RIMC.width=RW;RIMC.height=RH}const c=RIMC.getContext("2d");c.setTransform(RS,0,0,RS,0,0);c.globalCompositeOperation="source-over";c.clearRect(0,0,LW,LH);return c};
+function band(tex,x0,Wd,top,h,al){if(al<=0)return;o.globalAlpha=al;o.drawImage(tex,x0-Wd,top,Wd,h);o.drawImage(tex,x0,top,Wd,h);o.globalAlpha=1}
 function drawSky(cam,HZ,fw){
  let g=o.createLinearGradient(0,Math.min(0,HZ-180),0,HZ);for(const[t,c]of AR.sky)g.addColorStop(t,c);o.fillStyle=g;o.fillRect(0,0,LW,LH);
  const ns=Math.round(80*AR.stars);for(let i=0;i<ns&&i<STARS.length;i++){const[x,y,z,b]=STARS[i],p=project(V.add(cam.eye,[x*900,y*900,z*900]));if(p&&p[1]<HZ-4){o.fillStyle=`rgba(210,205,190,${.25+.45*b*(.6+.4*Math.sin(time*2+x*9))})`;o.fillRect(p[0],p[1],.6,.6)}}
- const hf=2*Math.atan(Math.tan(cam.fov*R/2)*LW/LH),ppr=(LW/2)/Math.tan(hf/2),yaw=Math.atan2(fw[0],-fw[2]);
- if(AR.aurora){o.globalCompositeOperation="lighter";for(let i=0;i<70;i++){const a=-1.3+i/70*2.6,p=project(V.add(cam.eye,[Math.sin(a)*900,260+Math.sin(i*.37+time*.3)*40,-Math.cos(a)*900]));if(!p)continue;
-   const h=30+22*Math.sin(i*.23+time*.35)+10*Math.sin(i*.61-time*.5),al=.05+.05*Math.sin(i*.17+time*.8)**2;g=o.createLinearGradient(0,p[1]-h,0,p[1]+8);g.addColorStop(0,"rgba(80,255,170,0)");g.addColorStop(.7,`rgba(80,255,170,${al})`);g.addColorStop(1,`rgba(140,120,255,${al*.5})`);o.fillStyle=g;o.fillRect(p[0]-3,p[1]-h,6.5,h+8)}
-  o.globalCompositeOperation="source-over"}
- if(AR.disc){const mp=project(V.add(cam.eye,V.sc(AR.kd,900)));if(mp){const d=AR.disc;g=o.createRadialGradient(mp[0],mp[1],2,mp[0],mp[1],d.gr);g.addColorStop(0,d.g);g.addColorStop(1,"rgba(0,0,0,0)");o.fillStyle=g;o.fillRect(mp[0]-d.gr,mp[1]-d.gr,d.gr*2,d.gr*2);o.fillStyle=d.c;o.beginPath();o.arc(mp[0],mp[1],d.r,0,7);o.fill()}}
+ const hf=2*Math.atan(Math.tan(cam.fov*R/2)*LW/LH),ppr=(LW/2)/Math.tan(hf/2),yaw=Math.atan2(fw[0],-fw[2]),Wd=2*Math.PI*ppr,wx=sp=>(((-yaw/(2*Math.PI))*Wd+time*sp)%Wd+Wd)%Wd,el=a=>HZ-Math.tan(a*R)*ppr;
+ if(AR.mtex){o.globalCompositeOperation="lighter";band(AR.mtex,wx(.05),Wd,el(62),el(22)-el(62),AR.milky);o.globalCompositeOperation="source-over"}
+ if(AR.aurora){const ac=scrC();const ap=i=>{const a=-1.3+i/140*2.6;return project(V.add(cam.eye,[Math.sin(a)*900,260+Math.sin(i*.185+time*.3)*40,-Math.cos(a)*900]))};let pn=ap(0);for(let i=0;i<140;i++){const p=pn;pn=ap(i+1);if(!p)continue;const xa=Math.round(p[0]*RS),xb=pn?Math.round(pn[0]*RS):xa+6,X0=Math.min(xa,xb),Xw=Math.min(34,Math.abs(xb-xa));
+   const h=30+22*Math.sin(i*.115+time*.35)+10*Math.sin(i*.305-time*.5),al=.1+.1*Math.sin(i*.085+time*.8)**2;g=ac.createLinearGradient(0,p[1]-h,0,p[1]+8);g.addColorStop(0,"rgba(80,255,170,0)");g.addColorStop(.7,`rgba(80,255,170,${al})`);g.addColorStop(1,`rgba(140,120,255,${al*.5})`);ac.fillStyle=g;ac.setTransform(1,0,0,RS,0,0);ac.fillRect(X0,p[1]-h,Xw,h+8);ac.setTransform(RS,0,0,RS,0,0)}
+  o.globalCompositeOperation="lighter";o.drawImage(RIMC,0,0,LW,LH);o.globalCompositeOperation="source-over"}
+ SUNP[2]=0;
+ if(AR.disc){const mp=project(V.add(cam.eye,V.sc(AR.kd,900)));if(mp){const d=AR.disc;
+   // a wide faint halo, the glow, then the disc
+   g=o.createRadialGradient(mp[0],mp[1],d.r,mp[0],mp[1],d.gr*2.6);g.addColorStop(0,d.g);g.addColorStop(1,"rgba(0,0,0,0)");o.globalAlpha=.35;o.fillStyle=g;o.fillRect(mp[0]-d.gr*2.6,mp[1]-d.gr*2.6,d.gr*5.2,d.gr*5.2);o.globalAlpha=1;
+   g=o.createRadialGradient(mp[0],mp[1],2,mp[0],mp[1],d.gr);g.addColorStop(0,d.g);g.addColorStop(1,"rgba(0,0,0,0)");o.fillStyle=g;o.fillRect(mp[0]-d.gr,mp[1]-d.gr,d.gr*2,d.gr*2);o.fillStyle=d.c;o.beginPath();o.arc(mp[0],mp[1],d.r,0,7);o.fill();
+   const u=mp[0]/LW,v=mp[1]/LH,off_=Math.max(Math.abs(u-.5),Math.abs(v-.5));SUNP[0]=u;SUNP[1]=v;SUNP[2]=mp[1]<HZ?1-c01((off_-.5)/.45):0}}
  skyGlow(cam,HZ);
- if(AR.ctex){const Wd=2*Math.PI*ppr,bh=Math.tan(26*R)*ppr,x0=(((-yaw/(2*Math.PI))*Wd+time*AR.cloud.sp)%Wd+Wd)%Wd;o.drawImage(AR.ctex,x0-Wd,HZ-bh,Wd,bh-1);o.drawImage(AR.ctex,x0,HZ-bh,Wd,bh-1)}
+ if(AR.ctex){const C=AR.cloud,T=AR.ctex,top=el(34),bh=HZ-top;band(T.hi,wx(C.sp*.35),Wd,el(48),el(14)-el(48),C.hi==null?.55:C.hi);band(T.body,wx(C.sp),Wd,top,bh-1,1);
+  // sunlit rims, strongest on the clouds nearest the sun or moon, drawn in strips across the screen
+  // the rim layer is masked by a sideways gradient that peaks toward the sun or moon
+  const rk=C.rim==null?(AR.disc?.9:.25):C.rim;if(rk>0){const sy=Math.atan2(AR.kd[0],-AR.kd[2]);
+   const rc=scrC();const x0=wx(C.sp);rc.drawImage(T.rimT,x0-Wd,top,Wd,bh-1);rc.drawImage(T.rimT,x0,top,Wd,bh-1);
+   const gr=rc.createLinearGradient(0,0,LW,0);let mx=0;for(let k=0;k<=16;k++){const x=k/16*LW,al=rk*Math.pow(Math.max(0,Math.cos(yaw+Math.atan((x-LW/2)/ppr)-sy)),5);mx=Math.max(mx,al);gr.addColorStop(k/16,`rgba(0,0,0,${al.toFixed(3)})`)}
+   if(mx>.02){rc.globalCompositeOperation="destination-in";rc.fillStyle=gr;rc.fillRect(0,0,LW,LH);o.drawImage(RIMC,0,0,LW,LH)}}}
  if(BOLT&&rt-BOLT.t<.32&&Math.sin((rt-BOLT.t)*70)>-.4){o.strokeStyle="rgba(225,235,255,.9)";o.lineWidth=.8;o.beginPath();for(const s of BOLT.pts){o.moveTo(s[0][0],s[0][1]);for(const q of s)o.lineTo(q[0],q[1])}o.stroke();
   o.strokeStyle="rgba(160,180,255,.25)";o.lineWidth=3;o.stroke()}}
 function boltNow(){lflash=.55+Math.random()*.3;const x=30+Math.random()*(LW-60),pts=[[[x,-4]]];let p=[x,-4];const bot=60+Math.random()*60;
@@ -86,7 +112,7 @@ function buildScene(k,seed){const S={bufs:[],draws:[],up:null,sky:null};S.free=(
   for(const[a,dist,Rr,Ht]of spots){const[x,z]=at(a+(r()-.5)*.2,dist);S.draws.push([up(islandMesh(Rr,Ht,Math.floor(r()*1e6),Math.round(Rr/7))),M.ch(M.T(x,0,z),M.Ry(r()*6))])}
   const[x,z]=at(.6,150);S.draws.push([up(islandMesh(15,2.6,Math.floor(r()*1e6),5)),M.T(x,0,z)]);
   const[x2,z2]=at(-1.6,190);S.draws.push([up(rockMesh(9,14,Math.floor(r()*1e6))),M.T(x2,0,z2)])}
- if(k==="ice"){for(let i=0;i<11;i++){const a=r()*6.283,dist=120+r()*480,Rr=8+r()*34,[x,z]=at(a,dist);S.draws.push([up(bergMesh(Rr,Rr*(.5+r()*.7),Math.floor(r()*1e6))),M.ch(M.T(x,0,z),M.Ry(r()*6))])}
+ if(k==="ice"){S.bergs=[];for(let i=0;i<11;i++){const a=r()*6.283,dist=120+r()*480,Rr=8+r()*34,Ht=Rr*(.5+r()*.7),[x,z]=at(a,dist);S.bergs.push({x,z,R:Rr,H:Ht});S.draws.push([up(bergMesh(Rr,Ht,Math.floor(r()*1e6))),M.ch(M.T(x,0,z),M.Ry(r()*6))])}
   const fl=[];for(let i=0;i<4;i++)fl.push(up(floeMesh(Math.floor(r()*1e6))));
   S.floes=[];for(let i=0;i<34;i++){const a=r()*6.283,dist=62+r()*130;S.floes.push({x:Math.cos(a)*dist,z:Math.sin(a)*dist,y:r()*6,s:.6+r()*1.1,b:fl[i%4]})}}
  if(k==="volcano"){const ang=Math.atan2(AR.gl[0],-AR.gl[2]),[x,z]=at(ang,470);ARP.x=x;ARP.z=z;S.draws.push([up(volcanoMesh(Math.floor(r()*1e6))),M.T(x,0,z)]);
@@ -131,7 +157,7 @@ function sceneDraw(){if(!ARX)return;for(const[b,m]of ARX.draws)RD.draw(b,m);
  if(ARX.fleet)for(const s of ARX.fleet){const m=fleetM(s);RD.draw(BUF.hull[s.band],m);for(let i=0;i<6;i++){if(!s.alive[i])continue;RD.draw(BUF.spar[i],m);if(s.sails[i])RD.draw(s.sails[i],m)}RD.draw(s.line,m,null,1e4,0,true);if(s.alive[3])RD.draw(BUF.flag[s.band],m)}}
 function fleetM(s){const h=waveH(s.x,s.z,time)*.6;return M.ch(M.T(s.x,h-s.sink,s.z),M.Ry(s.yaw),M.Rz((s.heel+Math.sin(time*.7+s.bob)*1.2)*R),M.Rx((s.pitch+Math.sin(time*.5+s.bob)*.6)*R),M.S(s.sc,s.sc,s.sc),M.T(0,-I.WL,0))}
 // per-frame arena life: distant gunfire, burning wrecks, the eruption, whirlpool spray, drifting fog, gulls and bells
-function sceneUpdate(dt){
+function sceneUpdate(dt){sigUpdate(dt);
  if(AR.bolt){nextBolt-=dt;if(nextBolt<=0){nextBolt=AR.bolt*(.5+Math.random());boltNow()}}
  lflash=Math.max(0,lflash-dt*2.2);
  for(let i=AP.length;i--;){const p=AP[i];if(p.sw){const dx=p.p[0]-SEA.vx[0],dz=p.p[2]-SEA.vx[1],rr=Math.hypot(dx,dz)+.01,sp=rr*2.6/(1+rr*.36),inw=.8+9/(rr+3);p.v[0]=-dz/rr*sp-dx/rr*inw;p.v[2]=dx/rr*sp-dz/rr*inw;if(p.k==="foam"||p.k==="wood")p.p[1]=waveH(p.p[0],p.p[2],time)+.05;if(rr<2.2)p.life=0}
@@ -150,23 +176,95 @@ function sceneUpdate(dt){
   if(S.erupt<=0){S.erupt=7+Math.random()*9;S.glow=1;noise(3.2,.3,90,.9);tone(38,2.6,"sawtooth",.05,.6,.9);
    for(let i=0;i<46;i++){const a=Math.random()*6.283,sp=12+Math.random()*26;AP.push({p:[...top],v:[Math.cos(a)*sp*.5,24+Math.random()*30,Math.sin(a)*sp*.5],life:4+Math.random()*2,max:6,sz:3+Math.random()*3,grow:0,g:9.8,k:"bomb"})}
    for(let i=0;i<8;i++)AP.push({p:V.add(top,[(Math.random()-.5)*30,Math.random()*20,(Math.random()-.5)*30]),v:[(Math.random()-.5)*6,14+Math.random()*8,(Math.random()-.5)*6],life:24,max:24,sz:40,grow:6,g:-.02,k:"smoke",sd:Math.random(),c:[.1,.06,.05],hot:1})}}
- if(AR.scen==="whirl"){const n=Math.floor(dt*[70,50,32][QL]+Math.random());for(let i=0;i<n;i++){const a=Math.random()*6.283,rr=5+Math.random()*30,p=[Math.cos(a)*rr,0,Math.sin(a)*rr];
-   AP.push({p,v:[0,0,0],life:6,max:6,sz:.8+Math.random()*1.4,grow:.5,g:0,k:"foam",sw:1,sd:Math.random()});if(Math.random()<.55){const a2=Math.random()*6.283,r2=1+Math.random()*5,q=[Math.cos(a2)*r2,0,Math.sin(a2)*r2];q[1]=waveH(q[0],q[2],time);AP.push({p:q,v:[0,3+Math.random()*3,0],life:5,max:5,sz:2,grow:2.2,g:-.1,k:"mist",sw:1,sd:Math.random()})}
+ if(AR.scen==="whirl"){const n=Math.floor(dt*[150,105,64][QL]+Math.random());for(let i=0;i<n;i++){const a=Math.random()*6.283,rr=5+Math.random()*30,p=[Math.cos(a)*rr,0,Math.sin(a)*rr];
+   AP.push({p,v:[0,0,0],life:6,max:6,sz:1.1+Math.random()*1.8,grow:.6,g:0,k:"foam",sw:1,sd:Math.random()});if(Math.random()<.55){const a2=Math.random()*6.283,r2=1+Math.random()*5,q=[Math.cos(a2)*r2,0,Math.sin(a2)*r2];q[1]=waveH(q[0],q[2],time);AP.push({p:q,v:[0,3+Math.random()*3,0],life:5,max:5,sz:2,grow:2.2,g:-.1,k:"mist",sw:1,sd:Math.random()})}
    if(Math.random()<.5){const a3=Math.random()*6.283,r3=6+Math.random()*8,q=[Math.cos(a3)*r3,0,Math.sin(a3)*r3];q[1]=waveH(q[0],q[2],time)+.3;AP.push({p:q,v:[0,0,0],life:2.2,max:2.2,sz:1.2+Math.random(),grow:1.8,g:0,k:"mist",sw:1,sd:Math.random()})}
    if(rr<16&&Math.random()<.5)AP.push({p:[p[0],waveH(p[0],p[2],time)+.6,p[2]],v:[0,.4,0],life:3.5,max:3.5,sz:2.2,grow:1.4,g:-.05,k:"mist",sw:1,sd:Math.random()})}}
  if(AR.scen==="glow"){if(AP.length<36&&Math.random()<dt*8){const a=Math.random()*6.283,rr=10+Math.random()*90,x=OC[0]+Math.cos(a)*rr,z=OC[1]+Math.sin(a)*rr;AP.push({p:[x,0,z],v:[(Math.random()-.5)*.3,0,(Math.random()-.5)*.3],life:6+Math.random()*5,max:11,sz:.12+Math.random()*.16,grow:0,g:0,k:"mote",sd:Math.random(),ph:Math.random()*6})}
   S.chime-=dt;if(S.chime<=0){S.chime=9+Math.random()*8;const f=[660,784,880,990][Math.floor(Math.random()*4)];tone(f,2.2,"sine",.012,1,0);tone(f*1.5,1.6,"sine",.006,1,.35)}}
  if(AR.scen==="islands"&&Math.random()<dt*.12){const f=1100+Math.random()*500;for(let k=0;k<2+Math.floor(Math.random()*2);k++)tone(f,.22,"sine",.012,.7,k*.26)}
  if(AR.scen==="ice"&&Math.random()<dt*.07){noise(1.4,.05,260);tone(64,1.2,"sawtooth",.012,1.5)}}
-function sceneParticles(pq){for(const p of AP){if(p.dl&&p.max-p.life<p.dl)continue;const a=c01(p.life/p.max),in_=c01((p.max-p.life)*2);switch(p.k){
-  case"fire":pq(p.p,p.sz,0,a>.5?[1,.75,.4]:[1,.4,.1],3.96,-(.2+.6*a));break;
+function sceneParticles(pq){sigParticles(pq);for(const p of AP){if(p.dl&&p.max-p.life<p.dl)continue;const a=c01(p.life/p.max),in_=c01((p.max-p.life)*2);switch(p.k){
+  case"fire":pq(p.p,p.sz*1.15,0,lerp3([.5,.3,.25],[1,1,1],Math.min(1,a*1.4)),4.47+(p.max*37%1)*.4,-(.3+.6*a));break;
   case"flash":pq(p.p,p.sz*(.6+.4*a),0,[1,.7,.35],1,-.95*a);break;
   case"bomb":pq(p.p,p.sz,0,[1,.45,.12],1,-.9*Math.min(1,a*2));break;
-  case"smoke":{let c=p.c;if(p.hot){const v=ARX?ARX.glow||0:0;c=lerp3([.5,.16,.05],c,c01((p.max-p.life)/6-v*.3))}pq(p.p,p.sz,0,c,3+p.sd*.9,a*in_*.6);break}
+  case"smoke":{let c=p.c;if(p.hot){const v=ARX?ARX.glow||0:0;c=lerp3([.5,.16,.05],c,c01((p.max-p.life)/6-v*.3))}pq(p.p,p.sz,0,c,5+p.sd*.9,a*in_*.6);break}
   case"spray":pq(p.p,p.sz,0,[.6,.62,.6],2,.6*a);break;
   case"foam":{const y=waveH(p.p[0],p.p[2],time)+.08,b=.3+.25*a,gw=AR.w.glow;gw?pq([p.p[0],y,p.p[2]],p.sz,1,gw,3+p.sd*.9,-.5*a*in_):pq([p.p[0],y,p.p[2]],p.sz,1,[b*.9,b,b*.95],3+p.sd*.9,.45*a*in_);break}
+  case"ice":pq(p.p,p.sz,0,[.6,.72,.82],3.5,Math.min(1,a*3));break;
   case"mist":pq(p.p,p.sz,0,[.34,.44,.41],3+p.sd*.9,.26*a*in_);break;
   case"mote":{const g=AR.w.glow||[.1,.6,.5],fk=.55+.45*Math.sin(time*2.3+p.ph),y=waveH(p.p[0],p.p[2],time)+.15+p.sd*.4;pq([p.p[0],y,p.p[2]],p.sz,0,g,1,-Math.min(1,a*2)*in_*fk*.8);break}}}}
 // the volcano's glow on the sky, behind everything
 function skyGlow(cam,HZ){if(AR.scen!=="volcano"||!ARX)return;const p=project([ARP.x,190,ARP.z]);if(!p)return;const k=.35+.5*ARX.glow+.06*Math.sin(time*3);
  const g=o.createRadialGradient(p[0],p[1],2,p[0],p[1],90);g.addColorStop(0,`rgba(255,120,40,${k*.55})`);g.addColorStop(1,"rgba(0,0,0,0)");o.fillStyle=g;o.fillRect(p[0]-90,p[1]-90,180,180)}
+// ---- signature moments: every sea has one rare set piece, purely visual (each player's screen rolls its own)
+let SIG={next:9};
+function sigReset(){SIG={next:7+Math.random()*5,birds:null,star:null,strike:null,rocks:[],deep:null}}
+const sigC=()=>[OC[0]+(Math.random()-.5)*30,OC[1]+(Math.random()-.5)*30];
+// a spot on the sea in front of the camera: D ahead, up to w either side
+function sigView(D,w){const E=CAM?CAM.eye:[0,20,60],T=CAM?CAM.tgt:[0,0,0],f=V.nz([T[0]-E[0],0,T[2]-E[2]]),x=(Math.random()-.5)*2*w;return[E[0]+f[0]*D-f[2]*x,E[2]+f[2]*D+f[0]*x,f]}
+function sigFire(force){const n=AR.name,s=AR.scen,[cx,cz]=sigC();
+ if(n==="Blood Dusk"||s==="islands"){// a flock crosses low over the ships: crows at dusk, gulls in the cove
+  // the flock crosses the view in the camera's own frame (the camera sails with the ships, so a fixed flock would be left behind)
+  const B=[],gull=s==="islands";for(let i=0;i<(gull?12:22);i++)B.push({o:[(Math.random()-.5)*14,(Math.random()-.5)*3.5,(Math.random()-.5)*10],ph:Math.random()*6.28,f:7+Math.random()*4});
+  SIG.birds={t0:time,dur:11,D:30+Math.random()*12,h:3+Math.random()*3,sd:Math.random()<.5?-1:1,B,gull};
+  if(gull){for(let k=0;k<4;k++)tone(1200+Math.random()*500,.22,"sine",.014,.7,1.5+k*.7)}else for(let k=0;k<5;k++)nz(.16,.05,"bandpass",900,600,4,1+k*.5+Math.random()*.3)}
+ else if(n==="Moonlit Calm"){const F=CAM?V.nz(V.sub(CAM.tgt,CAM.eye)):[0,0,-1];SIG.star={t0:rt,az:Math.atan2(F[0],-F[2])+(Math.random()-.5)*.6,el:.13+Math.random()*.07,daz:(Math.random()<.5?-1:1)*(.22+Math.random()*.08),del:-.07-Math.random()*.03};tone(1568,2.4,"sine",.008,1,.1);tone(2093,1.8,"sine",.005,1,.4)}
+ else if(n==="Thunderstorm"){// a bolt strikes the sea beside the ships
+  const[vx,vz]=sigView(70+Math.random()*50,30),p=[vx,0,vz];p[1]=waveH(p[0],p[2],time);const pts=[];let x=p[0]+(Math.random()-.5)*30,z=p[2]+(Math.random()-.5)*30;
+  for(let y=230;y>0;y-=9+Math.random()*9){pts.push([x,y,z]);const k=y/230;x+=(p[0]-x)*.12+(Math.random()-.5)*9*k;z+=(p[2]-z)*.12+(Math.random()-.5)*9*k}pts.push(p);
+  SIG.strike={t0:rt,pts};lflash=1.35;noise(.3,.55,3200);noise(3.4,.4,140,.12);tone(55,2,"sawtooth",.05,.5,.1);
+  AP.push({p:[p[0],p[1]+1,p[2]],v:[0,0,0],life:.5,max:.5,sz:22,grow:0,g:0,k:"flash"});
+  for(let i=0;i<46;i++){const b=Math.random()*6.283,sp=Math.random()*5;AP.push({p:[p[0],p[1]+.3,p[2]],v:[Math.cos(b)*sp,9+Math.random()*16,Math.sin(b)*sp],life:1.8,max:1.8,sz:.5+Math.random()*.5,grow:0,g:9,k:"spray"})}
+  for(let i=0;i<10;i++){const b=Math.random()*6.283;AP.push({p:[p[0]+Math.cos(b)*2,p[1]+1,p[2]+Math.sin(b)*2],v:[Math.cos(b)*2,2+Math.random()*3,Math.sin(b)*2],life:4,max:4,sz:2.4,grow:1.6,g:-.1,k:"mist",sd:Math.random()})}
+  for(let i=0;i<40;i++){const b=i/40*6.283;AP.push({p:[p[0]+Math.cos(b)*2,0,p[2]+Math.sin(b)*2],v:[Math.cos(b)*9,0,Math.sin(b)*9],life:2.4,max:2.4,sz:1.6,grow:.8,g:0,k:"foam",sd:Math.random(),drag:1})}}
+ else if(s==="volcano"&&ARX){// the eruption lobs burning rocks all the way out to the ships
+  ARX.erupt=.01;for(let i=0;i<3+Math.floor(Math.random()*3);i++){const[tx,tz]=sigView(45+Math.random()*60,40),tg=[tx,0,tz],s0=[ARP.x,186,ARP.z],T=3.4+Math.random()*1.1,g=9.8;
+   SIG.rocks.push({p:s0,v:[(tg[0]-s0[0])/T,(0-s0[1])/T+.5*g*T,(tg[2]-s0[2])/T],g,dl:.2+i*.3+Math.random()*.3,sz:2.4+Math.random()*1.4,tr:[]})}}
+ else if(s==="ice"&&ARX&&ARX.bergs){// the nearest berg calves: a slab shears off into the sea
+  let B=ARX.bergs[0],bd=1e9;for(const b of ARX.bergs){const d=Math.hypot(b.x-OC[0],b.z-OC[1]);if(d<bd){bd=d;B=b}}
+  const ux=(OC[0]-B.x)/bd,uz=(OC[1]-B.z)/bd,e=[B.x+ux*B.R*.85,0,B.z+uz*B.R*.85];ARX.calve={t0:time,e,u:[ux,uz],B,done:0};
+  nz(.5,.3,"highpass",1800,900,.7);noise(4,.35,90,.2);tone(48,3,"sawtooth",.05,.6,.2);
+  for(let i=0;i<26;i++)AP.push({p:[e[0]+(Math.random()-.5)*B.R*.7,B.H*(.45+Math.random()*.5),e[2]+(Math.random()-.5)*B.R*.7],v:[ux*(2+Math.random()*4),Math.random()*2,uz*(2+Math.random()*4)],life:2.4+Math.random()*.8,max:3.2,sz:2.5+Math.random()*4,grow:0,g:9.8,k:"ice",dl:Math.random()*.5})}
+ else if(s==="fleet"&&ARX&&ARX.fleet){// a distant ship's magazine goes up
+  const E=CAM?CAM.eye:[0,0,0],[,,fw]=sigView(1,0),vis=s=>{const dx=s.x-E[0],dz=s.z-E[2];return(dx*fw[0]+dz*fw[2])/Math.hypot(dx,dz)},L=ARX.fleet.filter(f=>f.lvl<9).sort((a,b)=>vis(b)-vis(a));if(!L.length)return;const f=L[0],q=M.ap(fleetM(f),[0,5,0]);f.lvl=9;
+  const e=CAM?CAM.eye:[0,0,0],dd=Math.hypot(f.x-e[0],f.z-e[2]);boom(.4+30/dd,dd/343);boom(.25+20/dd,dd/343+.25);
+  AP.push({p:q,v:[0,0,0],life:.9,max:.9,sz:130,grow:0,g:0,k:"flash"});flash=Math.max(flash,.35);
+  for(let i=0;i<60;i++){const b=Math.random()*6.283,sp=5+Math.random()*16;AP.push({p:[...q],v:[Math.cos(b)*sp,5+Math.random()*20,Math.sin(b)*sp],life:1.2+Math.random()*1.6,max:2.8,sz:11+Math.random()*12,grow:5,g:1,k:"fire"})}
+  for(let i=0;i<14;i++)AP.push({p:[q[0]+(Math.random()-.5)*8,q[1]+4,q[2]+(Math.random()-.5)*8],v:[(Math.random()-.5)*3,7+Math.random()*7,(Math.random()-.5)*3],life:1.6,max:1.6,dl:.5+Math.random()*.5,sz:14+Math.random()*8,grow:4,g:.4,k:"fire"});
+  for(let i=0;i<30;i++){const b=Math.random()*6.283,sp=8+Math.random()*20;AP.push({p:[...q],v:[Math.cos(b)*sp,12+Math.random()*26,Math.sin(b)*sp],life:3+Math.random()*2,max:5,sz:.9+Math.random(),grow:0,g:9.8,k:"bomb"})}
+  for(let i=0;i<12;i++)AP.push({p:V.add(q,[(Math.random()-.5)*10,4+Math.random()*10,(Math.random()-.5)*10]),v:[1+Math.random(),5+Math.random()*4,(Math.random()-.5)],life:30,max:30,sz:14,grow:3.4,g:-.03,k:"smoke",sd:Math.random(),c:[.08,.065,.055]})}
+ else if(s==="glow"){// something vast glides under the ships, lighting the water as it passes
+  const[vx,vz,f]=sigView(48+Math.random()*20,0),sd=Math.random()<.5?-1:1,dx=-f[2]*sd,dz=f[0]*sd;SIG.deep={t0:time,dur:16,p0:[vx-dx*85,vz-dz*85],d:[dx,dz],sp:10.5};tone(55,6,"sine",.05,.8);tone(82,5,"sine",.02,.9,1.5)}}
+function sigUpdate(dt){if(!SIG.rocks)sigReset();SIG.next-=dt;if(SIG.next<=0){SIG.next=34+Math.random()*26;sigFire()}
+ if(SIG.birds&&time-SIG.birds.t0>SIG.birds.dur)SIG.birds=null;if(SIG.star&&!SIG.hold&&rt-SIG.star.t0>1.6)SIG.star=null;if(SIG.strike&&!SIG.hold&&rt-SIG.strike.t0>.55)SIG.strike=null;
+ for(let i=SIG.rocks.length;i--;){const r=SIG.rocks[i];if(r.dl>0){r.dl-=dt;continue}r.v[1]-=r.g*dt;for(let k=0;k<3;k++)r.p[k]+=r.v[k]*dt;r.tr.unshift([...r.p]);if(r.tr.length>10)r.tr.pop();
+  if(Math.random()<dt*30)AP.push({p:[...r.p],v:[(Math.random()-.5),1,(Math.random()-.5)],life:3,max:3,sz:2,grow:2.2,g:-.1,k:"smoke",sd:Math.random(),c:[.14,.09,.07],hot:1});
+  const wy=waveH(r.p[0],r.p[2],time);if(r.p[1]<=wy){SIG.rocks.splice(i,1);const p=[r.p[0],wy,r.p[2]];const e=CAM?CAM.eye:[0,0,0],dd=Math.hypot(p[0]-e[0],p[2]-e[2]);
+   nz(1.8,Math.min(.3,.05+8/dd),"highpass",4200,1400,.6,dd/343);noise(.6,Math.min(.35,.06+10/dd),300,dd/343);
+   AP.push({p:[p[0],p[1]+1,p[2]],v:[0,0,0],life:.35,max:.35,sz:9,grow:0,g:0,k:"flash"});
+   for(let k=0;k<30;k++){const b=Math.random()*6.283,sp=Math.random()*4;AP.push({p:[...p],v:[Math.cos(b)*sp,8+Math.random()*13,Math.sin(b)*sp],life:1.6,max:1.6,sz:.5+Math.random()*.5,grow:0,g:9,k:"spray"})}
+   for(let k=0;k<16;k++)AP.push({p:[p[0]+(Math.random()-.5)*3,p[1]+.5,p[2]+(Math.random()-.5)*3],v:[(Math.random()-.5)*1.5,3+Math.random()*4,(Math.random()-.5)*1.5],life:6,max:6,sz:2.4,grow:2.4,g:-.12,k:"mist",sd:Math.random()})}}
+ const C=ARX&&ARX.calve;if(C&&!C.done&&time-C.t0>1.5){C.done=1;const e=C.e,R=C.B.R;
+  for(let k=0;k<70;k++){const b=Math.random()*6.283,sp=Math.random()*7;AP.push({p:[e[0]+(Math.random()-.5)*R*.6,0,e[2]+(Math.random()-.5)*R*.6],v:[Math.cos(b)*sp+C.u[0]*4,12+Math.random()*22,Math.sin(b)*sp+C.u[1]*4],life:2.6,max:2.6,sz:.8+Math.random()*1.1,grow:0,g:9,k:"spray"})}
+  for(let k=0;k<20;k++)AP.push({p:[e[0]+(Math.random()-.5)*R,2,e[2]+(Math.random()-.5)*R],v:[C.u[0]*3,2+Math.random()*3,C.u[1]*3],life:9,max:9,sz:7,grow:3,g:-.05,k:"mist",sd:Math.random()});
+  for(let k=0;k<60;k++){const b=k/60*6.283;AP.push({p:[e[0]+Math.cos(b)*R*.5,0,e[2]+Math.sin(b)*R*.5],v:[Math.cos(b)*14,0,Math.sin(b)*14],life:4.5,max:4.5,sz:3,grow:1,g:0,k:"foam",sd:Math.random(),drag:.4})}}
+ const D=SIG.deep;if(D){const a=time-D.t0;if(a>D.dur)SIG.deep=null;else if(Math.random()<dt*26){const c=[D.p0[0]+D.d[0]*D.sp*a,D.p0[1]+D.d[1]*D.sp*a],b=Math.random()*6.283,r=8+Math.random()*16;
+   AP.push({p:[c[0]+Math.cos(b)*r,0,c[1]+Math.sin(b)*r],v:[(Math.random()-.5)*.4,0,(Math.random()-.5)*.4],life:4+Math.random()*3,max:7,sz:.16+Math.random()*.2,grow:0,g:0,k:"mote",sd:Math.random(),ph:Math.random()*6})}}}
+// the creature's shadow and the ice slab are drawn as scene particles
+function sigParticles(pq){const St=SIG.star;if(St&&CAM){const a=SIG.hold?.55:(rt-St.t0)/1.6,f=Math.sin(Math.PI*c01(a)),E=CAM.eye,dirAt=k=>{const az=St.az+St.daz*k,el=St.el+St.del*k;return[Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)]};
+  for(let j=0;j<16;j++){const k=Math.max(0,a-j*.018),d=dirAt(k),q=[E[0]+d[0]*900,E[1]+d[1]*900,E[2]+d[2]*900];PL.push([q[0],q[1],q[2],j?3:5,0,1,.98,.9,1,-f*(1-j/16)*(j?.85:1),810000])}}const D=SIG.deep;if(D){const a=time-D.t0,f=c01(a/3)*c01((D.dur-a)/3),c=[D.p0[0]+D.d[0]*D.sp*a,D.p0[1]+D.d[1]*D.sp*a];
+  const g=AR.w.glow||[.1,.6,.5],pu=.75+.25*Math.sin(time*1.7);
+  for(let k=-4;k<=4;k++){const w=1-Math.abs(k)/5.5,q=[c[0]+D.d[0]*k*5.5,0,c[1]+D.d[1]*k*5.5];q[1]=waveH(q[0],q[2],time)+.05;pq(q,14*w+6,1,g,3+k*.1,-.42*f*w*pu);pq(q,6*w+2.5,1,[0,.01,.015],3.2+k*.1,.6*f*w)}
+  for(const s of [-1,1]){const q=[c[0]-D.d[1]*s*12+D.d[0]*4,0,c[1]+D.d[0]*s*12+D.d[1]*4];q[1]=waveH(q[0],q[2],time)+.05;pq(q,8,1,g,3.4,-.16*f*pu)}
+  const tl=[c[0]-D.d[0]*30,0,c[1]-D.d[1]*30];tl[1]=waveH(tl[0],tl[2],time)+.1;pq(tl,12,1,g,3,-.14*f)}
+ const C=ARX&&ARX.calve;if(C&&time-C.t0<2.2){const a=time-C.t0,k=c01((a-.5)/1.1),B=C.B,h=B.H*.8*(1-k*k),q=[C.e[0]+C.u[0]*k*k*6,h*.5,C.e[2]+C.u[1]*k*k*6];
+  for(let j=0;j<4;j++)pq([q[0]+C.u[1]*(j-1.5)*B.R*.18,q[1]+j%2*B.H*.12,q[2]-C.u[0]*(j-1.5)*B.R*.18],B.R*.32,0,[.62,.74,.84],3.5,.95)}
+ for(const r of SIG.rocks)if(r.dl<=0){pq(r.p,r.sz,0,[1,.62,.25],1,-1);pq(r.p,r.sz*3.2,0,[1,.35,.08],1,-.4);r.tr.forEach((q,k)=>pq(q,r.sz*(1-k*.08),0,[1,.4,.1],1,-.55*(1-k/10)))}}
+// flock, shooting star and the strike bolt are drawn flat over the frame
+function sigDraw(){o.save();o.globalAlpha=1;o.globalCompositeOperation="source-over";const Bd=SIG.birds;if(Bd&&CAM){const a=time-Bd.t0,f=c01(a/1.5)*c01((Bd.dur-a)/1.5),E=CAM.eye,F=V.nz(V.sub(CAM.tgt,E)),Rr=V.nz(V.cr(F,[0,1,0])),U=V.cr(Rr,F),x=Bd.sd*(-34+6.4*a);
+  o.lineWidth=1.3;o.strokeStyle=Bd.gull?`rgba(232,228,214,${.9*f})`:`rgba(6,3,4,${.95*f})`;o.beginPath();
+  for(const b of Bd.B){const lx=x+b.o[0]+Math.sin(a*.7+b.ph)*2,ly=Bd.h+b.o[1]+Math.sin(a*1.3+b.ph)*1.2,lz=Bd.D+b.o[2],q=project([E[0]+Rr[0]*lx+U[0]*ly+F[0]*lz,E[1]+Rr[1]*lx+U[1]*ly+F[1]*lz,E[2]+Rr[2]*lx+U[2]*ly+F[2]*lz]);if(!q)continue;
+   const s=Math.min(12,Math.max(2.4,250/q[2])),wv=Math.sin(a*b.f+b.ph)*.8;o.moveTo(q[0]-s,q[1]-s*wv*.6);o.lineTo(q[0],q[1]+s*.15);o.lineTo(q[0]+s,q[1]-s*wv*.6)}o.stroke()}
+ const St=SIG.strike;if(St){const a=SIG.hold?.02:rt-St.t0;if(Math.sin(a*60)>-.3||a<.08){const P=St.pts.map(project);o.lineJoin="round";
+   for(const [w,c] of [[5,"rgba(150,170,255,.28)"],[2,"rgba(220,230,255,.9)"],[.8,"#fff"]]){o.lineWidth=w;o.strokeStyle=c;o.beginPath();let on=0;for(const q of P){if(!q){on=0;continue}on?o.lineTo(q[0],q[1]):o.moveTo(q[0],q[1]);on=1}o.stroke()}}}o.restore()}

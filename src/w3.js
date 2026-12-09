@@ -175,13 +175,15 @@ function water(){const m=new Mesh();m.quad([-2000,0,-2000],[-2000,0,2000],[2000,
 const VS=`attribute vec3 aP,aN,aC;attribute float aK;uniform mat4 uVP,uS,uO;uniform vec3 uWv;uniform float uTv;varying vec3 vW,vL,vN,vC;varying float vK,vS;
 void main(){vec4 l=uO*vec4(aP,1.);vS=0.;
  if(uWv.x>0.){vec3 n=normalize((uO*vec4(aN,0.)).xyz);float ph=uTv*uWv.y+uWv.z,a=sin(ph+l.y*.5+l.z*.32)+.55*sin(ph*2.3+l.y*1.25-l.x*.9+l.z*.6)+.25*sin(ph*4.1+l.x*2.1+l.y*1.7);l.xyz+=n*uWv.x*a;vS=cos(ph+l.y*.5+l.z*.32)*.6+.4*cos(ph*2.3+l.y*1.25-l.x*.9);}
- vL=l.xyz;vec4 w=uS*l;vW=w.xyz;vN=(uS*(uO*vec4(aN,0.))).xyz;vC=aC;vK=aK;gl_Position=uVP*w;}`;
+ vL=l.xyz;vec4 w=uS*l;vW=w.xyz;vN=(uS*(uO*vec4(aN,0.))).xyz;vC=aC;vK=aK;gl_Position=uVP*w;${SP.snap?`{vec2 g=vec2(${SPf(SP.snap*16/9)},${SPf(SP.snap)})*.5;gl_Position.xy=floor(gl_Position.xy/gl_Position.w*g+.5)/g*gl_Position.w;}`:""}}`;
 const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
 varying vec3 vW,vL,vN,vC;varying float vK,vS;uniform vec3 uEye,uHz,uAmb,uMoon;uniform vec3 uLP[6];uniform vec3 uLC[6];uniform float uCut,uRim,uT,uFog,uWC;uniform mat4 uInv;uniform vec4 uHW[12];uniform float uHon;uniform vec2 uShip;uniform vec3 uTint,uKey,uGl,uFogC;uniform sampler2D uSM;uniform mat4 uLVP;uniform float uShOn,uRcv;
+float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(1.,0.);return mix(mix(mix(h3(i),h3(i+e.xyy),f.x),mix(h3(i+e.yxy),h3(i+e.xxy),f.x),f.y),mix(mix(h3(i+e.yyx),h3(i+e.xyx),f.x),mix(h3(i+e.yxx),h3(i+e.xxx),f.x),f.y),f.z);}
 vec3 fogit(vec3 c){float d=length(vW-uEye);return mix(c,uFogC,1.-exp(-d*uFog));}
 // shadow from the key light (moon or sun): a 4-tap lookup in a depth map rendered from the light, faded out at the map's edges
 float shad(vec3 n){if(uShOn<.5||uRcv<.5)return 1.;vec4 q=uLVP*vec4(vW+n*.4+uMoon*.25,1.);vec3 c=q.xyz/q.w*.5+.5;float e=max(abs(c.x-.5),abs(c.y-.5))*2.;if(e>1.||c.z>1.)return 1.;
@@ -198,11 +200,21 @@ void main(){if(vL.z>uCut)discard;vec3 v=normalize(uEye-vW);
  vec3 n=normalize(vN);bool ins=dot(n,v)<0.;if(ins)n=-n;vec3 b=vC;
  if(vK>.5&&vK<1.5){float y=vL.y;b=y<2.3?vec3(.46,.42,.33):y<2.75?vec3(.22,.13,.07):y<3.0?vec3(.05,.035,.025):y<3.92?vec3(.26,.15,.08):y<4.45?vec3(.54,.38,.13):vec3(.32,.08,.05);
   b*=.88+.12*step(.5,fract(y*4.5));if(ins)b=vec3(.40,.25,.14)*(.85+.15*step(.5,fract(y*4.)));}
- if(vK>3.5)b*=.82+.18*step(.5,fract(vL.x*3.3+floor(vL.z*.5)*.37));
+ if(vK>3.5&&vK<4.5)b*=.82+.18*step(.5,fract(vL.x*3.3+floor(vL.z*.5)*.37));
+ // weathered canvas (kind 6): grime blotches, rain streaks running down, sewn panel seams and a coarse weave, yellowed where it is dirtiest
+ if(vK>5.5){vec3 p=vL;float bl=vn3(p*vec3(.6,.3,.6)+3.)*.6+vn3(p*vec3(1.7,.8,1.7)+9.)*.4,st=vn3(vec3(p.x*3.5,p.y*.22,p.z*3.5)),gr=vn3(p*16.),
+  sm=1.-.22*smoothstep(.88,1.,abs(fract((p.x+p.z)*1.1)*2.-1.));float g=mix(1.,(.62+.38*bl)*(.82+.18*st),${SPf(SP.sgrit==null?1:SP.sgrit)})*(1.-${SPf(.14*SP.weave)}*(1.-gr))*mix(1.,sm,${SPf(.4+.6*SP.weave)});b*=g;b*=mix(vec3(1.),vec3(1.,.9,.74),clamp(1.2-bl*1.4,0.,1.)*${SPf(SP.sgrit==null?1:SP.sgrit)});}
+${SP.grit?` // grime on everything solid: blotches, rain streaks, scuffs, and a dark wet stain at the waterline
+ if(vK<4.5){vec3 p=vL;float bl=vn3(p*.42+7.)*.6+vn3(p*1.3+2.)*.4,fi=vn3(p*6.5),st=vn3(vec3(p.x*2.2,p.y*.18,p.z*2.2)+5.),wl=smoothstep(-.3,1.6,vW.y);
+  vec3 gb=b*(.78+.3*bl)*(.88+.14*fi)*(.86+.14*st)*mix(vec3(.5,.56,.5),vec3(1.),wl);gb=mix(vec3(dot(gb,vec3(.3,.55,.15))),gb,.8);b=mix(b,gb,${SPf(SP.grit)});}`:""}
  if(uRim>.5&&vL.z>uCut-.22)b=vec3(.82,.58,.34);
- float sh=shad(n);vec3 lit=uAmb*(.55+.45*n.y)*(.78+.22*sh)+uKey*max(0.,dot(n,uMoon))*sh+uHz*max(0.,dot(n,uGl))*.5*(.45+.55*sh)+vec3(.05,.05,.07)*max(0.,dot(n,normalize(vec3(.2,.3,1.))));
+ float sh=shad(n);vec3 lit=uAmb*(.55+.45*n.y)*(.78+.22*sh)+uKey*${SP.bands?`(floor(max(0.,dot(n,uMoon))*sh*${SPf(SP.bands)})+smoothstep(.3,.7,fract(max(0.,dot(n,uMoon))*sh*${SPf(SP.bands)})))/${SPf(SP.bands)}`:"max(0.,dot(n,uMoon))*sh"}+uHz*max(0.,dot(n,uGl))*.5*(.45+.55*sh)+vec3(.05,.05,.07)*max(0.,dot(n,normalize(vec3(.2,.3,1.))));
  for(int i=0;i<6;i++){if(uLC[i].x+uLC[i].y+uLC[i].z<=0.)continue;vec3 d=uLP[i]-vW;float l=length(d);lit+=uLC[i]*(max(0.,dot(n,d/l))*.8+.2)/(1.+l*l*.3);}
- lit*=1.+vS*.16;gl_FragColor=vec4(fogit(b*lit*2.*uTint),1.);}`;
+ lit*=1.+vS*.16;vec3 o=b*lit*2.*uTint;
+ // wet flesh (kind 5): a slick highlight from the key light and the lanterns, and a sheen at grazing angles
+ if(vK>4.5&&vK<5.5){vec3 r=reflect(-v,n);o+=(uKey*1.2+uHz*.2)*pow(max(0.,dot(r,uMoon)),32.)*sh*.4+uHz*pow(1.-max(dot(n,v),0.),4.)*.1;
+  for(int i=0;i<6;i++){if(uLC[i].x+uLC[i].y+uLC[i].z<=0.)continue;vec3 d=uLP[i]-vW;float l=length(d);o+=uLC[i]*pow(max(0.,dot(r,d/l)),30.)*.35/(1.+l*l*.02);}}
+ gl_FragColor=vec4(fogit(o),1.);}`;
 function renderer(cv){const gl=cv.getContext("webgl",{antialias:false,alpha:true,premultipliedAlpha:true});if(!gl)throw new Error("no webgl");
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));["aP","aN","aC","aK"].forEach((n,i)=>gl.bindAttribLocation(pr,i,n));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);

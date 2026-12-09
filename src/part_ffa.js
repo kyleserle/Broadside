@@ -112,7 +112,7 @@ function sinkScene(id,k){const v=V_(id);if(!LAY[id]||v.ks||v.hide)return;const S
   if(pose){if(a>6.6){v.hide=1;return}
    if(kind==="capsize"){v.heel=sd*172*sstep(dk(a,.3,3.3));v.pitch=0;v.sink=1.5*sstep(dk(a,.3,3.3))+Math.pow(dk(a,3.4,6.6),1.6)*16}
    else if(kind==="bow"||kind==="stern"){const g=kind==="bow"?-1:1;v.pitch=g*56*sstep(dk(a,.4,3.6));v.heel=sd*6*dk(a,0,3);v.sink=2*dk(a,.2,2)+Math.pow(dk(a,2.2,6.6),1.4)*22}
-   else{v.heel=sd*7*dk(a,0,5);v.pitch=-3*dk(a,0,5);v.sink=Math.pow(dk(a,.6,6.6),1.25)*11.5;if(a<5.8&&Math.random()<.95)for(let i=0;i<3;i++){const z=I.ZB+2+Math.random()*(I.ZS-I.ZB-4),q=W((Math.random()-.5)*2*S.HX(z,I.DECK),I.DECK+.6,z);
+   else{v.heel=sd*7*dk(a,0,5);v.pitch=-3*dk(a,0,5);v.sink=Math.pow(dk(a,.6,6.6),1.25)*11.5;if(a<5.8&&Math.random()<.95)for(let i=0;i<3;i++){const z=I.ZB+2+Math.random()*(I.ZS-I.ZB-4),q=W((Math.random()-.5)*2*S.HX(z,I.DECK),I.DECK+.6,z);if(q[1]<waveH(q[0],q[2],time)+.35)continue;
      P.push({p:q,v:[(Math.random()-.5),2+Math.random()*3,(Math.random()-.5)],life:.6+Math.random()*.5,max:1.1,col:[255,130+Math.random()*90,40],sz:.5+Math.random()*.5,grow:1.6,g:-1,kind:"fire"});if(Math.random()<.35)P.push({p:V.add(q,[0,2,0]),v:[(Math.random()-.5)*.6,1.5,(Math.random()-.5)*.6],life:4,max:4,col:[45,40,38],sz:1,grow:2,g:-.15,kind:"smoke",sd:Math.random()})}}}}}
 function ffVolley(st,v,feat,rep){const s=st.sh.find(x=>x.id===v.id),t=st.sh.find(x=>x.id===v.tg);if(!s||!t||!LAY[s.id]||!LAY[t.id])return;
  const mine=s.id===ME,atMe=t.id===ME,who=mine?"You":shipName(s),whom=atMe?"you":shipName(t),col=PCOLF[Math.max(0,seatOf(s))%6],sp=feat?120:55,o={col,hx:PCOL[Math.max(0,seatOf(s))%6],ov:!feat,rp:!!feat};
@@ -160,7 +160,7 @@ function aimRows(st){const R_=$('tgRows'),me=meShip();R_.innerHTML="";
   if(gone)b.classList.add("gone");if(mine)b.classList.add("me");b.disabled=gone||mine;b.classList.toggle("on",s.id===FFAIM&&!gone&&!mine);
   let nm=mine?"You":shipName(s);if(nm.length>12)nm=nm.slice(0,11)+"…";const n=document.createElement("span");n.className="nm";n.textContent=nm;b.append(n);
   if(gone){const k=document.createElement("span");k.className="sk";k.textContent=s.bye?"left":"sunk";b.append(k)}
-  else{const h=hullOf(s),f=h/(st.fh||HP),br=document.createElement("span"),i=document.createElement("i");br.className="br";i.style.width=Math.round(c01(f)*100)+"%";i.style.background=f>.6?"#7ad04a":f>.3?"#ffb040":"#ff4a2a";br.append(i);
+  else{const h=hullOf(s),f=h/(st.fh||HP),br=document.createElement("span"),i=document.createElement("i");br.className="br";i.style.width=Math.round(c01(f)*100)+"%";i.style.background=f>.6?"#93b07a":f>.3?"#ffb040":"#c4604a";br.append(i);
    const hn=document.createElement("span");hn.className="hn";hn.textContent=h;b.append(br,hn)}
   b.onclick=()=>aimPick(s.id);R_.append(b)}
  // brace for impact: no shot this round; the balls you wagered for, if you answer right, have a 70% chance to glance off
@@ -188,8 +188,8 @@ function ffHud(bot){const st=ST,me=meShip();
  if(!AIMV)st.sh.forEach((s,i)=>{const y=10+i*9,v=V_(s.id),gone=s.bye||(s.out&&(st.ph!=="rev"||v.sinkT));let nm=s.id===ME?"You":shipName(s);if(nm.length>12)nm=nm.slice(0,11)+"…";
   ctx.globalAlpha=gone?.42:1;T(nm,6,y,8,colOf(s),"left");if(gone)T(s.bye?"left":"sunk",92,y,8,"#a08a70","right");else ffBar(66,y-1.5,26,v.hp/st.fh);ctx.globalAlpha=1});
  if(me){const vm=V_(me.id);if(me.st>=2&&st.ph!=="rev"&&!me.out)T(`🔥 ${me.st} in a row · next ×${streakMult(me.st+1).toFixed(1)}`,8,LH-14-bot,8,"#ffb040","left");if(vm.emo&&rt-vm.emoT<2.5)T(vm.emo,44,LH-28-bot,11,"#fff2d0")}
- if(st.ph==="cat"||st.ph==="q"){const left=phLeft();T(String(Math.ceil(left/1000)),LW/2,12,16,left<(st.ph==="cat"?3000:5000)?"#ff6a4a":"#f0e0c0")}}
-function ffBar(x,y,w,f){ctx.fillStyle="#000b";ctx.fillRect((x-.6)*S,(y-.6)*S,(w+1.2)*S,3.6*S);ctx.fillStyle=f>.6?"#7ad04a":f>.3?"#ffb040":"#ff4a2a";ctx.fillRect(x*S,y*S,w*c01(f)*S,2.4*S)}
+ if(st.ph==="cat"||st.ph==="q"){const left=phLeft();T(String(Math.ceil(left/1000)),LW/2,12,16,left<(st.ph==="cat"?3000:5000)?"#d27a62":"#f0e0c0")}}
+function ffBar(x,y,w,f){ctx.fillStyle="#000b";ctx.fillRect((x-.6)*S,(y-.6)*S,(w+1.2)*S,3.6*S);ctx.fillStyle=barCol(f);ctx.fillRect(x*S,y*S,w*c01(f)*S,2.4*S)}
 function ffTags(){if(!CAM||FIN||!ST)return;const top=SHOT.k==="ff_top"||SHOT.k==="ff_ring",sh=SHOT.k==="shoulder";if(!top&&!sh)return;const fa=c01((time-SHOT.t0)/.5);
  for(const s of ST.sh){const v=V_(s.id);if(s.bye||(v.sinkT&&time-v.sinkT>3.5))continue;if(sh&&s.id!==FFAIM)continue;const m=shipM(s.id);if(!m)continue;const q=project(M.ap(m,[0,sh?31:24,2]));if(!q||q[1]<8)continue;
   const x=clamp(22,q[0],LW-22),y=q[1]-(sh?0:6);ctx.globalAlpha=fa*(v.sinkT?c01(1-(time-v.sinkT)/3.5):1);
