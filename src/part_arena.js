@@ -205,9 +205,11 @@ const sigC=()=>[OC[0]+(Math.random()-.5)*30,OC[1]+(Math.random()-.5)*30];
 function sigView(D,w){const E=CAM?CAM.eye:[0,20,60],T=CAM?CAM.tgt:[0,0,0],f=V.nz([T[0]-E[0],0,T[2]-E[2]]),x=(Math.random()-.5)*2*w;return[E[0]+f[0]*D-f[2]*x,E[2]+f[2]*D+f[0]*x,f]}
 function sigFire(force){const n=AR.name,s=AR.scen,[cx,cz]=sigC();
  if(n==="Blood Dusk"||s==="islands"){// a flock crosses low over the ships: crows at dusk, gulls in the cove
-  // the flock crosses the view in the camera's own frame (the camera sails with the ships, so a fixed flock would be left behind)
-  const B=[],gull=s==="islands";for(let i=0;i<(gull?12:22);i++)B.push({o:[(Math.random()-.5)*14,(Math.random()-.5)*3.5,(Math.random()-.5)*10],ph:Math.random()*6.28,f:7+Math.random()*4});
-  SIG.birds={t0:time,dur:11,D:30+Math.random()*12,h:3+Math.random()*3,sd:Math.random()<.5?-1:1,B,gull};
+  // a real flock in the world: gulls wheel round above the ships, crows cross the whole battle in a loose cloud
+  const gull=s==="islands",ids=Object.keys(LAY),C=[OC[0],OC[1]],R0=ids.length?ids.reduce((t,id)=>t+Math.hypot(LAY[id].x-C[0],LAY[id].z-C[1]),0)/ids.length:40,B=[];
+  const f=CAM?V.nz([CAM.tgt[0]-CAM.eye[0],0,CAM.tgt[2]-CAM.eye[2]]):[0,0,1],dir=Math.random()<.5?[-f[2],0,f[0]]:[f[2],0,-f[0]];
+  for(let i=0;i<(gull?11:24);i++)B.push({r:R0*(.55+Math.random()*.8),a0:Math.random()*6.283,w:(.16+Math.random()*.1)*(Math.random()<.5?-1:1),h:gull?9+Math.random()*7:7+Math.random()*4,o:[(Math.random()-.5)*14,(Math.random()-.5)*4,(Math.random()-.5)*10],ph:Math.random()*6.28,f:gull?4+Math.random()*1.5:8+Math.random()*3,gl:Math.random()*9});
+  const T=CAM?CAM.tgt:[C[0],0,C[1]];SIG.birds={t0:time,dur:gull?26:15,gull,B,C:gull?C:[T[0],T[2]],dir,L:gull?0:150};
   if(gull){for(let k=0;k<4;k++)tone(1200+Math.random()*500,.22,"sine",.014,.7,1.5+k*.7)}else for(let k=0;k<5;k++)nz(.16,.05,"bandpass",900,600,4,1+k*.5+Math.random()*.3)}
  else if(n==="Moonlit Calm"){const F=CAM?V.nz(V.sub(CAM.tgt,CAM.eye)):[0,0,-1];SIG.star={t0:rt,az:Math.atan2(F[0],-F[2])+(Math.random()-.5)*.6,el:.13+Math.random()*.07,daz:(Math.random()<.5?-1:1)*(.22+Math.random()*.08),del:-.07-Math.random()*.03};tone(1568,2.4,"sine",.008,1,.1);tone(2093,1.8,"sine",.005,1,.4)}
  else if(n==="Thunderstorm"){// a bolt strikes the sea beside the ships
@@ -252,7 +254,14 @@ function sigUpdate(dt){if(!SIG.rocks)sigReset();SIG.next-=dt;if(SIG.next<=0){SIG
  const D=SIG.deep;if(D){const a=time-D.t0;if(a>D.dur)SIG.deep=null;else if(Math.random()<dt*26){const c=[D.p0[0]+D.d[0]*D.sp*a,D.p0[1]+D.d[1]*D.sp*a],b=Math.random()*6.283,r=8+Math.random()*16;
    AP.push({p:[c[0]+Math.cos(b)*r,0,c[1]+Math.sin(b)*r],v:[(Math.random()-.5)*.4,0,(Math.random()-.5)*.4],life:4+Math.random()*3,max:7,sz:.16+Math.random()*.2,grow:0,g:0,k:"mote",sd:Math.random(),ph:Math.random()*6})}}}
 // the creature's shadow and the ice slab are drawn as scene particles
-function sigParticles(pq){const St=SIG.star;if(St&&CAM){const a=SIG.hold?.55:(rt-St.t0)/1.6,f=Math.sin(Math.PI*c01(a)),E=CAM.eye,dirAt=k=>{const az=St.az+St.daz*k,el=St.el+St.del*k;return[Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)]};
+// each bird is a few points in the world: a body and two wings that flap (gulls glide between beats), lit by the scene's fog and hidden behind sails
+function sigBirds(pq){const Bd=SIG.birds;if(!Bd)return;const a=time-Bd.t0,fa=c01(a/1.2)*c01((Bd.dur-a)/1.2);if(fa<=0)return;const col=Bd.gull?[.86,.85,.8]:[.05,.04,.045],tip=Bd.gull?[.18,.18,.2]:col,W=Bd.gull?1.9:1.7;
+ for(const b of Bd.B){let p,h;if(Bd.gull){const an=b.a0+b.w*a,r=b.r+Math.sin(a*.3+b.ph)*5;p=[Bd.C[0]+Math.cos(an)*r,b.h+Math.sin(a*.5+b.ph)*1.5,Bd.C[1]+Math.sin(an)*r];h=V.nz([-Math.sin(an)*Math.sign(b.w),0,Math.cos(an)*Math.sign(b.w)])}
+  else{const d=Bd.dir,x=-Bd.L/2+a*(Bd.L/Bd.dur);p=[Bd.C[0]+d[0]*x+b.o[0]*d[2]+b.o[2]*d[0]+Math.sin(a*.8+b.ph)*1.5,b.h+b.o[1]+Math.sin(a*1.4+b.ph)*.8,Bd.C[1]+d[2]*x-b.o[0]*d[0]+b.o[2]*d[2]];h=d}
+  const rt_=[-h[2],0,h[0]],gli=Bd.gull&&Math.sin(a*.7+b.gl)>.1,an=gli?.12+Math.sin(a*2+b.ph)*.04:Math.sin(a*b.f+b.ph)*.75,ca=Math.cos(an),sa=Math.sin(an),bank=Bd.gull?Math.sign(b.w)*.25:0;
+  pq(p,W*.09,0,col,0,fa);pq(V.add(p,V.sc(h,W*.2)),W*.06,0,col,0,fa);pq(V.add(p,V.sc(h,-W*.18)),W*.055,0,col,0,fa);
+  for(const sd of[-1,1])for(let j=1;j<=6;j++){const t=j/6,ext=t*W*.5,y=ext*(sa+bank*sd)-t*t*W*.06;pq([p[0]+rt_[0]*sd*ext*ca,p[1]+y,p[2]+rt_[2]*sd*ext*ca],W*(.07-t*.02),0,j>=5?tip:col,0,fa)}}}
+function sigParticles(pq){sigBirds(pq);const St=SIG.star;if(St&&CAM){const a=SIG.hold?.55:(rt-St.t0)/1.6,f=Math.sin(Math.PI*c01(a)),E=CAM.eye,dirAt=k=>{const az=St.az+St.daz*k,el=St.el+St.del*k;return[Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)]};
   for(let j=0;j<16;j++){const k=Math.max(0,a-j*.018),d=dirAt(k),q=[E[0]+d[0]*900,E[1]+d[1]*900,E[2]+d[2]*900];PL.push([q[0],q[1],q[2],j?3:5,0,1,.98,.9,1,-f*(1-j/16)*(j?.85:1),810000])}}const D=SIG.deep;if(D){const a=time-D.t0,f=c01(a/3)*c01((D.dur-a)/3),c=[D.p0[0]+D.d[0]*D.sp*a,D.p0[1]+D.d[1]*D.sp*a];
   const g=AR.w.glow||[.1,.6,.5],pu=.75+.25*Math.sin(time*1.7);
   for(let k=-4;k<=4;k++){const w=1-Math.abs(k)/5.5,q=[c[0]+D.d[0]*k*5.5,0,c[1]+D.d[1]*k*5.5];q[1]=waveH(q[0],q[2],time)+.05;pq(q,14*w+6,1,g,3+k*.1,-.42*f*w*pu);pq(q,6*w+2.5,1,[0,.01,.015],3.2+k*.1,.6*f*w)}
@@ -262,9 +271,6 @@ function sigParticles(pq){const St=SIG.star;if(St&&CAM){const a=SIG.hold?.55:(rt
   for(let j=0;j<4;j++)pq([q[0]+C.u[1]*(j-1.5)*B.R*.18,q[1]+j%2*B.H*.12,q[2]-C.u[0]*(j-1.5)*B.R*.18],B.R*.32,0,[.62,.74,.84],3.5,.95)}
  for(const r of SIG.rocks)if(r.dl<=0){pq(r.p,r.sz,0,[1,.62,.25],1,-1);pq(r.p,r.sz*3.2,0,[1,.35,.08],1,-.4);r.tr.forEach((q,k)=>pq(q,r.sz*(1-k*.08),0,[1,.4,.1],1,-.55*(1-k/10)))}}
 // flock, shooting star and the strike bolt are drawn flat over the frame
-function sigDraw(){o.save();o.globalAlpha=1;o.globalCompositeOperation="source-over";const Bd=SIG.birds;if(Bd&&CAM){const a=time-Bd.t0,f=c01(a/1.5)*c01((Bd.dur-a)/1.5),E=CAM.eye,F=V.nz(V.sub(CAM.tgt,E)),Rr=V.nz(V.cr(F,[0,1,0])),U=V.cr(Rr,F),x=Bd.sd*(-34+6.4*a);
-  o.lineWidth=1.3;o.strokeStyle=Bd.gull?`rgba(232,228,214,${.9*f})`:`rgba(6,3,4,${.95*f})`;o.beginPath();
-  for(const b of Bd.B){const lx=x+b.o[0]+Math.sin(a*.7+b.ph)*2,ly=Bd.h+b.o[1]+Math.sin(a*1.3+b.ph)*1.2,lz=Bd.D+b.o[2],q=project([E[0]+Rr[0]*lx+U[0]*ly+F[0]*lz,E[1]+Rr[1]*lx+U[1]*ly+F[1]*lz,E[2]+Rr[2]*lx+U[2]*ly+F[2]*lz]);if(!q)continue;
-   const s=Math.min(12,Math.max(2.4,250/q[2])),wv=Math.sin(a*b.f+b.ph)*.8;o.moveTo(q[0]-s,q[1]-s*wv*.6);o.lineTo(q[0],q[1]+s*.15);o.lineTo(q[0]+s,q[1]-s*wv*.6)}o.stroke()}
+function sigDraw(){o.save();o.globalAlpha=1;o.globalCompositeOperation="source-over";
  const St=SIG.strike;if(St){const a=SIG.hold?.02:rt-St.t0;if(Math.sin(a*60)>-.3||a<.08){const P=St.pts.map(project);o.lineJoin="round";
    for(const [w,c] of [[5,"rgba(150,170,255,.28)"],[2,"rgba(220,230,255,.9)"],[.8,"#fff"]]){o.lineWidth=w;o.strokeStyle=c;o.beginPath();let on=0;for(const q of P){if(!q){on=0;continue}on?o.lineTo(q[0],q[1]):o.moveTo(q[0],q[1]);on=1}o.stroke()}}}o.restore()}

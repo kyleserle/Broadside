@@ -4,7 +4,8 @@
 const PCOL=["#c9a55c","#c47c66","#7d9cb8","#8ea878","#a58bb0","#6fa59c"],PCOLF=PCOL.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
 const FFHP=n=>[30,30,30,30,28,26,25][Math.min(6,n)]||25,FF_R=n=>34+n*3.5,FFA=5000,FFB=10000;
 // every cannonball has this chance to miss: a little luck in every broadside
-const FFMISS=.2;
+// a ball never misses if you answered in the first half of the clock; after that its chance to miss climbs to 15% as the clock runs out
+const ffMiss=ms=>ms<0?.15:.15*c01((ms-TQ/2)/(TQ/2));
 // brace: instead of aiming, a ship braces for as many balls as it wagered; each of those has this chance to glance off. Twice a match.
 const FFGLANCE=.7,FFBRACES=2;
 const FFKEYS=["dn","out","srd","kb","tg","kills","nf","wst","dl","gl","brc","br","brf","bk","gb","bgl"];
@@ -27,9 +28,11 @@ function ffResolve(q){const order=ffLive(ST).sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms
   else{s.st=0;s.mult=1;s.dmg=0;s.miss=Math.max(1,Math.round(s.conf*.3));s.duds+=s.conf;s.lg.push(-s.conf)}
   if(s.tg==="BR"){s.brc=(s.brc||0)+1;if(s.ok)rem[s.id]=s.br=s.conf;else s.brf=1}}
  for(const s of order){if(s.tg==="BR")continue;if(s.out){s.nf=1;continue}const t=ST.sh.find(x=>x.id===s.tg);if(!t||!s.ok)continue;if(t.out||t.bye){s.wst=1;continue}
-  // the first balls into a braced ship meet the brace (70% glance off); the rest take the usual 20% miss
-  let d=0,bk=0,gb=0,gl=0;for(let k=0;k<s.dmg;k++){if(rem[t.id]>0){rem[t.id]--;bk++;if(Math.random()<FFGLANCE)gb++;else d++}else if(Math.random()<FFMISS)gl++;else d++}
-  Object.assign(s,{dl:d,gl,bk,gb});t.bgl+=gb;s.pts+=d;s.hits+=d;t.dn+=d;if(!d)continue;(H.hitBy[t.id]=H.hitBy[t.id]||[]).push(s.id);if(t.dn>=ST.fh){t.out=1;t.srd=ST.rd;t.kb=s.id;s.kills++}}}
+  // the first balls into a braced ship meet the brace (70% glance off); the rest may miss if the shooter answered late
+  const pm=ffMiss(s.ms);let d=0,bk=0,gb=0,gl=0;for(let k=0;k<s.dmg;k++){if(rem[t.id]>0){rem[t.id]--;bk++;if(Math.random()<FFGLANCE)gb++;else d++}else if(Math.random()<pm)gl++;else d++}
+  Object.assign(s,{dl:d,gl,bk,gb});t.bgl+=gb;s.pts+=d;s.hits+=d;t.dn+=d;if(!d)continue;(H.hitBy[t.id]=H.hitBy[t.id]||[]).push(s.id);if(t.dn>=ST.fh){t.out=1;t.srd=ST.rd;t.kb=s.id;s.kills++}}
+ // whatever brace was never used patches the hull: one point for every braced ball that didn't come, never past the starting hull
+ for(const s of ST.sh){s.heal=0;if(s.out||!(rem[s.id]>0))continue;const h=Math.min(rem[s.id],s.dn||0);if(h>0){s.heal=h;s.dn-=h}}}
 function ffRank(st){return[...st.sh].sort((a,b)=>(b.id===st.win)-(a.id===st.win)||(a.bye||0)-(b.bye||0)||(a.out||0)-(b.out||0)||(a.out&&b.out?(b.srd||0)-(a.srd||0):(a.dn||0)-(b.dn||0))||b.pts-a.pts||a.tms-b.tms)}
 // the reveal plan: every volley that went off this round, in answer order, spread across the overhead window
 function ffVolleys(st){return[...st.sh].filter(s=>!s.bye&&(!s.out||s.srd===st.rd)&&!s.nf&&s.tg&&s.tg!=="BR").sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms).map(s=>({id:s.id,tg:s.tg,ok:s.ok,wst:s.wst,n:s.ok?s.dmg:s.conf,dl:s.dl||0,gl:s.gl||0,bk:s.bk||0,gb:s.gb||0}))}
@@ -42,7 +45,7 @@ function ffFeat(st,L){const me=st.sh.find(s=>s.id===ME);if(me&&me.tg==="BR"){con
 function onRevFF(st){const plan=ffPlan(st),t0=plan.ff.t0,me=st.sh.find(s=>s.id===ME),bm=!!(me&&me.tg==="BR"&&!me.bye),f=bm?null:ffFeat(st,plan.list);REVN=0;FLOATS=[];
  for(const s of st.sh)V_(s.id).hatch=s.br&&s.id!==ME?{t0:time-9}:null;
  // each ship's hull after this round is a floor: balls take it down to there and no further; it sinks when that floor is zero
- for(const s of st.sh){const v=V_(s.id);v.fl=hullOf(s);if(v.hp<v.fl)v.hp=v.fl;v.bsh=s.br||0;v.ba=0}
+ for(const s of st.sh){const v=V_(s.id);v.fl=hullOf(s)-(s.heal||0);if(v.hp<v.fl)v.hp=v.fl;v.bsh=s.br||0;v.ba=0}
  const shields=()=>{for(const s of st.sh)V_(s.id).bsh=s.br||0};
  if(bm)ffBraceScene(st,me,t0);
  else if(f){const o={f:f.id,t:f.tg},k=ffPovPick();later(()=>setShot(k,true,{...o,own:k==="v_inc"?null:f.id}),Math.max(0,t0-450));later(()=>ffVolley(st,f,1),t0);
@@ -51,6 +54,8 @@ function onRevFF(st){const plan=ffPlan(st),t0=plan.ff.t0,me=st.sh.find(s=>s.id==
  // everyone glides up to the overhead together, on the host's clock
  later(()=>{setShot("ff_top",false,{dur:2,keep:1});shields()},t0+FFA);
  for(const v of plan.list)later(()=>ffVolley(st,v,0,v===f),v.at);
+ // near the end of the overhead, ships with brace to spare patch their hulls
+ for(const s of st.sh)if(s.heal>0)later(()=>ffHeal(s),t0+FFA+FFB-2600);
  // then, once the overhead is done, each ship that went down this round gets its scene, and everyone watches
  ffSunk(st).forEach((s,i)=>{const at=t0+FFA+FFB+i*SINKD;later(()=>setShot("v_sink",false,{dur:1.3,id:s.id,an:Math.random()*6.28}),at);later(()=>ffSinkScene(st,s),at+1100)});
  later(()=>ffSettle(st),plan.total-500)}
@@ -135,6 +140,7 @@ function ffGlance(b){const p=b.b,v=LAY[b.to]?V_(b.to):null;if(v)v.bfl=time;const
 function ffSink(id){const v=V_(id);if(v.sinkT)return;v.sinkT=time;v.sinkSp=1.2;v.boost=1}
 function ffSinkScene(st,s){const k=sinkPick(s.id,st.rd),kb=st.sh.find(x=>x.id===s.kb),me=s.id===ME;sinkScene(s.id,k);
  word(me?"YOU'RE SUNK!":"SUNK!",`${me?"you":shipName(s)} ${SINKS[k][1]}${kb?` · sunk by ${kb.id===ME?"you":shipName(kb)}`:""}`,"red",36,3.2,.24);if(me){bad();hitFeel(12)}else if(kb&&kb.id===ME)good()}
+function ffHeal(s){const v=V_(s.id);v.fl=hullOf(s);v.hp=Math.min(ST&&ST.fh||HP,v.hp+s.heal);healFx(s.id,s.heal);if(s.id===ME)word("REPAIRED",`unused brace repairs ${plural(s.heal,"point")} of hull`,"green",36,2)}
 function ffSettle(st){for(const s of st.sh){const v=V_(s.id);v.hp=hullOf(s);if(s.out)ffSink(s.id)}}
 function ffRows(st,R_){const me=meShip(),rows=[...st.sh].filter(s=>!s.bye&&(!s.out||s.srd===st.rd)).sort((a,b)=>(b===me)-(a===me)||(a.ms<0)-(b.ms<0)||a.ms-b.ms);
  for(const s of rows){const d=document.createElement("div");d.className=(s.ok&&!s.nf&&!s.wst&&s.dl?"ok":"no")+" ffr";d.style.borderLeft=`4px solid ${colOf(s)}`;const a=document.createElement("span"),q=document.createElement("q"),b=document.createElement("em");

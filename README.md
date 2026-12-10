@@ -54,6 +54,8 @@ The free Supabase plan allows 200 players connected at once. A paused free proje
 
 - Before each question, every captain aims in secret at one rival (the aim row above the powder numbers). Targets stay with the host until the reveal.
 - Volleys land in answer order. A ship sunk by a faster rival never fires, and shots at a ship that has already gone down are wasted.
+- Answer in the first half of the clock and every ball hits. After that, each ball's chance to miss climbs from 0% to 15% as the clock runs out.
+- Twice a match a captain can brace instead of aiming: answer right and the balls wagered for each have a 70% chance to glance off. Every braced ball that never comes repairs one point of hull, never past the starting hull.
 - Hull is 30 with three ships, down to 22 with six. A ship can lose at most a third of its hull in one round (hits past that glance off), so nobody can be sunk before round 4, however many rivals aim at it.
 - The reveal is about 15 seconds: five on one volley (your own, or the one that sank you), then the whole round again from overhead, with every ship's name in its seat colour, a hull bar under it, and each ball trailing its shooter's colour.
 - Sunk captains watch the rest of the game. Last ship afloat wins; if several are afloat after ten rounds, the strongest hull wins.

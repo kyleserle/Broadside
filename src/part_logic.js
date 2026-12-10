@@ -813,6 +813,7 @@ function drawParticles(cam,ids,fl){if(!PR)return;PL.length=0;{const dv=V.nz(V.su
   case"smoke":{const z=Math.min(p.sz,p.cap||3.2),in_=c01((p.max-p.life)*(p.col_?1.5:4)),age=1-a;let col=[c[0]/255*.5,c[1]/255*.48,c[2]/255*.46];if(p.warm)col=lerp3([.42,.2,.08],col,c01(age*(p.col_?6:3)));const nf_=c01((Math.sqrt(d2(p.p,E))-z*.8)/(z*2.5)),hf=OVH?c01((OVH-p.p[1])/(OVH*.6)):1;if(nf_*hf<.01)break;
    pq(p.p,z*1.15,0,col,5+(p.sd||0)*.9,nf_*hf*(p.col_?a*in_*.4:(p.bank?Math.min(a*1.6,1)*c01((p.max-p.life)*1.2)*.26:a*in_*.5)));break}
   case"core":pq(p.p,p.sz,0,[1,.85,.55],1,-.9*a);break;
+  case"heal":{const fk=.6+.4*Math.sin(time*14+p.ph);pq(p.p,p.sz*(1+.3*fk),0,[.55,.95,.5],1,-a*fk*.9);pq(p.p,p.sz*.4,0,[.9,1,.85],0,-a*fk);break}
   case"ember":{const fk=.6+.4*Math.sin(time*23+p.ph);pq(p.p,.07,0,[1,.55,.18],0,-a*fk);break}
   case"shock":pq(p.p,p.sz,0,[1,.7,.35],1,-a*.7);break;
   case"mist":pq(p.p,p.sz,0,[c[0]/255*.55,c[1]/255*.58,c[2]/255*.6],3,a*.22);break;
@@ -926,10 +927,21 @@ function castText(t,x,y,px,kind,al="center"){t=cwT(t);const P=kind==="green"?["#
  o.fillStyle=P[3];for(let d=4;d>=1;d--)o.fillText(t,x+d*u*.35,y+d*u);o.lineWidth=Math.max(1.2,px*.07);o.strokeStyle=P[3];o.strokeText(t,x,y);
  o.fillStyle=P[0];o.fillText(t,x,y-u*.8);const g=o.createLinearGradient(0,y-px*.4,0,y+px*.36);g.addColorStop(0,P[0]);g.addColorStop(.42,P[1]);g.addColorStop(1,P[2]);o.fillStyle=g;o.fillText(t,x,y);o.letterSpacing="0px"}
 function tagText(t,x,y,col){T(t,x,y,8.5,col)}
+// repairs: green motes rise off the hull in the world, and little pixel crosses float up over the ship with the points it got back
+const HEALS=[];
+function healFx(id,n){HEALS.push({id,n,t:rt});tone(660,.18,"sine",.03,.4);tone(880,.22,"sine",.025,.4,.12);tone(1320,.3,"sine",.015,.5,.24);
+ const m=shipM(id),v=V_(id);if(!m)return;const S=SHIPT[v.t]||WS,I=S.info;
+ for(let i=0;i<26+n*4;i++){const z=I.ZB+2+Math.random()*(I.ZS-I.ZB-4),q=M.ap(m,[(Math.random()-.5)*2*S.HX(z,I.DECK),I.DECK+.5+Math.random()*2,z]),l=1.4+Math.random()*1.4;
+  P.push({p:q,v:[(Math.random()-.5)*.4,1.4+Math.random()*1.8,(Math.random()-.5)*.4],life:l,max:l,col:[150,230,140],sz:.12+Math.random()*.08,grow:0,g:0,kind:"heal",ph:Math.random()*9})}}
+function healDraw(){if(!CAM)return;for(let i=HEALS.length;i--;){const h=HEALS[i],k=(rt-h.t)/2.2;if(k>=1){HEALS.splice(i,1);continue}const m=shipM(h.id);if(!m)continue;const q=project(M.ap(m,[0,26,2]));if(!q)continue;
+  const al=c01(k*6)*c01((1-k)*3),px=Math.max(1,Math.round(S)),cr=(x,y,u)=>{x=Math.round(x*S);y=Math.round(y*S);ctx.fillStyle="#0b1308";ctx.fillRect(x-u*px-px,y-u*3*px-px,(2*u+1)*px+2*px,(6*u+1)*px+2*px);ctx.fillRect(x-u*3*px-px,y-u*px-px,(6*u+1)*px+2*px,(2*u+1)*px+2*px);
+   ctx.fillStyle="#9fd486";ctx.fillRect(x-u*px,y-u*3*px,(2*u+1)*px,(6*u+1)*px);ctx.fillRect(x-u*3*px,y-u*px,(6*u+1)*px,(2*u+1)*px)};
+  ctx.globalAlpha=al;for(let j=0;j<3;j++){const kk=(k*1.4+j*.33)%1;ctx.globalAlpha=al*c01((1-kk)*3)*c01(kk*8);cr(q[0]+(j-1)*9+Math.sin(rt*3+j)*1.5,q[1]-6-kk*22,j===1?1.6:1)}
+  ctx.globalAlpha=al;T(`+${h.n}`,clamp(22,q[0]+12,LW-12),q[1]-20-k*10,10,"#bcd3a6","left");ctx.globalAlpha=1}}
 function hud(){
  const inGame=ST&&ST.ph!=="lobby"&&!(FIN&&FIN.lose&&time-FIN.t0>1.9),bot=LB*LBH;
  if(inGame&&ST.kr){if(!FIN)krHud(bot)}
- else if(inGame&&ST.ff){ffPort();ffShield();if(!FIN)ffHud(bot);ffTags()}
+ else if(inGame&&ST.ff){ffPort();ffShield();if(!FIN)ffHud(bot);ffTags();healDraw()}
  else if(inGame&&ST.sh.length===2){const me=meShip()||ST.sh[0],th=rivalOf(me),vm=V_(me.id),vt=V_(th.id);
   hullBar(8,LH-12-bot,70,vm.hp/HP,`${me.id===ME?"YOU":shipName(me).toUpperCase()} ${Math.round(vm.hp)}`,colOf(me));if(me.st>=2&&ST.ph!=="rev")T(`🔥 ${me.st} in a row · next ×${streakMult(me.st+1).toFixed(1)}`,8,LH-26-bot,8,"#ffb040","left");
   hullBar(LW-78,LH-12-bot,70,vt.hp/HP,`${shipName(th).toUpperCase()} ${Math.round(vt.hp)}`,colOf(th),"right");if(th.st>=2&&ST.ph!=="rev")T(`🔥 ${th.st} in a row`,LW-8,LH-26-bot,8,"#ffb040","right");
