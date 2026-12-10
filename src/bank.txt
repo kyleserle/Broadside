@@ -183,15 +183,12 @@ Music|Genres|Which US city is called the birthplace of jazz?|New Orleans|1
 Music|Festivals|Which guitarist played The Star-Spangled Banner at Woodstock?|Jimi Hendrix;Hendrix|3
 Music|Shanties|In the old sea shanty, what shall we do with the what sailor?|Drunken;Drunken sailor;The drunken sailor|1
 Music|Shanties|Which whaling song did Nathan Evans turn into a viral hit in 2021?|Wellerman;Soon May the Wellerman Come|3
-Sports|Football|Which club has won the most European Cup and Champions League titles?|Real Madrid|1
-Sports|Football|Which country has won the most men's World Cups?|Brazil|1
-Sports|Football|Who scored the Hand of God goal in 1986?|Diego Maradona;Maradona|1
-Sports|Football|Which player has won the most Ballon d'Or awards?|Lionel Messi;Messi|1
-Sports|Football|Which country won the 2010 FIFA World Cup?|Spain|2
-Sports|Football|Which English club is nicknamed The Toffees?|Everton|3
+Sports|Soccer|Which club has won the most European Cup and Champions League titles?|Real Madrid|1
+Sports|Soccer|Which country has won the most men's World Cups?|Brazil|1
+Sports|Soccer|Who scored the Hand of God goal in 1986?|Diego Maradona;Maradona|1
+Sports|Soccer|Which player has won the most Ballon d'Or awards?|Lionel Messi;Messi|1
 Sports|Tennis|On what surface is the French Open played?|Clay|1
 Sports|Tennis|Who has won the most men's Grand Slam singles titles?|Novak Djokovic;Djokovic|2
-Sports|Tennis|Who won the Wimbledon women's singles a record nine times?|Martina Navratilova;Navratilova|3
 Sports|Golf|Which golf major is played every year at Augusta National?|The Masters;Masters|2
 Sports|Golf|What is a score of three under par on one hole called?|Albatross;Double eagle|3
 Sports|Basketball|With which team did Michael Jordan win all six of his NBA titles?|Chicago Bulls;Bulls|1
@@ -212,7 +209,6 @@ Sports|Boxing|What was Muhammad Ali's birth name?|Cassius Clay;Cassius Marcellus
 Sports|Darts|What is the highest score possible with three darts?|180|2
 Sports|Ice hockey|Which player is known as The Great One?|Wayne Gretzky;Gretzky|2
 Sports|Sailing|What is the oldest trophy in international sport, raced for by yachts?|America's Cup;Americas Cup|2
-Sports|Cycling|What pattern is the jersey of the best climber in the Tour de France?|Polka dot;Polka dots;Polka-dot|3
 Sports|Snooker|What is the maximum break in snooker without a free ball?|147|3
 Food & drink|Cheese|Which Italian cheese goes on a classic Margherita pizza?|Mozzarella|1
 Food & drink|Cheese|Which country does Manchego cheese come from?|Spain|2
@@ -508,11 +504,8 @@ Music|Musicals|Which Andrew Lloyd Webber musical is set in the Paris Opera House
 Music|Musicals|Which musical features the songs Defying Gravity and Popular?|Wicked|2
 Music|Records|Which band's Their Greatest Hits 1971 to 1975 is the best-selling album in the US?|Eagles;The Eagles|3
 Music|Festivals|Which English music festival is held on a farm in Somerset?|Glastonbury|2
-Sports|Football|Which country hosted the 2022 FIFA World Cup?|Qatar|1
-Sports|Football|Which player is known as CR7?|Cristiano Ronaldo;Ronaldo|1
-Sports|Football|Which country won the first FIFA World Cup, in 1930?|Uruguay|2
-Sports|Football|Which Brazilian is the only player to win three World Cups?|Pele|2
-Sports|Football|Which Dutch club did Johan Cruyff star for before Barcelona?|Ajax|3
+Sports|Soccer|Which country hosted the 2022 FIFA World Cup?|Qatar|1
+Sports|Soccer|Which player is known as CR7?|Cristiano Ronaldo;Ronaldo|1
 Sports|Tennis|Which Grand Slam tournament is played on grass?|Wimbledon|1
 Sports|Tennis|What is a score of zero called in tennis?|Love|1
 Sports|Tennis|Which Swiss player won eight Wimbledon men's titles?|Roger Federer;Federer|1
@@ -1334,37 +1327,21 @@ Music|Shanties|Who sang (Sittin' On) The Dock of the Bay?|Otis Redding;Redding|2
 Music|Shanties|Which Gordon Lightfoot song tells of a 1975 shipwreck on Lake Superior?|The Wreck of the Edmund Fitzgerald;Edmund Fitzgerald|3
 Music|Shanties|Which Beach Boys song begins We come on the sloop?|Sloop John B|3
 Music|Shanties|Which Scottish song asks to carry the lad that's born to be king over the sea to Skye?|Skye Boat Song;The Skye Boat Song|3
-Sports|Football|Which country won the 2022 FIFA World Cup?|Argentina|1
-Sports|Football|Which English club is nicknamed the Red Devils?|Manchester United;Man United;Man Utd|1
-Sports|Football|Which London club is nicknamed the Gunners?|Arsenal|1
-Sports|Football|Which club plays its home games at Anfield?|Liverpool|1
-Sports|Football|Which club plays at the Camp Nou?|Barcelona;FC Barcelona;Barca|1
-Sports|Football|How many players does each team have on the pitch?|11|1
-Sports|Football|What colour card means a player is sent off?|Red|1
-Sports|Football|Which country won the 1966 World Cup at Wembley?|England|1
-Sports|Football|Which manager won 13 Premier League titles with Manchester United?|Alex Ferguson;Sir Alex Ferguson;Ferguson|1
-Sports|Football|Which country won the 2014 FIFA World Cup?|Germany|2
-Sports|Football|Which country won the 2018 FIFA World Cup?|France|2
-Sports|Football|Which country won Euro 2016?|Portugal|2
-Sports|Football|Which Italian club is nicknamed the Old Lady?|Juventus|2
-Sports|Football|Which German club plays at the Allianz Arena?|Bayern Munich;Bayern;Bayern Munchen|2
-Sports|Football|Which 5,000-to-1 outsiders won the Premier League in 2016?|Leicester City;Leicester|2
-Sports|Football|Who became England's all-time top men's goalscorer in 2023?|Harry Kane;Kane|2
-Sports|Football|Which French star was sent off for a headbutt in the 2006 World Cup final?|Zinedine Zidane;Zidane|2
-Sports|Football|What is the Glasgow derby between Celtic and Rangers called?|Old Firm;The Old Firm|2
-Sports|Football|Which award goes to the top scorer at a World Cup?|Golden Boot;Golden Shoe|2
-Sports|Football|Which country has won the most Women's World Cups?|United States;USA;US;America|2
+Sports|Soccer|Which country won the 2022 FIFA World Cup?|Argentina|1
+Sports|Soccer|Which English club is nicknamed the Red Devils?|Manchester United;Man United;Man Utd|1
+Sports|Soccer|Which London club is nicknamed the Gunners?|Arsenal|1
+Sports|Soccer|Which club plays its home games at Anfield?|Liverpool|1
+Sports|Soccer|Which club plays at the Camp Nou?|Barcelona;FC Barcelona;Barca|1
+Sports|Soccer|How many players does each team have on the pitch?|11|1
+Sports|Soccer|What colour card means a player is sent off?|Red|1
+Sports|Soccer|Which country won the 1966 World Cup at Wembley?|England|1
+Sports|Soccer|Which 5,000-to-1 outsiders won the Premier League in 2016?|Leicester City;Leicester|2
 Sports|Tennis|Which Spanish player won the French Open 14 times?|Rafael Nadal;Nadal|1
 Sports|Tennis|What is a serve that the receiver cannot touch called?|Ace|1
 Sports|Tennis|What is the score called when both players have 40?|Deuce|1
 Sports|Tennis|Which Scot won Wimbledon in 2013, the first British man to do so in 77 years?|Andy Murray;Murray|1
 Sports|Tennis|Which Grand Slam is played at Flushing Meadows?|US Open|2
 Sports|Tennis|Which Grand Slam tournament comes first in the calendar year?|Australian Open|2
-Sports|Tennis|What is the men's international team competition in tennis called?|Davis Cup|2
-Sports|Tennis|Which Swede won five Wimbledon titles in a row from 1976?|Bjorn Borg;Borg|2
-Sports|Tennis|Which American star famously yelled You cannot be serious! at an umpire?|John McEnroe;McEnroe|2
-Sports|Tennis|Which German won all four Grand Slams and Olympic gold in 1988?|Steffi Graf;Graf|2
-Sports|Tennis|Which Spaniard beat Novak Djokovic in the Wimbledon finals of 2023 and 2024?|Carlos Alcaraz;Alcaraz|2
 Sports|Golf|What is a score of two under par on a hole called?|Eagle|1
 Sports|Golf|What is a score of one over par on a hole called?|Bogey|1
 Sports|Golf|What colour jacket is given to the winner of the Masters?|Green|1
@@ -1441,8 +1418,6 @@ Sports|Ice hockey|What is it called when one player scores three goals in a game
 Sports|Ice hockey|How many players per side are on the ice, including the goalie?|6|2
 Sports|Cycling|In which city does the Tour de France traditionally finish?|Paris|1
 Sports|Cycling|Which American cyclist was stripped of seven Tour de France titles?|Lance Armstrong;Armstrong|1
-Sports|Cycling|What colour jersey does the points leader wear in the Tour de France?|Green|2
-Sports|Cycling|Which Grand Tour awards a pink jersey to its leader?|Giro d'Italia;Giro;Tour of Italy|2
 Sports|Snooker|Which ball is worth the most points in snooker?|Black|1
 Sports|Snooker|How many red balls are on the table at the start of a frame?|15|2
 Sports|Darts|How many points is a bullseye worth?|50|2
@@ -1559,7 +1534,6 @@ Food & drink|Coffee|What is the most widely grown species of coffee bean?|Arabic
 Food & drink|Coffee|Which coffee comes from beans that have passed through a civet?|Kopi luwak;Civet coffee|3
 Food & drink|Tea|What is Japanese powdered green tea called?|Matcha|1
 Food & drink|Tea|What is the Indian spiced milk tea called?|Chai;Masala chai|1
-Food & drink|Tea|Which Indian hill town gives its name to a fine black tea?|Darjeeling|2
 Food & drink|Tea|Which herbal tea is drunk through a metal straw in Argentina?|Yerba mate;Mate|2
 Food & drink|Tea|Which aged, fermented tea comes from Yunnan in China?|Pu-erh;Pu'er;Puer|3
 Food & drink|Wine|Which Italian sparkling wine comes from the Veneto?|Prosecco|1
@@ -1762,7 +1736,6 @@ Art & books|Novels|Who wrote Ulysses?|James Joyce;Joyce|3
 Art & books|Novels|Who wrote Mrs Dalloway?|Virginia Woolf;Woolf|3
 Art & books|Novels|Which novelist wrote Middlemarch under a man's name?|George Eliot;Mary Ann Evans|3
 Art & books|Novels|Who wrote Catch-22?|Joseph Heller;Heller|3
-Art & books|Novels|Who wrote Things Fall Apart?|Chinua Achebe;Achebe|3
 Art & books|Novels|Who wrote The Kite Runner?|Khaled Hosseini;Hosseini|3
 Art & books|Sea tales|Who wrote Twenty Thousand Leagues Under the Seas?|Jules Verne;Verne|1
 Art & books|Sea tales|Which epic by Homer follows a hero's ten-year voyage home?|The Odyssey;Odyssey|1
@@ -2414,3 +2387,124 @@ Pop culture|Music stars|Which singer wore a white swan dress to the 2001 Oscars?
 Pop culture|Music stars|Which British band featured Robbie Williams and Gary Barlow?|Take That|2
 Pop culture|Music stars|Which teen idol from Canada was known for the song Complicated?|Avril Lavigne;Avril|1
 Pop culture|Music stars|Which BTS song was their first all-English single, in 2020?|Dynamite|2
+Sports|Tennis|What colour must players wear at Wimbledon?|White|1
+Sports|Tennis|Which treat with cream is traditionally eaten at Wimbledon?|Strawberries;Strawberries and cream|1
+Sports|Tennis|Which tennis-playing sisters are named Venus and Serena?|Williams;The Williams sisters;Williams sisters|1
+Sports|Tennis|In which city is the Australian Open played?|Melbourne|1
+Sports|Tennis|In which city is the French Open played?|Paris|1
+Sports|Tennis|What is the name for a serve that clips the net and lands in, so it is taken again?|Let|1
+Sports|Tennis|What comes after 15 and 30 in tennis scoring?|40;Forty|1
+Sports|Tennis|What do you call it when a player wins all four Grand Slams in one year?|Grand Slam;Calendar Grand Slam;Golden Slam|2
+Sports|Tennis|How many sets must a man win to take a Grand Slam singles match?|3;Three|1
+Sports|Tennis|What is the line at the back of the court called?|Baseline|1
+Sports|Tennis|What do you call a shot hit before the ball bounces?|Volley|1
+Sports|Tennis|What is a serve called when the server fails twice in a row?|Double fault|1
+Sports|Tennis|Which Serbian player has won the Australian Open a record ten times?|Novak Djokovic;Djokovic|1
+Sports|Tennis|Which Japanese player won four Grand Slam singles titles between 2018 and 2021?|Naomi Osaka;Osaka|2
+Sports|Tennis|In which city is the US Open played?|New York;New York City;NYC|1
+Sports|Basketball|Which league is the top professional basketball league in North America?|NBA;National Basketball Association|1
+Sports|Basketball|What is it called when a player dunks the ball forcefully through the hoop?|Slam dunk;Dunk|1
+Sports|Basketball|Which basketball team, famous for tricks and comedy, tours the world?|Harlem Globetrotters;Globetrotters|1
+Sports|Basketball|Which Greek star is nicknamed the Greek Freak?|Giannis Antetokounmpo;Giannis;Antetokounmpo|2
+Sports|Basketball|Which NBA team is based in Boston?|Boston Celtics;Celtics|1
+Sports|Basketball|Which very tall Chinese star played centre for the Houston Rockets?|Yao Ming;Yao|2
+Sports|Basketball|What number did Michael Jordan famously wear for the Bulls?|23|1
+Sports|Basketball|Which centre was nicknamed Shaq?|Shaquille O'Neal;O'Neal;Shaquille Oneal;Shaq|1
+Sports|Basketball|What is it called when a player takes too many steps without dribbling?|Travelling;Traveling;Travel|1
+Sports|Basketball|Which women's basketball league in the US began play in 1997?|WNBA|2
+Sports|Basketball|Which Serbian centre led the Denver Nuggets to the 2023 NBA title?|Nikola Jokic;Jokic;Jokić|2
+Sports|American football|Which NFL team is nicknamed America's Team?|Dallas Cowboys;Cowboys|2
+Sports|American football|What shape is an American football?|Oval;Prolate spheroid;Ellipse|1
+Sports|American football|Which player throws the ball and leads the offence?|Quarterback;QB|1
+Sports|American football|What is it called when the defence tackles the quarterback behind the line?|Sack|1
+Sports|American football|Which NFL team is based in Kansas City?|Kansas City Chiefs;Chiefs|1
+Sports|American football|How many points is a safety worth?|2;Two|2
+Sports|American football|What is the scoring zone at each end of the field called?|End zone;Endzone|1
+Sports|American football|Which singer headlined the 2024 Super Bowl halftime show?|Usher|2
+Sports|American football|In American football, how many players does each team have on the field?|11;Eleven|2
+Sports|American football|Which Kansas City quarterback won Super Bowls in 2020, 2023 and 2024?|Patrick Mahomes;Mahomes|1
+Sports|Baseball|What is the championship series of Major League Baseball called?|World Series;The World Series|1
+Sports|Baseball|How many bases are there on a baseball diamond, including home plate?|4;Four|1
+Sports|Baseball|What do you call a hit that lets the batter run all the way around the bases?|Home run;Homer|1
+Sports|Baseball|Which team plays at Wrigley Field?|Chicago Cubs;Cubs|1
+Sports|Baseball|Which player stands on the mound and throws to the batter?|Pitcher|1
+Sports|Baseball|What do you call four balls pitched outside the strike zone, giving the batter first base?|Walk;Base on balls|1
+Sports|Baseball|Which song is traditionally sung during the seventh-inning stretch?|Take Me Out to the Ball Game|1
+Sports|Baseball|Which Los Angeles team moved from Brooklyn in 1958?|Dodgers;Los Angeles Dodgers|2
+Sports|Golf|What is the name of the short grass around the hole?|Green;Putting green|1
+Sports|Golf|What is the club used to roll the ball into the hole?|Putter|1
+Sports|Golf|What is a hole completed in a single shot called?|Hole in one;Ace|1
+Sports|Golf|What is the sand-filled hazard on a golf course called?|Bunker;Sand trap|1
+Sports|Golf|What small peg holds the ball up for the first shot of a hole?|Tee|1
+Sports|Golf|What is the expected number of strokes for a hole called?|Par|1
+Sports|Golf|Which Northern Irish golfer completed the career Grand Slam at the 2025 Masters?|Rory McIlroy;McIlroy|2
+Sports|Golf|What is the person who carries a golfer's clubs called?|Caddie;Caddy|1
+Sports|Olympics|Which country's athletes walk in first at the Olympic opening ceremony?|Greece|1
+Sports|Olympics|What is lit at the start of the Olympics and carried in a relay beforehand?|Olympic flame;Flame;Torch;Olympic torch|1
+Sports|Olympics|What colour medal is given for second place?|Silver|1
+Sports|Olympics|How often are the Summer Olympics held, in years?|4;Four;Every four years|1
+Sports|Olympics|Which winter sport involves sliding stones across ice towards a target?|Curling|1
+Sports|Olympics|Which winter event combines cross-country skiing and rifle shooting?|Biathlon|1
+Sports|Olympics|Which sliding sport sees athletes go down an ice track head first on a small sled?|Skeleton|2
+Sports|Olympics|Which water sport is a team game played in a pool with goals?|Water polo|1
+Sports|Olympics|Which board sport made its Olympic debut on ocean waves in 2021?|Surfing|2
+Sports|Olympics|Which dance-like sport with battles made its Olympic debut in Paris in 2024?|Breaking;Breakdancing;Breakdance|1
+Sports|Olympics|Which Jamaican sprinter won the 100 metres at three straight Olympics?|Usain Bolt;Bolt|1
+Sports|Swimming|Which swimming stroke is done face down with both arms moving together over the water?|Butterfly;Fly|1
+Sports|Swimming|Which swimming stroke is done on your back?|Backstroke;Back stroke|1
+Sports|Swimming|In a medley, which stroke is swum last?|Freestyle;Front crawl;Crawl|2
+Sports|Swimming|How long is an Olympic swimming pool, in metres?|50;Fifty|1
+Sports|Swimming|Which American has won the most Olympic swimming golds of any woman?|Katie Ledecky;Ledecky|2
+Sports|Athletics|In a relay, what is passed from one runner to the next?|Baton|1
+Sports|Athletics|Which event involves jumping over a bar with a long flexible pole?|Pole vault;Pole vaulting|1
+Sports|Athletics|Which jumping event has a hop, a step and a jump?|Triple jump|1
+Sports|Athletics|What is the shortest sprint race at the Olympics?|100 metres;100m;100 meters|1
+Sports|Athletics|How many metres is one lap of a standard outdoor track?|400;400 metres;400m|1
+Sports|Athletics|Which throwing event uses a spear-like implement?|Javelin|1
+Sports|Athletics|Which famous marathon is run every April from Hopkinton to its city?|Boston Marathon;Boston|2
+Sports|Motorsport|What do F1 cars stop for in the pit lane during a race?|Tyres;Tires;Pit stop;New tyres|1
+Sports|Motorsport|Which German won seven F1 titles, five of them with Ferrari?|Michael Schumacher;Schumacher|1
+Sports|Motorsport|What colour flag tells drivers there is danger and no overtaking?|Yellow|2
+Sports|Motorsport|Which British F1 team is famous for its papaya orange cars?|McLaren|2
+Sports|Motorsport|Which Netflix series made Formula 1 popular in America?|Drive to Survive;Formula 1: Drive to Survive|1
+Sports|Motorsport|Which motorsport sees cars race off-road on gravel, snow and forest stages?|Rally;Rallying|1
+Sports|Motorsport|Which Italian motorcycle legend won nine world titles and wore number 46?|Valentino Rossi;Rossi|2
+Sports|Boxing|Which part of the body may boxers not hit below?|Belt;Waist;The belt|1
+Sports|Boxing|What do the letters KO stand for in boxing?|Knockout;Knock out|1
+Sports|Boxing|Which boxing film character played by Sylvester Stallone fights Apollo Creed?|Rocky;Rocky Balboa|1
+Sports|Boxing|Which British boxer is nicknamed the Gypsy King?|Tyson Fury;Fury|2
+Sports|Boxing|Which American boxer, nicknamed Money, retired unbeaten at 50-0?|Floyd Mayweather;Mayweather|1
+Sports|Ice hockey|What is the black rubber disc used in ice hockey called?|Puck|1
+Sports|Ice hockey|What is the area where players sit after a foul called?|Penalty box;Sin bin;Box|1
+Sports|Ice hockey|Which country has won the most Olympic men's ice hockey golds?|Canada|2
+Sports|Ice hockey|Which Canadian city's NHL team is the Maple Leafs?|Toronto|1
+Sports|Ice hockey|What is the miracle of the 1980 Winter Olympics, when US students beat the Soviets, called?|Miracle on Ice;The Miracle on Ice|2
+Sports|Cricket|How many players are on a cricket team?|11;Eleven|1
+Sports|Cricket|What is the person who throws the ball at the stumps called?|Bowler|1
+Sports|Cricket|How many runs are scored when the ball crosses the boundary without bouncing?|6;Six|1
+Sports|Cricket|Which country won the first men's Cricket World Cup, in 1975?|West Indies|2
+Sports|Cricket|What is the Indian franchise T20 league called?|IPL;Indian Premier League|1
+Sports|Rugby|What shape is a rugby ball?|Oval|1
+Sports|Rugby|What is the tightly bound pushing contest between forwards called?|Scrum|1
+Sports|Rugby|What is the New Zealand rugby team called?|All Blacks;The All Blacks|1
+Sports|Rugby|Which country's rugby team is called the Springboks?|South Africa|1
+Sports|Rugby|Which country's rugby team is called the Wallabies?|Australia|1
+Sports|Combat sports|What do the letters UFC stand for?|Ultimate Fighting Championship|2
+Sports|Combat sports|Which Japanese martial art's name means empty hand?|Karate|2
+Sports|Combat sports|Which Korean martial art is known for high kicks and is an Olympic sport?|Taekwondo;Tae kwon do|1
+Sports|Combat sports|What is the highest coloured belt in most martial arts?|Black;Black belt|1
+Sports|Combat sports|Which Irish fighter was the first to hold UFC titles in two divisions at once?|Conor McGregor;McGregor|2
+Sports|Other|In which sport do you try to knock down ten pins?|Bowling;Ten-pin bowling;Tenpin bowling|1
+Sports|Other|Which sport is played on horseback with mallets?|Polo|1
+Sports|Other|In which sport do players use a racket in a walled court and hit a small rubber ball off the front wall?|Squash|1
+Sports|Other|Which team sport is played with a flying disc and end zones?|Ultimate;Ultimate frisbee|2
+Sports|Other|Which fast-growing paddle sport combines tennis, badminton and table tennis?|Pickleball|1
+Sports|Other|What is table tennis also called, after the sound of the ball?|Ping pong;Ping-pong|1
+Sports|Other|Which sport, like basketball but with no dribbling, has positions such as GA and GS?|Netball|2
+Sports|Other|In bowling, what is it called when you knock down all ten pins with your first ball?|Strike|1
+Sports|Other|What is the name of the yearly sled dog race across Alaska?|Iditarod;Iditarod Trail|2
+Sports|Other|In which sport would you perform an ollie or a kickflip?|Skateboarding;Skateboard|1
+Sports|Other|Which skateboarder became famous for landing the first 900 in 1999?|Tony Hawk;Hawk|1
+Sports|Other|Which sport has a bullseye and a board split into numbered sections?|Darts|1
+Sports|Other|In which sport do riders compete in dressage and show jumping?|Equestrian;Equestrianism;Horse riding|1
+Sports|Other|Which sport uses a foil, an épée and a sabre?|Fencing|1

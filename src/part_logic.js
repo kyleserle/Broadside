@@ -295,7 +295,7 @@ setInterval(()=>{if(H||!GR)return;const t=now();
  if(ST.ph==="cat"&&myPick&&!me.c)GR.emit("pick",{rd:ST.rd,c:myPick,tg:FFAIM}).catch(()=>{});
  if(ST.ph==="q"&&myAns!=null&&!me.a)GR.emit("ans",{rd:ST.rd,txt:myAns,el:MYEL}).catch(()=>{});
  if(me.gone&&!me.bye)GR.emit("seat",mine()).catch(()=>{})},1000);
-function resetBattle(){FIN=null;CS=null;INTRO=null;for(const k in vis)delete vis[k];BALLS.length=0;P.length=0;DEB.length=0;FALLS.length=0;WORDS.length=0;FLASH.length=0;TIMERS.forEach(clearTimeout);TIMERS.length=0;TS=1;orbSp=1;navReset();FADE=null;demoDamage();setShot("demo",true)}
+function resetBattle(){FIN=null;CS=null;for(const k in PULL)delete PULL[k];INTRO=null;for(const k in vis)delete vis[k];BALLS.length=0;P.length=0;DEB.length=0;FALLS.length=0;WORDS.length=0;FLASH.length=0;TIMERS.forEach(clearTimeout);TIMERS.length=0;TS=1;orbSp=1;navReset();FADE=null;demoDamage();setShot("demo",true)}
 function leaveGame(){clearInterval(mySeatTimer);aimClose(1);if(GR){const g=GR,bye=H&&!H.solo&&ST?g.emit("state",{...ST,bye:1,sq:++SQ}):!H?g.emit("seat",{bye:1}):Promise.resolve();Promise.resolve(bye).catch(()=>{}).finally(()=>g.leave().catch(()=>{}))}GR=null;hostLostAt=0;if(H&&ROOM)ROOM.presence({host:null}).catch(()=>{});H=null;ST=null;HOSTPEER=null;lastKey="";$('qp').hidden=true;resetBattle()}
 const TIMERS=[];const later=(f,ms)=>{const id=setTimeout(()=>{TIMERS.splice(TIMERS.indexOf(id),1);f()},ms);TIMERS.push(id)};
 // ---------------- client state handling
@@ -487,7 +487,7 @@ function turnAt(pl){const L=pl.list[pl.list.length-1];return L?L.at+300+L.n*120+
 const sstep=u=>u*u*u*(u*(u*6-15)+10);
 const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // in the Maelstrom the ships are carried round at the whirlpool's own pace (AR.spin times the usual orbit)
-const omNow=()=>NAV&&NAV.mode==="ring"?OM*.55*(AR&&AR.spin?1.6:1):OM*(AR&&AR.spin||1),wMax=()=>Math.max(WMAX,omNow()*1.5);
+const omNow=()=>NAV&&NAV.mode==="ring"?OM*.55*(AR&&AR.spin?2.4:1):OM*(AR&&AR.spin||1),wMax=()=>Math.max(WMAX,omNow()*1.5);
 const navR=()=>NAV.mode==="ring"?NAV.r:ORB_R;
 // each slot wanders a little, on its own slow rhythm: the circle breathes in and out, ships surge ahead and fall back, the lanes drift.
 // Driven by the shared phase (not by random numbers), so it plays the same for everyone.
@@ -512,7 +512,7 @@ function stepNav(dt){const dd=dt*orbSp,n=NAV;if(dd<=0)return;if(n.mode==="line")
 function shipIds(){return ST&&ST.ph!=="lobby"&&ST.sh.length?ST.sh.map(s=>s.id):["d0","d1"]}
 function bandOf(id){if(id==="d1")return 1;if(id==="d0"||!ST)return 0;if(ST.sh.some(s=>s.id===ME))return id===ME?0:1;return Math.max(0,ST.sh.findIndex(s=>s.id===id))%2}
 function layout(){const L={},ids=shipIds();
- ids.forEach((id,i)=>{const sh=NAV.sh[i%NAV.sh.length],d=[Math.cos(sh.a),Math.sin(sh.a)],yw=.015*Math.sin(time*.41+i*2.1)+.006*Math.sin(time*.83+i*.7);L[id]={x:sh.x,z:sh.z,yaw:Math.atan2(-d[0],-d[1])+yw,hd:d,tr:sh.w,sp:sh.s}});if(krOn())L.KR={x:OC[0],z:OC[1],yaw:0,hd:[1,0],tr:0,sp:0};if(CS)csLay(L);return L}
+ ids.forEach((id,i)=>{const sh=NAV.sh[i%NAV.sh.length],d=[Math.cos(sh.a),Math.sin(sh.a)],yw=.015*Math.sin(time*.41+i*2.1)+.006*Math.sin(time*.83+i*.7);L[id]={x:sh.x,z:sh.z,yaw:Math.atan2(-d[0],-d[1])+yw,hd:d,tr:sh.w,sp:sh.s}});if(krOn())L.KR={x:OC[0],z:OC[1],yaw:0,hd:[1,0],tr:0,sp:0};if(CS)csLay(L);for(const id in PULL)if(L[id]){const q=PULL[id];L[id]={x:q.x,z:q.z,yaw:Math.atan2(-q.hd[0],-q.hd[1]),hd:q.hd,tr:0,sp:q.sp,cs:1}}return L}
 let LAY={};
 function shipB(id){const p=LAY[id];return p?M.ch(M.T(p.x,0,p.z),M.Ry(p.yaw)):null}
 function shipM(id){const p=LAY[id],v=V_(id);if(!p)return null;
@@ -710,7 +710,7 @@ function camFor(){const a=time-SHOT.t0,ids=shipIds(),A=ids[0],B=ids[1],me=ST&&ST
   case"i_miss":{const g=dg();return{eye:loc(g.t,[g.st*26,8,-22+a]),tgt:loc(g.t,[g.st*3,3,0]),fov:54}}
   case"view":return{eye:loc(SHOT.id,SHOT.e),tgt:loc(SHOT.id,SHOT.g),fov:SHOT.fov||45};
   case"dbg":return{eye:SHOT.e,tgt:SHOT.g,fov:SHOT.fov||50};
-  case"sink":{const id=FIN&&FIN.lose;if(!id||!LAY[id])break;const s=-sideToward(id,FIN.win);return{eye:loc(id,[s*36,12,-26+a*1.4]),tgt:loc(id,[0,4,0]),fov:46}}
+  case"sink":{const id=FIN&&FIN.lose;if(!id||!LAY[id])break;if(PULL[id]){const C=[SEA.vx[0],0,SEA.vx[1]],q=LAY[id],f=Math.atan2(q.z-C[2],q.x-C[0])-.5;if(SHOT.f0==null)SHOT.f0=f;const g=SHOT.f0+a*.12;return{eye:[C[0]+Math.cos(g)*62,26,C[2]+Math.sin(g)*62],tgt:[q.x*.6+C[0]*.4,-4,q.z*.6+C[2]*.4],fov:50}}const s=-sideToward(id,FIN.win);return{eye:loc(id,[s*36,12,-26+a*1.4]),tgt:loc(id,[0,4,0]),fov:46}}
   case"fin":{const id=FIN&&FIN.lose;if(!id||!LAY[id])break;const b=shipB(id),s=FIN.side||1;return{eye:M.ap(b,[s*15,9,-13]),tgt:M.ap(b,[s*(PX0+1.2),3.4,PZ+.5]),fov:42}}}
  const ang=time*.035;return{eye:[C[0]+Math.sin(ang)*72,17,C[2]+Math.cos(ang)*72],tgt:[C[0],5,C[2]],fov:52}}
 // blends swing around the scene on an arc, lifting a little, instead of cutting straight through the ships

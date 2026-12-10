@@ -99,9 +99,10 @@ function ffHatches(){if(!RD||!ST||!ST.ff||ST.ph!=="rev")return;
    for(const sd of[-1,1]){const x=sd*(S.HX(z,y1)+.04),cl=Math.atan2(S.HX(z,I.PY-.3)-S.HX(z,y1),.62),a=lerp(1.2,cl,u);RD.draw(lidBuf(S,band,sd),M.ch(m,M.T(x,y1,z),M.Rz(sd*a)))}});
 }}
 // ---- seven ways to go down, each a short scene in the ship's own frame, the same for everyone watching
-const SINKS=[["settle","goes down"],["capsize","capsizes"],["keg","blows up · the powder magazine"],["split","breaks in two"],["bow","plunges bow first"],["stern","slides under stern first"],["burn","burns to the waterline"]],SINKD=6800;
-function sinkPick(id,rd){let h=(rd||1)*7919;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return h%SINKS.length}
-function sinkScene(id,k){const v=V_(id);if(!LAY[id]||v.ks||v.hide)return;const S=sw(id),I=S.info,T0=time,sd=k%2?1:-1,kind=SINKS[k][0],dk=(a,b,c)=>c01((a-b)/(c-b)),W=(x,y,z)=>M.ap(shipM(id),[x,y,z]);
+const SINKS=[["settle","goes down"],["capsize","capsizes"],["keg","blows up · the powder magazine"],["split","breaks in two"],["bow","plunges bow first"],["stern","slides under stern first"],["burn","burns to the waterline"],["whirl","is dragged into the maelstrom"]],SINKD=6800;
+const PULL={};// ships the whirlpool has hold of: their position overrides the sailing layout
+function sinkPick(id,rd){if(AR&&AR.spin)return 7;let h=(rd||1)*7919;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return h%7}
+function sinkScene(id,k){const v=V_(id);if(!LAY[id]||v.ks||v.hide)return;if(AR&&AR.spin)k=7;if(k===7)return whirlSink(id);const S=sw(id),I=S.info,T0=time,sd=k%2?1:-1,kind=SINKS[k][0],dk=(a,b,c)=>c01((a-b)/(c-b)),W=(x,y,z)=>M.ap(shipM(id),[x,y,z]);
  const brk=(ax,ry,gap)=>{v.split={cz:-1+Math.random()*2,ax:0,ry:0,gap:0,to:[ax,ry,gap],t0:time}};
  const blast=(q,big)=>{addDebris(q,[0,1,0],big?40:18,1);crack();crunch(0,1);splash([q[0],0,q[2]],24,1.6);shake=Math.max(shake,id===ME?7:3.5);flash=Math.max(flash,big?.3:.1);if(big){boom(1.2);noise(1.6,.4,180)}
   for(let i=0;i<(big?70:24);i++){const f=big?1.6:1;P.push({p:[...q],v:[(Math.random()-.5)*14*f,2+Math.random()*12*f,(Math.random()-.5)*14*f],life:.7+Math.random()*.7,max:1.4,col:[255,140+Math.random()*90,50],sz:.5+Math.random()*.7,grow:2,g:2,kind:"fire"})}
@@ -138,7 +139,7 @@ function ffGlance(b){const p=b.b,v=LAY[b.to]?V_(b.to):null;if(v)v.bfl=time;const
  const L=7+Math.random()*7,dx=out[0]*.75+fd[0]*.5,dz=out[2]*.75+fd[2]*.5,nb=[p[0]+dx*L,0,p[2]+dz*L];nb[1]=waveH(nb[0],nb[2],time);
  BALLS.push({a:[...p],b:nb,t:0,dur:.45+L/60,h:2+Math.random()*2,to:null,from:b.from,plop:1,ov:b.ov,col:b.col});
  tone(1500+Math.random()*300,.09,"triangle",.03,.5);tone(720,.14,"square",.012,.6);noise(.06,.05,4200)}
-function ffSink(id){const v=V_(id);if(v.sinkT)return;v.sinkT=time;v.sinkSp=1.2;v.boost=1}
+function ffSink(id){const v=V_(id);if(v.sinkT)return;if(AR&&AR.spin&&LAY[id]&&!v.hide)return whirlSink(id);v.sinkT=time;v.sinkSp=1.2;v.boost=1}
 function ffSinkScene(st,s){const k=sinkPick(s.id,st.rd),kb=st.sh.find(x=>x.id===s.kb),me=s.id===ME;sinkScene(s.id,k);
  word(me?"YOU'RE SUNK!":"SUNK!",`${me?"you":shipName(s)} ${SINKS[k][1]}${kb?` · sunk by ${kb.id===ME?"you":shipName(kb)}`:""}`,"red",36,3.2,.24);if(me){bad();hitFeel(12)}else if(kb&&kb.id===ME)good()}
 function ffHeal(s){const v=V_(s.id);v.fl=hullOf(s);v.hp=Math.min(ST&&ST.fh||HP,v.hp+s.heal);healFx(s.id,s.heal);if(s.id===ME)word("REPAIRED",`unused brace repairs ${plural(s.heal,"point")} of hull`,"green",36,2)}
@@ -243,12 +244,14 @@ function csFire(from,to,k){const sd=sideToward(from,to),pr=portPos(from,sd,k);if
   hz=TI.ZB+3+Math.random()*(TI.ZS-TI.ZB-6),hy=TI.WL+.8+Math.random()*1.6,bl=[hs*T.hx(hz,hy),hy,hz],hit=M.ap(mt,bl),d=Math.hypot(hit[0]-pr.pos[0],hit[2]-pr.pos[2]);
  muzzle(pr.pos,from,.55,M.dir(pr.m,[sd,0,0]));BALLS.push({a:pr.pos,b:hit,bl,t:0,dur:.3+d/100,h:.4+d*.01,to,from,fin:1,n:10})}
 const csBroad=(t,from,to,n=10,gap=.1)=>{const E=[];for(let k=0;k<n;k++)E.push([t+k*gap,()=>csFire(from,to,k)]);return E};
-const csSink=(t,id,k)=>[t,()=>{const s=FIN.st.sh.find(x=>x.id===id);sinkScene(id,k);word("SUNK!",`${id===ME?"you":shipName(s||{})} ${SINKS[k][1]}`,"red",30,2.4,.24)}];
+const csSink=(t,id,k)=>[t,()=>{const s=FIN.st.sh.find(x=>x.id===id);if(AR&&AR.spin)k=7;sinkScene(id,k);word("SUNK!",`${id===ME?"you":shipName(s||{})} ${SINKS[k][1]}`,"red",30,2.4,.24)}];
 // cameras: a chase from behind and above, a low one running ahead and looking back, and fixed set-ups
 function csChase(id,back,up,side,ahead){const p=LAY[id];if(!p)return null;const h=[p.hd[0],0,p.hd[1]],n=[-h[2],0,h[0]];
  return{eye:wet([p.x-h[0]*back+n[0]*side,up,p.z-h[2]*back+n[2]*side]),tgt:[p.x+h[0]*ahead,3,p.z+h[2]*ahead],fov:50}}
 const csFix=(e,t,fov=48)=>({eye:wet(e),tgt:t,fov});
 function csScene(st,w,L){const n=L.length,an=(st.e||1)%628/100;CS={t0:time,w,L,pos:{},C:[OC[0],OC[1]],F:[Math.cos(an),Math.sin(an)],N:[-Math.sin(an),Math.cos(an)],ev:[],n};
+ // in the Maelstrom each scene is laid out so the whirlpool sits where it can take the beaten ships without swallowing the winner
+ if(AR&&AR.spin){const q=[[0,45],[55,12],[0,0],[0,45]][n-1]||[0,60];CS.C=[SEA.vx[0]-CS.F[0]*q[0]-CS.N[0]*q[1],SEA.vx[1]-CS.F[1]*q[0]-CS.N[1]*q[1]]}
  const W=w.id,ev=CS.ev,at=(t,f)=>ev.push([t,f]);let path,cam,dur;
  if(n===1){// the ram: she gathers way and drives her bow through the last ship's side, which breaks in two
   const X=L[0];csPut(X,0,0,0,1);const ta=6.5,a0=-50,a1=-15;
@@ -270,14 +273,14 @@ function csScene(st,w,L){const n=L.length,an=(st.e||1)%628/100;CS={t0:time,w,L,p
  else if(n===4){// the powder train: one broadside into a fleet lashed close, and the fire runs from magazine to magazine
   [[-15,-6],[-15,6],[15,-6],[15,6]].forEach((p,i)=>csPut(L[i],p[0],p[1],1,0));const v=4;
   path=t=>[-14+t*v,-62,1,0,v/5];
-  ev.push(...csBroad(1.6,W,L[0],10,.1),[3,()=>word("THE POWDER GOES UP","","gold",30,2,.3)]);[0,1,2,3].forEach((i,j)=>ev.push(csSink(3+j*1.15,L[i],2)));
+  ev.push(...csBroad(1.6,W,L[0],10,.1),[3,()=>AR&&AR.spin?word("THE MAELSTROM TAKES THEM","","gold",30,2,.3):word("THE POWDER GOES UP","","gold",30,2,.3)]);[0,1,2,3].forEach((i,j)=>ev.push(csSink(3+j*1.15,L[i],2)));
   cam=t=>{const k=Math.min(1,t/12);return csFix(csW(-48+k*8,-92+k*10,12-k*2),csW(0,-10,5),48)};dur=13.5}
  else{// the gauntlet: she sails down between their lines firing both broadsides, and leaves them burning astern
   const A=[];L.forEach((id,i)=>{const sd=i%2?-1:1,a=-32+i*16;A.push(a);csPut(id,a,sd*19,-1,0)});const v=6.5,a0=-52;
   path=t=>[a0+t*v,0,1,0,v/5];const K=[0,1,3,4,6];
   L.forEach((id,i)=>{const tt=(A[i]-4-a0)/v;ev.push(...csBroad(tt,W,id,8,.08),csSink(tt+1.2,id,K[i%K.length]))});
   cam=t=>t<6.2?csChase(W,52,36,0,40):csChase(W,-48,6,12,-14);dur=Math.max(14,(A[n-1]-4-a0)/v+6)}
- CS.path=path;CS.cam=cam;CS.dur=dur;ev.sort((a,b)=>a[0]-b[0]);
+ if(AR&&AR.spin){dur+=3;if(n!==3){const c0=cam,last=L[n-1];cam=t=>PULL[last]&&!V_(last).hide?whirlCam(last,t):c0(t)}}CS.path=path;CS.cam=cam;CS.dur=dur;ev.sort((a,b)=>a[0]-b[0]);
  for(const s of st.sh)if(s.out){const v=V_(s.id);v.hide=1}
  csStep(0)}
 function csStep(t){const p=CS.path(t);csPut(CS.w.id,p[0],p[1],p[2],p[3],p[4]);for(const e of CS.ev)if(!e.done&&t>=e[0]){e.done=1;e[1]()}}
@@ -287,3 +290,21 @@ function ffTbRev(st,R_){WORDS.length=0;const me=meShip(),T=st.sh.filter(s=>!s.by
   a.append(`${s.id===ME?"You":shipName(s)}: `);q.textContent=s.txt?`“${s.txt}”`:"no answer";a.append(q,s.ok?" ✓":" ✗");b.textContent=s.id===st.tbw?"first right · wins":s.ok?"right, but slower":"wrong";d.append(a,b);R_.append(d)}
  setShot("ff_top",false,{dur:1.6});const w=st.sh.find(s=>s.id===st.tbw);
  later(()=>{if(w){word(w.id===ME?"YOU TAKE IT":"TIE BROKEN",w.id===ME?"first right answer":`${shipName(w)} answered first`,"gold",40,2.4);if(w.id===ME)good();else if(me&&st.tbset&&st.tbset.includes(ME))bad()}else{word("ALL WRONG","another question","dim",38,2)}},700)}
+// the Maelstrom's sinking: the whirlpool takes hold, the ship is drawn round and down the funnel ever faster,
+// spun on her own keel and heeled hard into the wall of water, then sucked under at the throat
+function whirlSink(id){const v=V_(id),p=LAY[id];if(!p)return;const S=sw(id),I=S.info,T0=time,C=[SEA.vx[0],SEA.vx[1]],r0=Math.max(6,Math.hypot(p.x-C[0],p.z-C[1])),T=5.5+r0/30,a0=Math.atan2(p.hd[1],p.hd[0]);
+ let th=Math.atan2(p.z-C[1],p.x-C[0]);const th0=th;v.sinkT=time;v.sinkSp=.001;v.boost=1;
+ const ev=[[.15,()=>{tone(55,1.8,"sawtooth",.05,.5);noise(2.2,.25,240)}],[.4,()=>noise(T,.3,160)],[T-1.4,()=>{const q=M.ap(shipM(id),[0,I.WL,(I.ZB+I.ZS)/2]);splash([q[0],0,q[2]],30,1.8);tone(48,2.4,"sawtooth",.05,.6)}]].map(e=>({t:e[0],f:e[1]}));
+ PULL[id]={x:p.x,z:p.z,hd:p.hd,sp:0};
+ v.ks=(v2,dt)=>{const a=time-T0,u=c01(a/T);for(const e of ev)if(!e.done&&a>=e.t){e.done=1;e.f()}
+  if(a>T+.3){v.hide=1;return}
+  const r=Math.max(1.2,r0*(1-Math.pow(u,1.5))),om=.25+14/(r+4);th+=om*Math.min(dt,.05)*Math.min(1,a/.8);
+  const sp=2*Math.PI*2.2*u*u,al=a0+(th-th0)+sp,hd=[Math.cos(al),Math.sin(al)],x=C[0]+r*Math.cos(th),z=C[1]+r*Math.sin(th);
+  PULL[id]={x,z,hd,sp:om*r/5};
+  // heel toward the throat: which way that is depends on which side of the keel the centre lies as she spins
+  const tc=[C[0]-x,C[1]-z],side=hd[0]*tc[1]-hd[1]*tc[0]>0?1:-1;v.heel+=((side*(8+40*u))-v.heel)*Math.min(1,dt*3);v.hv=0;
+  v.pitch=-22*sstep(c01((u-.6)/.4));v.sink=Math.pow(c01((u-.55)/.45),1.4)*16;
+  if(Math.random()<dt*30){const q=M.ap(shipM(id),[(Math.random()<.5?-1:1)*(S.HX(0,I.WL)+.3),I.WL,I.ZB+Math.random()*(I.ZS-I.ZB)]);P.push({p:[q[0],waveH(q[0],q[2],time)+.1,q[2]],v:[(Math.random()-.5)*2,1+Math.random()*2.5,(Math.random()-.5)*2],life:1,max:1,col:[210,220,225],sz:.25+Math.random()*.2,grow:.3,g:6,kind:"spray"})}}}
+// a view from the rim of the whirlpool, turning slowly, following a ship down the funnel
+function whirlCam(id,t){const C=[SEA.vx[0],0,SEA.vx[1]],q=LAY[id];if(!q)return null;const f=Math.atan2(q.z-C[2],q.x-C[0])-.5;if(CS.wf==null)CS.wf=f-t*.12;const g=CS.wf+t*.12;
+ return{eye:[C[0]+Math.cos(g)*62,26,C[2]+Math.sin(g)*62],tgt:[q.x*.6+C[0]*.4,-4,q.z*.6+C[2]*.4],fov:50}}
