@@ -119,7 +119,7 @@ function hostAns(id,rd,txt,el){if(!H||ST.ph!=="q"||rd!==ST.rd)return;const s=ST.
  H.ans[id]={txt,ms:Math.max(0,ms)};s.a=1;pushState()}
 // the reveal: each ship's volley in answer order. Shared by host timing and every client's cameras.
 const TBV=3;// tie-breaker: full broadsides the winner fires
-function revPlan(st){if(st.ff)return ffPlan(st);let order=[...st.sh].sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);let t=1700+(st.wait||0);const list=[];
+function revPlan(st){if(st.ff)return st.tb?{list:[],total:4400}:ffPlan(st);let order=[...st.sh].sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);let t=1700+(st.wait||0);const list=[];
  if(st.tb&&st.tbw){const w=st.sh.find(s=>s.id===st.tbw);if(w)return{list:[{id:w.id,at:t,n:TBV*10,dur:3000+TBV*2300,tb:1}],total:t+3000+TBV*2300+600}}
  if(st.kr){if(st.tb&&!st.tbw)return{list:[],total:t+600};
   // the fleet's hits in answer order; every wrong answer shares one short slot (your own misfire, then the kraken's lash)
@@ -131,6 +131,8 @@ function revPlan(st){if(st.ff)return ffPlan(st);let order=[...st.sh].sort((a,b)=
 const normC=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[^a-z]/g,"");
 function judgeQ(txt,q){if(q.c==="Flags"&&typeof FLAGNAMES!=="undefined"){const n=normC(txt);if(FLAGNAMES.has(n)&&!String(q.a).replace(/^!/,"").split(";").some(a=>normC(a)===n))return false}return JUDGE.judge(txt,q.a)}
 function hostReveal(){const q=H.qs[ST.rd-1];if(H.daily&&!H.practice&&!dailyRes())jset(DKEY,{done:0,pts:0});ST.ph="rev";ST.q={c:q.c,s:q.s,t:q.q,a:JUDGE.display(q.a)};
+ if(ST.ff&&ST.tb){ST.wait=0;for(const s of ST.sh){const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&ST.tbset&&ST.tbset.includes(s.id)&&judgeQ(A.txt,q)?1:0}
+  const w=ST.sh.filter(s=>s.ok).sort((a,b)=>a.ms-b.ms)[0];if(w)ST.tbw=w.id;H.nextAt=now()+revPlan(ST).total;pushState();return}
  if(ST.ff){ffResolve(q);ST.wait=0;const pl=ffPlan(ST);H.nextAt=now()+pl.total;pushState();return}
  if(ST.tb){ST.wait=0;for(const s of ST.sh){const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;s.dmg=0;s.miss=0;s.slow=0;s.mult=1}
   if(ST.tbset)for(const s of ST.sh)if(!ST.tbset.includes(s.id))s.ok=0;const right=ST.sh.filter(s=>s.ok).sort((a,b)=>a.ms-b.ms),w=right[0];
@@ -147,7 +149,7 @@ function hostReveal(){const q=H.qs[ST.rd-1];if(H.daily&&!H.practice&&!dailyRes()
  if(ST.rd===1&&!ARENAS[ST.ar||0].noIntro)H.turnAt=now()+turnAt(pl);H.nextAt=now()+pl.total;pushState()}
 // ---- tie-breaker: when the duel ends level, sudden-death questions with no powder to bet. First right answer wins
 // (the faster one if both are right); the winner fires three full broadsides and the duel is theirs. Wrong all round: go again.
-function tieLevel(){if(ST.ff)return false;const live=ST.sh.filter(s=>!s.gone&&!s.bye);if(ST.kr){if(ST.kdead)return false;const top=Math.max(...live.map(s=>s.pts));const T=live.filter(s=>s.pts===top);if(T.length<2)return false;ST.tbset=T.map(s=>s.id);return true}return live.length===2&&live[0].pts===live[1].pts}
+function tieLevel(){if(ST.ff){const L=ffLive(ST);if(L.length<2)return false;const top=Math.min(...L.map(s=>s.dn||0)),T=L.filter(s=>(s.dn||0)===top);if(T.length<2)return false;ST.tbset=T.map(s=>s.id);return true}const live=ST.sh.filter(s=>!s.gone&&!s.bye);if(ST.kr){if(ST.kdead)return false;const top=Math.max(...live.map(s=>s.pts));const T=live.filter(s=>s.pts===top);if(T.length<2)return false;ST.tbset=T.map(s=>s.id);return true}return live.length===2&&live[0].pts===live[1].pts}
 function tbQuestion(){const used=new Set(H.qs.map(q=>q.q)),r=rng(H.seed+ST.rd*7919),cats=H.sel&&H.sel.length?H.sel:null;
  const pick=f=>{const L=QB.filter(q=>!used.has(q[2])&&f(q));return L.length?L[Math.floor(r()*L.length)]:null};
  const q=pick(q=>(!cats||cats.includes(q[0]))&&(q[4]||2)<=2)||pick(q=>(q[4]||2)<=2)||pick(()=>true);return{c:q[0],s:q[1],q:q[2],a:q[3],d:q[4]||2}}
@@ -157,7 +159,7 @@ function hostTieBreak(){const q=tbQuestion();ST.tb=(ST.tb||0)+1;ST.rd++;H.qs[ST.
  for(const s of ST.sh){const B=H.bots[s.id];if(!B||(ST.tbset&&!ST.tbset.includes(s.id)))continue;const right=r()<B.acc+(2-(q.d||2))*.16;H.plan[s.id]={ansIn:3500+(1-B.spd)*9000+r()*4000,txt:botText(q,right,r)}}
  ST.ph="q";ST.q={c:q.c,s:q.s,t:q.q};H.phStart=now();H.deadline=H.phStart+TQ;pushState()}
 function hostOver(){ST.ph="over";delete ST.hold;const live=ST.sh.filter(s=>!s.gone);let w=null;
- if(ST.ff){delete ST.win;w=ffRank(ST).find(s=>!s.bye)||null;ST.win=w?w.id:"";ST.forfeit=ST.sh.filter(s=>!s.bye).length===1&&ST.sh.length>1?1:0;pushState();setLobbyPresence();return}
+ if(ST.ff){delete ST.win;w=(ST.tbw&&ST.sh.find(s=>s.id===ST.tbw&&!s.bye))||ffRank(ST).find(s=>!s.bye)||null;ST.win=w?w.id:"";ST.forfeit=ST.sh.filter(s=>!s.bye).length===1&&ST.sh.length>1?1:0;pushState();setLobbyPresence();return}
  if(ST.kr){const L=ST.sh.filter(s=>!s.bye),best=[...L].sort((a,b)=>b.pts-a.pts||a.tms-b.tms)[0];w=ST.tbw?ST.sh.find(s=>s.id===ST.tbw):best||null;ST.win=w?w.id:"";ST.forfeit=L.length===1&&ST.sh.length>1?1:0;pushState();setLobbyPresence();return}
  if(live.length===1)w=live[0];else if(ST.sunk)w=ST.sh.find(s=>s.id!==ST.sunk);else if(ST.tbw)w=ST.sh.find(s=>s.id===ST.tbw);else{const[a,b]=ST.sh;if(a&&b){if(a.pts!==b.pts)w=a.pts>b.pts?a:b;else if(a.tms!==b.tms)w=a.tms<b.tms?a:b}}
  ST.win=w?w.id:"";ST.forfeit=live.length===1&&ST.sh.length>1?1:0;pushState();setLobbyPresence()}
@@ -176,7 +178,7 @@ function hostTick(){if(!H||!ST)return;const t=now(),dt=Math.max(0,t-(H.lastT||t)
   if(t>=H.deadline+grace||actS().every(s=>H.picks[s.id]))hostToQ()}
  else if(ST.ph==="q"){for(const id in H.plan){const p=H.plan[id];if(p.txt&&t>=H.phStart+p.ansIn&&!H.ans[id])hostAns(id,ST.rd,p.txt)}
   if(t>=H.deadline+grace||actS().every(s=>H.ans[s.id]))hostReveal()}
- else if(ST.ph==="rev"&&t>=H.nextAt){if(ST.ff){if(ffLive(ST).length<2||ST.rd>=ST.n)hostOver();else hostNextRound()}else if(ST.sunk||ST.tbw)hostOver();else if(ST.rd>=ST.n||ST.kdead)tieLevel()&&(ST.tb||0)<12?hostTieBreak():hostOver();else hostNextRound()}
+ else if(ST.ph==="rev"&&t>=H.nextAt){if(ST.ff){if(ST.tbw||ffLive(ST).length<2)hostOver();else if(ST.rd>=ST.n)tieLevel()&&(ST.tb||0)<12?hostTieBreak():hostOver();else hostNextRound()}else if(ST.sunk||ST.tbw)hostOver();else if(ST.rd>=ST.n||ST.kdead)tieLevel()&&(ST.tb||0)<12?hostTieBreak():hostOver();else hostNextRound()}
  if(t-(H.lastPush||0)>1500&&GR)pushState()}
 setInterval(hostTick,100);
 function pushState(){if(!H)return;H.lastPush=now();ST.sq=++SQ;ST.left=ST.ph==="cat"||ST.ph==="q"?Math.max(0,Math.round(H.deadline-now())):ST.ph==="intro"?Math.max(0,Math.round(H.nextAt-now())):0;
@@ -293,7 +295,7 @@ setInterval(()=>{if(H||!GR)return;const t=now();
  if(ST.ph==="cat"&&myPick&&!me.c)GR.emit("pick",{rd:ST.rd,c:myPick,tg:FFAIM}).catch(()=>{});
  if(ST.ph==="q"&&myAns!=null&&!me.a)GR.emit("ans",{rd:ST.rd,txt:myAns,el:MYEL}).catch(()=>{});
  if(me.gone&&!me.bye)GR.emit("seat",mine()).catch(()=>{})},1000);
-function resetBattle(){FIN=null;INTRO=null;for(const k in vis)delete vis[k];BALLS.length=0;P.length=0;DEB.length=0;FALLS.length=0;WORDS.length=0;FLASH.length=0;TIMERS.forEach(clearTimeout);TIMERS.length=0;TS=1;orbSp=1;navReset();FADE=null;demoDamage();setShot("demo",true)}
+function resetBattle(){FIN=null;CS=null;INTRO=null;for(const k in vis)delete vis[k];BALLS.length=0;P.length=0;DEB.length=0;FALLS.length=0;WORDS.length=0;FLASH.length=0;TIMERS.forEach(clearTimeout);TIMERS.length=0;TS=1;orbSp=1;navReset();FADE=null;demoDamage();setShot("demo",true)}
 function leaveGame(){clearInterval(mySeatTimer);aimClose(1);if(GR){const g=GR,bye=H&&!H.solo&&ST?g.emit("state",{...ST,bye:1,sq:++SQ}):!H?g.emit("seat",{bye:1}):Promise.resolve();Promise.resolve(bye).catch(()=>{}).finally(()=>g.leave().catch(()=>{}))}GR=null;hostLostAt=0;if(H&&ROOM)ROOM.presence({host:null}).catch(()=>{});H=null;ST=null;HOSTPEER=null;lastKey="";$('qp').hidden=true;resetBattle()}
 const TIMERS=[];const later=(f,ms)=>{const id=setTimeout(()=>{TIMERS.splice(TIMERS.indexOf(id),1);f()},ms);TIMERS.push(id)};
 // ---------------- client state handling
@@ -346,9 +348,9 @@ const FLAGRX=/\s*\[flag:([a-z-]+)\]\s*$/;
 function showQ(el,img,t){t=String(t||"");const m=FLAGRX.exec(t),src=m&&typeof FLAGIMG!=="undefined"?FLAGIMG[m[1]]:null;el.textContent=t.replace(FLAGRX,"");img.hidden=!src;if(src)img.src=src;else img.removeAttribute("src")}
 // ---- phase 2: typed answer
 function onQ(st){aimClose(1);if(INTRO)INTRO.done=1;enterGame(st);QAT=now();panel("pAns");scoreLine(st);myAns=null;const me=meShip(),th=themShip();showQ($('qT'),$('qFlag'),st.q.t);setShot("shoulder",false,{dur:1.8});
- if(st.tb){word(st.tb>1?"STILL LEVEL!":"TIE-BREAKER!","first right answer fires three full broadsides and wins","gold",42,2.4);drum()}
+ if(st.tb){word(st.tb>1?"STILL LEVEL!":"TIE-BREAKER!",st.ff?"hulls level · first right answer wins":"first right answer fires three full broadsides and wins","gold",42,2.4);drum()}
  const out=!!(me&&((st.tbset&&!st.tbset.includes(ME))||(st.ff&&me.out))),inp=$('inp');inp.value="";inp.disabled=!me||out;$('fire').disabled=!me||out;
- $('wMine').innerHTML="";$('wTheirs').textContent="";if(me){const b=document.createElement("b");const m=streakMult(me.st+1);b.textContent=plural(me.conf,"cannon")+(m>1?` · 🔥×${m.toFixed(1)}`:"");if(out)$('wMine').textContent=st.ff?"Sunk · watching the fight":"Watching the tie-breaker";else if(st.tb)$('wMine').textContent=st.kr?"Sudden death: answer right first to win":"Sudden death: answer right before your rival to win";else{$('wMine').append("Your powder: ",b,me.auto?" (time ran out, lowest left)":"");const t=st.ff&&!me.auto&&st.sh.find(s=>s.id===FFAIM);if(t)$('wMine').append(` → ${shipName(t)}`)}}
+ $('wMine').innerHTML="";$('wTheirs').textContent="";if(me){const b=document.createElement("b");const m=streakMult(me.st+1);b.textContent=plural(me.conf,"cannon")+(m>1?` · 🔥×${m.toFixed(1)}`:"");if(out)$('wMine').textContent=st.ff?"Sunk · watching the fight":"Watching the tie-breaker";else if(st.tb)$('wMine').textContent=st.kr||st.ff?"Sudden death: answer right first to win":"Sudden death: answer right before your rival to win";else{$('wMine').append("Your powder: ",b,me.auto?" (time ran out, lowest left)":"");const t=st.ff&&!me.auto&&st.sh.find(s=>s.id===FFAIM);if(t)$('wMine').append(` → ${shipName(t)}`)}}
  if(st.ff&&(!me||me.out))setShot("ff_top",false,{dur:1.6});
  if(st.kr||st.ff)$('wTheirs').textContent=fleetAns(st);else if(th)$('wTheirs').textContent=st.tb?"":`${shipName(th)} bet ${th.conf}`;
  if(me&&!out)try{inp.focus({preventScroll:true})}catch(e){}tone(523,.1,"triangle",.04);tone(784,.16,"triangle",.04,1,.08)}
@@ -369,7 +371,7 @@ function direct(s,t,p){const o={f:s.id,t:t.id},cut=(L,ms,own,not)=>{const k=pick
   cut(FIRE_SHOTS.filter(k=>k!=="f_chase"),p.at-450,s.id);cut(HIT_SHOTS,p.at+1050,t.id);cut(["f_bird","f_side","f_quarter"],p.at+2150,s.id);later(()=>setShot("f_chase",true,{...o,own:s.id}),p.at+4400);cut(HIT_SHOTS,p.at+5900,t.id);return}
  const F=cut(FIRE_SHOTS,p.at-450,s.id);cut(s.ok?HIT_SHOTS:MISS_SHOTS,p.at+(F==="f_chase"?1500:1050),t.id,F)}
 function onRev(st){aimClose(1);if(INTRO)INTRO.done=1;enterGame(st);logRound(st);if(st.q&&st.q.t)markSeen(st.q.t);panel("pRev");scoreLine(st);showQ($('rQ'),$('rFlag'),st.q.t);$('rA').textContent=st.q.a;{const me0=meShip();$('rA').parentElement.classList.toggle("big",!!(me0&&!me0.ok))}const R_=$('rRes');R_.innerHTML="";
- if(st.ff){ffRows(st,R_);return onRevFF(st)}
+ if(st.ff){if(st.tb)return ffTbRev(st,R_);ffRows(st,R_);return onRevFF(st)}
  const me=meShip(),rows=st.kr?[...st.sh].filter(s=>!s.bye&&(!st.tbset||st.tbset.includes(s.id))).sort((a,b)=>(b===me)-(a===me)||b.ok-a.ok||(a.ms<0)-(b.ms<0)||a.ms-b.ms):me?[me,rivalOf(me)].filter(Boolean):st.sh;
  for(const s of rows){const d=document.createElement("div");d.className=s.ok?"ok":"no";const a=document.createElement("span"),q=document.createElement("q"),b=document.createElement("em");
   a.append(`${s.id===ME?"You":shipName(s)}: `);q.textContent=s.txt?`“${s.txt}”`:"no answer";a.append(q,s.ok?" ✓":" ✗");
@@ -510,7 +512,7 @@ function stepNav(dt){const dd=dt*orbSp,n=NAV;if(dd<=0)return;if(n.mode==="line")
 function shipIds(){return ST&&ST.ph!=="lobby"&&ST.sh.length?ST.sh.map(s=>s.id):["d0","d1"]}
 function bandOf(id){if(id==="d1")return 1;if(id==="d0"||!ST)return 0;if(ST.sh.some(s=>s.id===ME))return id===ME?0:1;return Math.max(0,ST.sh.findIndex(s=>s.id===id))%2}
 function layout(){const L={},ids=shipIds();
- ids.forEach((id,i)=>{const sh=NAV.sh[i%NAV.sh.length],d=[Math.cos(sh.a),Math.sin(sh.a)],yw=.015*Math.sin(time*.41+i*2.1)+.006*Math.sin(time*.83+i*.7);L[id]={x:sh.x,z:sh.z,yaw:Math.atan2(-d[0],-d[1])+yw,hd:d,tr:sh.w,sp:sh.s}});if(krOn())L.KR={x:OC[0],z:OC[1],yaw:0,hd:[1,0],tr:0,sp:0};return L}
+ ids.forEach((id,i)=>{const sh=NAV.sh[i%NAV.sh.length],d=[Math.cos(sh.a),Math.sin(sh.a)],yw=.015*Math.sin(time*.41+i*2.1)+.006*Math.sin(time*.83+i*.7);L[id]={x:sh.x,z:sh.z,yaw:Math.atan2(-d[0],-d[1])+yw,hd:d,tr:sh.w,sp:sh.s}});if(krOn())L.KR={x:OC[0],z:OC[1],yaw:0,hd:[1,0],tr:0,sp:0};if(CS)csLay(L);return L}
 let LAY={};
 function shipB(id){const p=LAY[id];return p?M.ch(M.T(p.x,0,p.z),M.Ry(p.yaw)):null}
 function shipM(id){const p=LAY[id],v=V_(id);if(!p)return null;
@@ -657,6 +659,7 @@ function camFor(){const a=time-SHOT.t0,ids=shipIds(),A=ids[0],B=ids[1],me=ST&&ST
  const at=(p,d,a2,n,b,y)=>[p[0]+d[0]*a2+n[0]*b,y,p[2]+d[2]*a2+n[2]*b];
  if(SHOT.k==="ff_top"||SHOT.k==="ff_ring")return ffCam(SHOT.k,a);
  if(SHOT.k.startsWith("v_"))return ffPov(SHOT.k,a);
+ if(SHOT.k==="cs"){const c=CS&&CS.cam(time-CS.t0);if(c)return c}
  switch(SHOT.k){
   case"k_est":{const g=kv();return{eye:at(g.pv,g.d,-34-a*.4,g.n,17,19),tgt:V.add(g.K,[0,9,0]),fov:54}}
   case"k_face":{const g=kv();return{eye:at(g.K,g.d,-50+a*.9,g.n,14,12),tgt:V.add(g.K,[0,8,0]),fov:50}}
@@ -754,7 +757,7 @@ function update(dt,rdt){shake*=Math.pow(.01,rdt);flash=Math.max(0,flash-rdt*1.4)
   v.settle+=(v.lvl*.075-v.settle)*dt*.5;v.hv+=(tgt+Math.sin(time*.9+v.bob)*.5-v.heel)*5*dt;v.hv-=v.hv*1.8*dt;v.heel+=v.hv*dt;if(v.ks)v.ks(v,dt);
   const m=shipM(id),p=LAY[id];if(!m||!p||v.hide)continue;
   // wake, hull-side foam and bow spray, all scaled by the ship's way through the water
-  const S=(SHIPT[v.t]||WS),I=S.info,HX=S.HX,sp=p.sp*orbSp,wk=Math.min(1.4,sp/1.4);
+  const S=(SHIPT[v.t]||WS),I=S.info,HX=S.HX,sp=p.cs?p.sp:p.sp*orbSp,wk=Math.min(1.4,sp/1.4);
   if(sp>.15&&!v.sinkT){const sb=M.dir(shipB(id),[1,0,0]);
    if(Math.random()<dt*13*wk)for(const s of[-1,1]){const q=M.ap(m,[s*(.8+Math.random()*.9),I.WL,I.ZS-1.5+Math.random()*3]);P.push({p:[q[0],0,q[2]],v:[sb[0]*s*.35+(Math.random()-.5)*.2,0,sb[2]*s*.35+(Math.random()-.5)*.2],life:7,max:7,col:[200,210,210],sz:.4+Math.random()*.35,grow:.28,g:0,kind:"foam",sd:Math.random()})}
    if(Math.random()<dt*22*wk){const s=Math.random()<.5?-1:1,z=I.ZB+2.5+Math.random()*(I.ZS-I.ZB-6),q=M.ap(m,[s*(HX(z,I.WL)+.15),I.WL,z]);P.push({p:[q[0],0,q[2]],v:[sb[0]*s*.6,0,sb[2]*s*.6],life:2.6,max:2.6,col:[215,225,225],sz:.35+Math.random()*.3,grow:.35,g:0,kind:"foam",sd:Math.random()})}

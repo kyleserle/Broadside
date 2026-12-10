@@ -4,8 +4,8 @@
 const PCOL=["#c9a55c","#c47c66","#7d9cb8","#8ea878","#a58bb0","#6fa59c"],PCOLF=PCOL.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
 const FFHP=n=>[30,30,30,30,28,26,25][Math.min(6,n)]||25,FF_R=n=>34+n*3.5,FFA=5000,FFB=10000;
 // every cannonball has this chance to miss: a little luck in every broadside
-// a ball never misses if you answered in the first half of the clock; after that its chance to miss climbs to 15% as the clock runs out
-const ffMiss=ms=>ms<0?.15:.15*c01((ms-TQ/2)/(TQ/2));
+// a race against the other captains: of everyone who answered right, the fastest never misses, the slowest has a 15% chance per ball, and the rest fall in between
+const ffMiss=(s,R)=>{const i=R.indexOf(s);return R.length<2||i<0?0:.15*i/(R.length-1)};
 // brace: instead of aiming, a ship braces for as many balls as it wagered; each of those has this chance to glance off. Twice a match.
 const FFGLANCE=.7,FFBRACES=2;
 const FFKEYS=["dn","out","srd","kb","tg","kills","nf","wst","dl","gl","brc","br","brf","bk","gb","bgl"];
@@ -27,9 +27,10 @@ function ffResolve(q){const order=ffLive(ST).sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms
   if(s.ok){s.st=(s.st||0)+1;s.mult=streakMult(s.st);s.dmg=Math.round(s.conf*s.mult);s.miss=0;s.tms+=s.ms;s.lg.push(s.dmg)}
   else{s.st=0;s.mult=1;s.dmg=0;s.miss=Math.max(1,Math.round(s.conf*.3));s.duds+=s.conf;s.lg.push(-s.conf)}
   if(s.tg==="BR"){s.brc=(s.brc||0)+1;if(s.ok)rem[s.id]=s.br=s.conf;else s.brf=1}}
+ const RIGHT=order.filter(s=>s.ok&&s.ms>=0);
  for(const s of order){if(s.tg==="BR")continue;if(s.out){s.nf=1;continue}const t=ST.sh.find(x=>x.id===s.tg);if(!t||!s.ok)continue;if(t.out||t.bye){s.wst=1;continue}
   // the first balls into a braced ship meet the brace (70% glance off); the rest may miss if the shooter answered late
-  const pm=ffMiss(s.ms);let d=0,bk=0,gb=0,gl=0;for(let k=0;k<s.dmg;k++){if(rem[t.id]>0){rem[t.id]--;bk++;if(Math.random()<FFGLANCE)gb++;else d++}else if(Math.random()<pm)gl++;else d++}
+  const pm=ffMiss(s,RIGHT);let d=0,bk=0,gb=0,gl=0;for(let k=0;k<s.dmg;k++){if(rem[t.id]>0){rem[t.id]--;bk++;if(Math.random()<FFGLANCE)gb++;else d++}else if(Math.random()<pm)gl++;else d++}
   Object.assign(s,{dl:d,gl,bk,gb});t.bgl+=gb;s.pts+=d;s.hits+=d;t.dn+=d;if(!d)continue;(H.hitBy[t.id]=H.hitBy[t.id]||[]).push(s.id);if(t.dn>=ST.fh){t.out=1;t.srd=ST.rd;t.kb=s.id;s.kills++}}
  // whatever brace was never used patches the hull: one point for every braced ball that didn't come, never past the starting hull
  for(const s of ST.sh){s.heal=0;if(s.out||!(rem[s.id]>0))continue;const h=Math.min(rem[s.id],s.dn||0);if(h>0){s.heal=h;s.dn-=h}}}
@@ -211,10 +212,14 @@ function ffShield(){if(!ST||ST.ph!=="rev"||FIN||!CAM)return;const u=S,ov=SHOT.k=
   ctx.shadowColor="rgba(255,205,80,.9)";ctx.shadowBlur=(5+fl*6)*u;ctx.strokeStyle=`rgba(255,222,120,${.42+fl*.45})`;ctx.lineWidth=Math.max(1,1.2*u);ctx.stroke();ctx.stroke();ctx.restore();
   const top=project(M.ap(m,[0,24,2]));if(top&&v.bsh>0){ctx.globalAlpha=v.ba;T(String(v.bsh),clamp(12,top[0],LW-12),top[1]-19,12,"#ffd25e");ctx.globalAlpha=1}}}
 // ---- finale and results
-function onOverFF(st){const w=st.sh.find(s=>s.id===st.win),last=ffLive(st).length<=1;FIN={t0:time,st,win:st.win,ff:1,shown:0};WORDS.length=0;for(const s of st.sh)if(s.out)ffSink(s.id);
- if(w){setShot("k_sole",false,{v:w.id,dur:2});word(last?"LAST SHIP AFLOAT":"THE GUNS FALL SILENT",w.id===ME?(last?"you alone sail home":"your hull held best"):`${shipName(w)} ${last?"alone sails home":"held the strongest hull"}`,"gold",42,3.2);if(w.id===ME)good()}
- else{setShot("ff_top",false,{dur:2});word("ALL HANDS LOST","","dim",40,2.4)}}
-function ffFin(a){if(a>4.4&&!FIN.shown){FIN.shown=1;gameOver(FIN.st)}}
+function onOverFF(st){const w=st.sh.find(s=>s.id===st.win),L=w?ffLive(st).filter(s=>s.id!==w.id).map(s=>s.id):[],last=!L.length;FIN={t0:time,st,win:st.win,ff:1,shown:0,end:4.4};WORDS.length=0;CS=null;for(const s of st.sh)if(s.out)ffSink(s.id);
+ if(w){setShot("k_sole",false,{v:w.id,dur:2});word(last?"LAST SHIP AFLOAT":"THE GUNS FALL SILENT",w.id===ME?(last?"you alone sail home":"your hull held best · now finish them"):`${shipName(w)} ${last?"alone sails home":"held the strongest hull"}`,"gold",42,3,.6);if(w.id===ME)good()}
+ else{setShot("ff_top",false,{dur:2});word("ALL HANDS LOST","","dim",40,2.4)}
+ if(w&&L.length){FIN.cs=L;FIN.end=99}}
+// the dip to black, the set piece, the winner alone on the water, then the results
+function ffFin(a){const F=FIN;if(F.cs&&!F.csOn&&a>3.1){F.csOn=1;later(()=>{if(FIN!==F)return;csScene(F.st,F.st.sh.find(s=>s.id===F.win),F.cs);F.end=a+.3+CS.dur+3.6},240);setShot("cs","fade")}
+ if(CS&&F.csOn){const t=time-CS.t0;csStep(t);if(t>CS.dur&&!F.alone){F.alone=1;const w=CS.w;setShot("k_sole",false,{v:w.id,dur:2.2});word("LAST SHIP AFLOAT",w.id===ME?"you alone sail home":`${shipName(w)} alone sails home`,"gold",42,3.2,.6);if(w.id===ME)good()}}
+ if(a>F.end&&!F.shown){F.shown=1;gameOver(F.st)}}
 function gameOverFF(st){const me=st.sh.find(s=>s.id===ME),w=st.sh.find(s=>s.id===st.win),n=st.sh.length,rank=ffRank(st),pos=me?rank.indexOf(me)+1:0,last=ffLive(st).length<=1,kb=me&&me.kb?st.sh.find(s=>s.id===me.kb):null,nm=s=>s.id===ME?"you":shipName(s);
  logGame(st,me,null,w);let head;if(!w)head="All hands lost";else if(me)head=w===me?(last?"Last ship afloat":"Victory · strongest hull"):me.out?"Sunk":"Outlasted";else head=`${shipName(w)} wins`;
  const sank=me&&me.kills?` · sank ${plural(me.kills,"ship")}`:"";
@@ -226,3 +231,59 @@ function gameOverFF(st){const me=st.sh.find(s=>s.id===ME),w=st.sh.find(s=>s.id==
   const res=w===me?(last?`Last ship afloat of ${n}`:`Strongest hull of ${n}`):me.out?`Sunk in round ${me.srd} · ${ordN(pos)} of ${n}`:`${ordN(pos)} of ${n} · hull ${hullOf(me)}`;
   $('share').textContent=`Broadside · Free-for-all · ${DAYLBL}\n${lines.join("\n")}\n${res}${me.kills?` · sank ${me.kills}`:""}`}
  $('share').hidden=!me;$('oAgain').hidden=!H;$('oAgain').textContent=H&&H.solo?"Play again":"Rematch";show("over")}
+// ---- the closing set piece: the winner finishes every ship still afloat, a different scene for each number left (1–5).
+// After a dip to black the survivors are staged around the arena centre; CS.pos overrides their layout, CS.ev fires on scene time.
+let CS=null;
+function csLay(L){if(!CS)return;for(const id in CS.pos){const q=CS.pos[id];if(!L[id])continue;const d=q.hd;L[id]={x:q.x,z:q.z,yaw:Math.atan2(-d[0],-d[1]),hd:d,tr:0,sp:q.sp||0,cs:1}}}
+const csW=(a,b,y=0)=>[CS.C[0]+CS.F[0]*a+CS.N[0]*b,y,CS.C[1]+CS.F[1]*a+CS.N[1]*b];
+function csD(a,b){const l=Math.hypot(a,b)||1;return[(CS.F[0]*a+CS.N[0]*b)/l,(CS.F[1]*a+CS.N[1]*b)/l]}
+function csPut(id,a,b,ha,hb,sp){const p=csW(a,b);CS.pos[id]={x:p[0],z:p[2],hd:csD(ha,hb),sp:sp||0}}
+// a ball from the winner's broadside into the target, on whichever side faces it
+function csFire(from,to,k){const sd=sideToward(from,to),pr=portPos(from,sd,k);if(!pr||!LAY[to])return;const T=sw(to),TI=T.info,mt=shipM(to),hs=sideToward(to,from),
+  hz=TI.ZB+3+Math.random()*(TI.ZS-TI.ZB-6),hy=TI.WL+.8+Math.random()*1.6,bl=[hs*T.hx(hz,hy),hy,hz],hit=M.ap(mt,bl),d=Math.hypot(hit[0]-pr.pos[0],hit[2]-pr.pos[2]);
+ muzzle(pr.pos,from,.55,M.dir(pr.m,[sd,0,0]));BALLS.push({a:pr.pos,b:hit,bl,t:0,dur:.3+d/100,h:.4+d*.01,to,from,fin:1,n:10})}
+const csBroad=(t,from,to,n=10,gap=.1)=>{const E=[];for(let k=0;k<n;k++)E.push([t+k*gap,()=>csFire(from,to,k)]);return E};
+const csSink=(t,id,k)=>[t,()=>{const s=FIN.st.sh.find(x=>x.id===id);sinkScene(id,k);word("SUNK!",`${id===ME?"you":shipName(s||{})} ${SINKS[k][1]}`,"red",30,2.4,.24)}];
+// cameras: a chase from behind and above, a low one running ahead and looking back, and fixed set-ups
+function csChase(id,back,up,side,ahead){const p=LAY[id];if(!p)return null;const h=[p.hd[0],0,p.hd[1]],n=[-h[2],0,h[0]];
+ return{eye:wet([p.x-h[0]*back+n[0]*side,up,p.z-h[2]*back+n[2]*side]),tgt:[p.x+h[0]*ahead,3,p.z+h[2]*ahead],fov:50}}
+const csFix=(e,t,fov=48)=>({eye:wet(e),tgt:t,fov});
+function csScene(st,w,L){const n=L.length,an=(st.e||1)%628/100;CS={t0:time,w,L,pos:{},C:[OC[0],OC[1]],F:[Math.cos(an),Math.sin(an)],N:[-Math.sin(an),Math.cos(an)],ev:[],n};
+ const W=w.id,ev=CS.ev,at=(t,f)=>ev.push([t,f]);let path,cam,dur;
+ if(n===1){// the ram: she gathers way and drives her bow through the last ship's side, which breaks in two
+  const X=L[0];csPut(X,0,0,0,1);const ta=6.5,a0=-50,a1=-15;
+  path=t=>{let a,sp;if(t<ta){const u=t/ta;a=a0+(a1-a0)*(.5*u+.5*u*u);sp=(a1-a0)*(.5+u)/ta}else{const r=t-ta;a=a1-1.6*(1-Math.exp(-r*4))-(r>3?Math.min(8,(r-3)*1.4):0);sp=r>3?1.4:0}return[a,0,1,0,sp/5]};
+  at(ta,()=>{const c=csW(a1+15-4.5,0,3);crunch(0,1);crack();boom(1.3);noise(1.4,.45,200);shake=Math.max(shake,8);flash=Math.max(flash,.12);addDebris(c,[CS.F[0],0,CS.F[1]],34,0);
+   for(const id of[W,X]){const v=V_(id);v.hv+=id===X?9:-3}splash([c[0],0,c[2]],30,1.8);word("RAMMED!","","red",44,1.6,.3)});
+  ev.push(csSink(ta+.5,X,3));
+  cam=t=>t<ta-1.3?csChase(W,26,7,-14,30):csFix(csW(-12,-50,9),csW(-8,0,4),44);dur=15}
+ else if(n===2){// pass and rake: a broadside into the first as she goes by, then hard about to rake the second across her stern
+  const[X,Y]=L;csPut(X,-5,22,1,0);csPut(Y,48,-30,1,0);const v=6,s1=25,R=18,s2=Math.PI/2*R;
+  path=t=>{const d=t*v;if(d<s1)return[-17+d,0,1,0,v/5];if(d<s1+s2){const q=(d-s1)/R;return[8+R*Math.sin(q),-R+R*Math.cos(q),Math.cos(q),-Math.sin(q),v/5]}return[8+R,-R-(d-s1-s2),0,-1,v/5]};
+  ev.push(...csBroad(1.4,W,X),csSink(3,X,1),...csBroad(10.4,W,Y,10,.12),csSink(12.2,Y,5));
+  cam=t=>t<7?csFix(csW(-28+t*2,74,18),csW(-12+t*2.5,0,3),46):csFix(csW(84,-13,10),csW(38,-31,4),46);dur=17.5}
+ else if(n===3){// the circle: she sails a tight ring inside theirs, guns trained outward, and they go down one by one
+  const R0=50;L.forEach((id,i)=>{const q=i*1.047;csPut(id,R0*Math.cos(q),R0*Math.sin(q),-Math.sin(q),Math.cos(q))});const R=30,om=.2,q0=-.3;
+  path=t=>{const q=q0+om*t;return[R*Math.cos(q),R*Math.sin(q),-Math.sin(q),Math.cos(q),om*R/5]};
+  L.forEach((id,i)=>{const tt=(i*1.047-q0)/om-.9;ev.push(...csBroad(tt,W,id,10,.09),csSink(tt+1.5,id,[4,0,2][i]))});
+  cam=t=>{const q=4.19+t*.03,c=[10,8];return csFix(csW(c[0]+Math.cos(q)*82,c[1]+Math.sin(q)*82,44),csW(c[0],c[1],0),52)};dur=17}
+ else if(n===4){// the powder train: one broadside into a fleet lashed close, and the fire runs from magazine to magazine
+  [[-15,-6],[-15,6],[15,-6],[15,6]].forEach((p,i)=>csPut(L[i],p[0],p[1],1,0));const v=4;
+  path=t=>[-14+t*v,-62,1,0,v/5];
+  ev.push(...csBroad(1.6,W,L[0],10,.1),[3,()=>word("THE POWDER GOES UP","","gold",30,2,.3)]);[0,1,2,3].forEach((i,j)=>ev.push(csSink(3+j*1.15,L[i],2)));
+  cam=t=>{const k=Math.min(1,t/12);return csFix(csW(-48+k*8,-92+k*10,12-k*2),csW(0,-10,5),48)};dur=13.5}
+ else{// the gauntlet: she sails down between their lines firing both broadsides, and leaves them burning astern
+  const A=[];L.forEach((id,i)=>{const sd=i%2?-1:1,a=-32+i*16;A.push(a);csPut(id,a,sd*19,-1,0)});const v=6.5,a0=-52;
+  path=t=>[a0+t*v,0,1,0,v/5];const K=[0,1,3,4,6];
+  L.forEach((id,i)=>{const tt=(A[i]-4-a0)/v;ev.push(...csBroad(tt,W,id,8,.08),csSink(tt+1.2,id,K[i%K.length]))});
+  cam=t=>t<6.2?csChase(W,52,36,0,40):csChase(W,-48,6,12,-14);dur=Math.max(14,(A[n-1]-4-a0)/v+6)}
+ CS.path=path;CS.cam=cam;CS.dur=dur;ev.sort((a,b)=>a[0]-b[0]);
+ for(const s of st.sh)if(s.out){const v=V_(s.id);v.hide=1}
+ csStep(0)}
+function csStep(t){const p=CS.path(t);csPut(CS.w.id,p[0],p[1],p[2],p[3],p[4]);for(const e of CS.ev)if(!e.done&&t>=e[0]){e.done=1;e[1]()}}
+// the free-for-all tie-breaker reveal: only the ships tied for the strongest hull answered; the fastest right answer takes it
+function ffTbRev(st,R_){WORDS.length=0;const me=meShip(),T=st.sh.filter(s=>!s.bye&&(!st.tbset||st.tbset.includes(s.id))).sort((a,b)=>(b.id===st.tbw)-(a.id===st.tbw)||b.ok-a.ok||(a.ms<0)-(b.ms<0)||a.ms-b.ms);
+ for(const s of T){const d=document.createElement("div");d.className=s.id===st.tbw?"ok":"no";const a=document.createElement("span"),q=document.createElement("q"),b=document.createElement("em");
+  a.append(`${s.id===ME?"You":shipName(s)}: `);q.textContent=s.txt?`“${s.txt}”`:"no answer";a.append(q,s.ok?" ✓":" ✗");b.textContent=s.id===st.tbw?"first right · wins":s.ok?"right, but slower":"wrong";d.append(a,b);R_.append(d)}
+ setShot("ff_top",false,{dur:1.6});const w=st.sh.find(s=>s.id===st.tbw);
+ later(()=>{if(w){word(w.id===ME?"YOU TAKE IT":"TIE BROKEN",w.id===ME?"first right answer":`${shipName(w)} answered first`,"gold",40,2.4);if(w.id===ME)good();else if(me&&st.tbset&&st.tbset.includes(ME))bad()}else{word("ALL WRONG","another question","dim",38,2)}},700)}

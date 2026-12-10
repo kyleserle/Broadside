@@ -8,15 +8,15 @@ const ARENAS=[
  {name:"Moonlit Calm",rays:[.45,.55,.75],milky:.35,mist:0.35,tag:"still night, full moon",sky:[[0,"#010208"],[.5,"#040a1a"],[.85,"#0c1a32"],[1,"#1a3050"]],stars:2.2,kd:[.25,.42,-1],disc:{r:10,c:"#eef0f4",g:"rgba(170,195,235,.42)",gr:80},
   key:[.3,.37,.52],hz:[.16,.27,.44],gl:[.25,.25,-1],amb:[.06,.08,.13],fog:.0032,fogc:[.05,.085,.14],
   w:{skyM:[.02,.04,.08],skyT:[.003,.006,.014],deep:[.004,.01,.02],glint:[1.2,1.25,1.4],cap:.12,rip:.5},amp:.42,
-  cloud:{c:[.03,.045,.08],l:[.4,.46,.6],cov:.2,a:.45,sp:.6},rain:0,bolt:0,dg:[1,1.1,1.32],vig:"#3a4458",lamp:1,snd:[260,.08,0]},
+  cloud:{c:[.03,.045,.08],l:[.4,.46,.6],cov:.2,a:.45,sp:.6},rain:0,bolt:0,dg:[1.15,1.26,1.52],vig:"#3a4458",lamp:1,snd:[260,.08,0]},
  {name:"Thunderstorm",mist:0.7,tag:"rain, lightning, big swell",sky:[[0,"#020305"],[.5,"#06080c"],[.85,"#12171d"],[1,"#262e36"]],stars:0,kd:[.2,.6,-.6],
   key:[.09,.11,.14],hz:[.17,.21,.25],gl:[.3,.15,-1],amb:[.07,.08,.1],fog:.009,fogc:[.07,.085,.1],
   w:{skyM:[.03,.04,.05],skyT:[.01,.012,.016],deep:[.006,.01,.013],glint:[.3,.34,.4],cap:2.4,rip:1.7},amp:1.9,
-  cloud:{c:[.025,.03,.04],l:[.17,.19,.23],cov:.92,a:.94,sp:5},rain:340,wind:.45,bolt:6,dg:[1.05,1.12,1.25],vig:"#2c3238",lamp:1,snd:[900,.3,.11]},
+  cloud:{c:[.025,.03,.04],l:[.17,.19,.23],cov:.92,a:.94,sp:5},rain:340,wind:.45,bolt:6,dg:[1.21,1.29,1.44],vig:"#2c3238",lamp:1,snd:[900,.3,.11]},
  {name:"The Maelstrom",mist:0.8,tag:"a whirlpool between the ships",sky:[[0,"#010302"],[.5,"#04100c"],[.85,"#0e221c"],[1,"#22443a"]],stars:0,kd:[-.3,.6,-.6],
   key:[.1,.15,.14],hz:[.2,.36,.3],gl:[-.2,.15,-1],amb:[.06,.09,.08],fog:.006,fogc:[.06,.11,.095],
   w:{skyM:[.02,.05,.045],skyT:[.006,.012,.012],deep:[.004,.014,.012],glint:[.4,.55,.5],cap:1.8,rip:1.5},amp:1.25,
-  cloud:{c:[.02,.04,.035],l:[.16,.3,.25],cov:.86,a:.92,sp:16},rain:210,wind:.3,bolt:7,dg:[1,1.2,1.12],vig:"#26362f",lamp:1,snd:[380,.34,.08],
+  cloud:{c:[.02,.04,.035],l:[.16,.3,.25],cov:.86,a:.92,sp:16},rain:210,wind:.3,bolt:7,dg:[1.15,1.38,1.29],vig:"#26362f",lamp:1,snd:[380,.34,.08],
   vortex:[0,0,24,8],spin:3.2,noIntro:1,scen:"whirl"},
  {name:"Fleet Action",rays:[1,.7,.4],tag:"a great battle all around",sky:[[0,"#17130f"],[.5,"#2b231c"],[.85,"#584331"],[1,"#8c6a48"]],stars:0,kd:[-.25,.2,-1],disc:{r:12,c:"#f0cf98",g:"rgba(240,190,120,.35)",gr:64},
   key:[.5,.4,.28],hz:[.72,.5,.3],gl:[-.25,.15,-1],amb:[.2,.18,.16],fog:.0062,fogc:[.3,.24,.18],
@@ -29,7 +29,7 @@ const ARENAS=[
  {name:"Phosphor Sea",milky:.9,tag:"moonless night, glowing water",sky:[[0,"#020308"],[.5,"#060b18"],[.84,"#0e1c2c"],[1,"#1a3a44"]],stars:1,kd:[.2,.6,-1],
   key:[.1,.13,.2],hz:[.1,.24,.28],gl:[.25,.12,-1],amb:[.07,.09,.13],fog:.0035,fogc:[.03,.07,.09],
   w:{skyM:[.04,.07,.11],skyT:[.015,.025,.05],deep:[.004,.01,.016],glint:[.35,.5,.65],cap:.55,rip:.8,glow:[.08,.62,.55]},amp:.6,
-  cloud:null,rain:0,bolt:0,dg:[.95,1.06,1.12],vig:"#102a30",lamp:1.4,snd:[300,.08,0],scen:"glow"},
+  cloud:null,rain:0,bolt:0,dg:[1.09,1.22,1.29],vig:"#102a30",lamp:1.4,snd:[300,.08,0],scen:"glow"},
  {name:"Ice Floes",milky:.3,mist:0.5,tag:"icebergs, northern lights",sky:[[0,"#060a18"],[.4,"#16223e"],[.78,"#5a5070"],[.93,"#b88a86"],[1,"#e6b29a"]],stars:.7,aurora:1,kd:[.3,.25,-1],
   key:[.34,.38,.5],hz:[.9,.62,.55],gl:[.3,.1,-1],amb:[.16,.18,.24],fog:.0038,fogc:[.3,.29,.36],
   w:{skyM:[.12,.14,.22],skyT:[.03,.05,.1],deep:[.01,.03,.04],glint:[.9,.8,.85],cap:.35,rip:.7},amp:.55,
@@ -37,7 +37,7 @@ const ARENAS=[
  {name:"Volcano Isle",mist:0.3,tag:"eruptions and falling ash",sky:[[0,"#030101"],[.5,"#110404"],[.84,"#360b04"],[1,"#6c1e08"]],stars:.3,kd:[-.2,.35,-1],
   key:[.13,.08,.07],hz:[.95,.32,.08],gl:[-.18,.12,-1],amb:[.1,.06,.05],fog:.0028,fogc:[.24,.075,.03],
   w:{skyM:[.08,.025,.015],skyT:[.01,.004,.003],deep:[.01,.006,.005],glint:[1.2,.55,.2],cap:.7,rip:1},amp:.9,
-  cloud:{c:[.05,.025,.02],l:[.62,.2,.06],cov:.55,a:.82,sp:1.4},ash:150,rain:0,bolt:0,dg:[1.3,1.1,1],vig:"#5a3020",lamp:1,snd:[200,.22,0],scen:"volcano"}];
+  cloud:{c:[.05,.025,.02],l:[.62,.2,.06],cov:.55,a:.82,sp:1.4},ash:150,rain:0,bolt:0,dg:[1.49,1.26,1.15],vig:"#5a3020",lamp:1,snd:[200,.22,0],scen:"volcano"}];
 for(const a of ARENAS){a.kd=V.nz(a.kd);a.fogc=a.fogc||V.sc(a.hz,.42);const g=Math.hypot(a.gl[0],a.gl[2]);a.w.gd=[a.gl[0]/g,a.gl[2]/g]}
 let AR=ARENAS[0],ARI=0,ARX=null,ARC=null,AREA_E=null,lflash=0,BOLT=null;const AP=[];
 const dayArena=()=>Math.floor(rng(DAY*31+5)()*ARENAS.length);
