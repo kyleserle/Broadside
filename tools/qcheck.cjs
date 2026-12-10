@@ -1,6 +1,6 @@
 // Question bank checker: node qcheck.cjs [new files...]  (checks new lines against bank.txt and each other)
 const fs=require('fs'),J=require('../src/judge.js');
-const CATS=["General","Geography","Science","History","Movies & TV","Music","Sports","Food & drink","Nature","Art & books","Words"];
+const CATS=["General","Geography","Science","History","Movies & TV","Music","Pop culture","Sports","Food & drink","Nature","Art & books","Words"];
 const rd=f=>fs.readFileSync(f,'utf8').split('\n').map((l,i)=>({l,i:i+1,f})).filter(x=>x.l.trim()&&!x.l.startsWith('#'));
 const old=rd(__dirname+'/../src/bank.txt'),neu=process.argv.slice(2).flatMap(rd);let bad=0;const P=(...a)=>{bad++;console.log(...a)};
 const parse=x=>{const p=x.l.split('|');return{...x,p,c:p[0],s:p[1],q:p[2],a:p[3],d:p[4]}};

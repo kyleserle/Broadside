@@ -12,7 +12,7 @@ function gfxAuto(){const m=matchMedia&&matchMedia("(pointer:coarse)").matches,c=
 GFX.hi=GFX.pick==="auto"?gfxAuto():GFX.pick==="high";
 const D=new Date(),DAY=D.getFullYear()*1e4+(D.getMonth()+1)*100+D.getDate(),DAYLBL=D.toLocaleDateString("en-US",{month:"short",day:"numeric"}),
  DAYN=Math.round((Date.UTC(D.getFullYear(),D.getMonth(),D.getDate())-Date.UTC(2026,11,1))/864e5)+1;// Daily number: #1 was 1 Dec 2026
-const CATS=["Mixed","General","Geography","Science","History","Movies & TV","Music","Sports","Food & drink","Nature","Art & books","Words","Flags"];
+const CATS=["Mixed","General","Geography","Science","History","Movies & TV","Music","Pop culture","Sports","Food & drink","Nature","Art & books","Words","Flags"];
 const LABC=["#f2c45a","#ff7a5e"],COAT=[[1.25,.95,.45],[1.3,.45,.35]];
 const BOTN=["Calico Jill","One-Eyed Ned","Mad Maggie","Salt Pete","Barnacle Bess","Grim Hollis","Bonny Reed","Ol' Crabbe"];
 const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2,pickW=a=>a[Math.floor(Math.random()*a.length)];

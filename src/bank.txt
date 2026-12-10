@@ -59,7 +59,6 @@ Geography|Seas|Which canal links the Mediterranean and the Red Sea?|Suez;Suez Ca
 Geography|Seas|Which sea lies between Italy and the Balkans?|Adriatic;Adriatic Sea|2
 Geography|Volcanoes|Which volcano buried Pompeii in 79 AD?|Vesuvius;Mount Vesuvius|1
 Geography|Countries|Which African country was formerly called Abyssinia?|Ethiopia|2
-Geography|Pirate havens|Which Jamaican pirate haven was wrecked by an earthquake in 1692?|Port Royal|3
 Science|Elements|Which element, atomic number 1, is the lightest?|Hydrogen|1
 Science|Elements|What is the chemical symbol for potassium?|!K|2
 Science|Elements|Which element has atomic number 6?|Carbon|2
@@ -117,13 +116,6 @@ History|Empires|What was the capital of the Byzantine Empire?|Constantinople;Byz
 History|Empires|Which people built the city of Tenochtitlan?|Aztecs;Aztec;Mexica|2
 History|Empires|Which Inca citadel sits high above the Urubamba valley in Peru?|Machu Picchu|2
 History|America|In what year was the US Declaration of Independence adopted?|1776|1
-History|Pirates|Edward Teach was better known by what name?|Blackbeard|1
-History|Pirates|Which Scottish captain was hanged in 1701 and said to have buried treasure?|William Kidd;Captain Kidd;Kidd|2
-History|Pirates|Which pirate sailed with Calico Jack and Mary Read?|Anne Bonny;Bonny|2
-History|Pirates|What was the name of Blackbeard's flagship?|Queen Anne's Revenge;Queen Annes Revenge|3
-History|Pirates|Which Welsh pirate, nicknamed Black Bart, took over 400 ships?|Bartholomew Roberts;Roberts;John Roberts|3
-History|Pirates|Which woman commanded the Red Flag Fleet of Chinese pirates in the early 1800s?|Ching Shih;Zheng Yi Sao;Cheng I Sao;Zheng Shi|3
-History|Buccaneers|Which Welsh buccaneer sacked Panama in 1671?|Henry Morgan;Morgan;Captain Morgan|2
 History|Naval|At which 1805 battle was Admiral Nelson killed?|Trafalgar;Battle of Trafalgar|1
 History|Naval|Which Spanish fleet sailed against England in 1588?|Armada;Spanish Armada|1
 History|Naval|What was Nelson's flagship at Trafalgar?|HMS Victory;Victory|2
@@ -160,7 +152,6 @@ Movies & TV|Bond|Who wrote the James Bond novels?|Ian Fleming;Fleming|2
 Movies & TV|Horror|What is the name of the hotel in The Shining?|Overlook;Overlook Hotel;The Overlook|3
 Movies & TV|Fantasy|What is the full first name of Frodo's loyal gardener?|Samwise;Samwise Gamgee|2
 Movies & TV|Pirates|What is the name of Captain Jack Sparrow's ship?|Black Pearl;The Black Pearl|1
-Movies & TV|Pirates|In which 1935 film did Errol Flynn play a doctor turned pirate?|Captain Blood|3
 Music|Rock|Kurt Cobain fronted which band?|Nirvana|1
 Music|Rock|Which band released The Dark Side of the Moon?|Pink Floyd|2
 Music|Rock|Which band's 1977 album Rumours is one of the best-selling ever?|Fleetwood Mac|2
@@ -302,9 +293,6 @@ Art & books|Novels|Who wrote Frankenstein?|Mary Shelley;Shelley|2
 Art & books|Novels|Who wrote One Hundred Years of Solitude?|Gabriel Garcia Marquez;Garcia Marquez;Marquez|3
 Art & books|Novels|Which Russian author wrote Crime and Punishment?|Fyodor Dostoevsky;Dostoevsky;Dostoyevsky|3
 Art & books|Novels|Who narrates The Great Gatsby?|Nick Carraway;Nick;Carraway|3
-Art & books|Sea tales|In Treasure Island, what is the name of the one-legged ship's cook?|Long John Silver;John Silver;Silver|1
-Art & books|Sea tales|In Peter Pan, what animal swallowed Captain Hook's hand?|Crocodile;Croc|1
-Art & books|Sea tales|Who wrote Treasure Island?|Robert Louis Stevenson;Stevenson|2
 Art & books|Sea tales|Which novel begins Call me Ishmael?|Moby-Dick;Moby Dick|2
 Art & books|Sea tales|Who is the captain of the Pequod in Moby-Dick?|Ahab;Captain Ahab|2
 Art & books|Poetry|Who wrote the poem The Raven?|Edgar Allan Poe;Poe|2
@@ -341,7 +329,6 @@ Words|Origins|From which language does kindergarten come?|German|1
 Words|Origins|Which earl gave his name to a snack of bread and filling?|Sandwich;Earl of Sandwich|1
 Words|Origins|From which language do the words algebra and alcohol come?|Arabic|2
 Words|Origins|The word robot comes from which language?|Czech|3
-Words|Origins|Which word for a pirate comes from a wooden frame for smoking meat?|Buccaneer|3
 Words|Opposites|What is the opposite of nocturnal?|Diurnal|2
 Words|Letters|Which is the only letter that appears in no US state name?|!Q|3
 Words|Nautical|What is the right side of a ship called, facing forward?|Starboard|1
@@ -462,8 +449,6 @@ History|Leaders|Which South African leader spent 27 years in prison before becom
 History|Leaders|Which first emperor of a unified China was buried with the Terracotta Army?|Qin Shi Huang;Qin Shi Huangdi;Shi Huangdi|3
 History|Empires|Which empire was ruled from the city of Cusco?|Inca;Incas;Inca Empire|2
 History|Empires|Which empire was ruled by sultans from Istanbul until 1922?|Ottoman;Ottoman Empire;Ottomans|2
-History|Pirates|Which Bahamas harbour was the heart of the pirate republic in the early 1700s?|Nassau|3
-History|Pirates|Which English privateer captained the first voyage to sail all the way around the world under one commander?|Francis Drake;Drake|2
 History|Naval|Which Tudor warship sank in 1545 and was raised from the Solent in 1982?|Mary Rose|3
 History|Naval|Which ship's crew mutinied against Captain Bligh in 1789?|Bounty;HMS Bounty|2
 History|Shipwrecks|Which Swedish warship sank on its maiden voyage in 1628 and is now a museum?|Vasa;Wasa|3
@@ -493,7 +478,6 @@ Movies & TV|TV|Which sitcom is set in a Boston bar where everybody knows your na
 Movies & TV|Oscars|Which film won the very first Academy Award for Best Picture?|Wings|3
 Movies & TV|Oscars|Who has won more Oscars than any other person, with 22?|Walt Disney;Disney|3
 Movies & TV|Fantasy|In the 1939 film, what are Dorothy's slippers made of?|Rubies;Ruby;Ruby slippers|2
-Movies & TV|Pirates|Who is the cursed captain of the Black Pearl in the first Pirates of the Caribbean film?|Barbossa;Hector Barbossa;Captain Barbossa|2
 Music|Rock|Which band recorded Bohemian Rhapsody?|Queen|1
 Music|Rock|Which Irish band is fronted by Bono?|U2|1
 Music|Rock|Which band recorded Stairway to Heaven?|Led Zeppelin|2
@@ -831,9 +815,6 @@ Geography|States|What is the smallest US state by area?|Rhode Island|2
 Geography|Lines|What imaginary line divides the Earth into northern and southern halves?|Equator|1
 Geography|Lines|The Prime Meridian runs through which part of London?|Greenwich|2
 Geography|Lines|Which line of latitude lies about 23.5 degrees north of the equator?|Tropic of Cancer;Cancer|2
-Geography|Pirate havens|Tortuga, a famous buccaneer island, lies off the coast of which modern country?|Haiti|2
-Geography|Pirate havens|Barbary corsairs sailed from which North African city, now Algeria's capital?|Algiers|3
-Geography|Pirate havens|Which city replaced Port Royal as Jamaica's main port after the 1692 earthquake?|Kingston|3
 Science|Elements|Which light gas makes your voice sound squeaky when you breathe it in?|Helium|1
 Science|Elements|Steel is made mainly from which metal?|Iron|1
 Science|Elements|Which metal, symbol Al, is used to make drink cans?|Aluminium;Aluminum|1
@@ -1080,14 +1061,6 @@ History|Cold War|What name did Churchill give to the line dividing Europe after 
 History|Cold War|Which military alliance was founded in 1949?|NATO;North Atlantic Treaty Organization|2
 History|Cold War|Which war ended with the fall of Saigon in 1975?|Vietnam War;Vietnam|1
 History|Cold War|Which country gained independence from Britain in 1947, with Nehru as its first prime minister?|India|1
-History|Pirates|Which pirate was known as Calico Jack?|John Rackham;Jack Rackham;Rackham|2
-History|Pirates|Which woman pirate disguised as a man sailed with Anne Bonny?|Mary Read;Read|2
-History|Pirates|Which Ottoman admiral and corsair was nicknamed Redbeard?|Barbarossa;Hayreddin Barbarossa;Hayreddin|2
-History|Pirates|Which Irish pirate queen met Elizabeth I in 1593?|Grace O'Malley;Grainne O'Malley;Granuaile;O'Malley|3
-History|Pirates|Whose pirate ship Whydah sank off Cape Cod in 1717?|Black Sam Bellamy;Samuel Bellamy;Sam Bellamy;Bellamy|3
-History|Pirates|Which English pirate seized the Mughal treasure ship Ganj-i-Sawai in 1695?|Henry Every;Henry Avery;Every;Avery|3
-History|Pirates|At which London riverside spot were pirates hanged?|Execution Dock|3
-History|Pirates|Which gentleman pirate left a Barbados plantation to sail with Blackbeard?|Stede Bonnet;Bonnet|3
 History|Naval|Which admiral signalled England expects that every man will do his duty?|Horatio Nelson;Nelson;Lord Nelson|1
 History|Naval|Which ship was found adrift in the Atlantic in 1872 with nobody aboard?|Mary Celeste;Marie Celeste|2
 History|Naval|Which Confederate ironclad fought the USS Monitor in 1862?|CSS Virginia;Virginia;Merrimack;Merrimac|3
@@ -1218,14 +1191,6 @@ Movies & TV|Fantasy|Who played Gandalf in The Lord of the Rings films?|Ian McKel
 Movies & TV|Fantasy|What was Gollum's name before the Ring changed him?|Smeagol|2
 Movies & TV|Fantasy|What is the name of the dragon in The Hobbit?|Smaug|2
 Movies & TV|Fantasy|In The Princess Bride, what does Westley say when he means I love you?|As you wish|3
-Movies & TV|Pirates|What is the name of Captain Hook's first mate in Peter Pan?|Smee;Mr Smee|1
-Movies & TV|Pirates|Who captains the Flying Dutchman in Pirates of the Caribbean?|Davy Jones|2
-Movies & TV|Pirates|Who played Will Turner in Pirates of the Caribbean?|Orlando Bloom;Bloom|2
-Movies & TV|Pirates|Who played Captain Hook in the 1991 film Hook?|Dustin Hoffman;Hoffman|2
-Movies & TV|Pirates|Who is the rubber-limbed, straw-hatted captain in One Piece?|Monkey D. Luffy;Luffy|2
-Movies & TV|Pirates|Whose treasure do the kids hunt in The Goonies?|One-Eyed Willy;One Eyed Willie;One-Eyed Willie;Willy|3
-Movies & TV|Pirates|Which 1995 pirate film starring Geena Davis was a famous flop?|Cutthroat Island|3
-Movies & TV|Pirates|Who played Long John Silver in Muppet Treasure Island?|Tim Curry;Curry|3
 Movies & TV|Actors|Which actor played Neo in The Matrix?|Keanu Reeves;Reeves|1
 Movies & TV|Actors|Who played Wolverine in the X-Men films?|Hugh Jackman;Jackman|1
 Movies & TV|Actors|Who played Katniss Everdeen in The Hunger Games?|Jennifer Lawrence;Lawrence|1
@@ -1313,7 +1278,6 @@ Music|Classical|How many symphonies did Beethoven complete?|9|2
 Music|Classical|Whose ballet The Rite of Spring caused a riot in Paris in 1913?|Igor Stravinsky;Stravinsky|3
 Music|Classical|Who composed In the Hall of the Mountain King?|Edvard Grieg;Grieg|3
 Music|Classical|Which Finnish composer wrote Finlandia?|Jean Sibelius;Sibelius|3
-Music|Classical|Who composed Pictures at an Exhibition?|Modest Mussorgsky;Mussorgsky|3
 Music|Classical|Who composed The Lark Ascending?|Ralph Vaughan Williams;Vaughan Williams|3
 Music|Instruments|How many strings does a standard guitar have?|6|1
 Music|Instruments|Which Scottish instrument has a bag and drones?|Bagpipes;Bagpipe;Pipes|1
@@ -1526,7 +1490,6 @@ Food & drink|Cocktails|Which whiskey cocktail is made with sugar, bitters and or
 Food & drink|Cocktails|Which Venetian cocktail mixes prosecco with white peach puree?|Bellini|2
 Food & drink|Cocktails|Which bourbon and mint drink is served at the Kentucky Derby?|Mint julep;Julep|2
 Food & drink|Cocktails|Which tiki cocktail's name comes from the Tahitian word for good?|Mai Tai|3
-Food & drink|At sea|Which spiced rum is named after a Welsh buccaneer?|Captain Morgan|1
 Food & drink|At sea|Which salted, dried fish fed sailors on long voyages?|Cod;Salt cod;Bacalao;Stockfish|2
 Food & drink|At sea|Which pickled cabbage did Captain Cook carry to fight scurvy?|Sauerkraut|2
 Food & drink|At sea|Which British steamed suet pudding with currants has a famously cheeky name?|Spotted dick|2
@@ -1804,11 +1767,8 @@ Art & books|Novels|Who wrote The Kite Runner?|Khaled Hosseini;Hosseini|3
 Art & books|Sea tales|Who wrote Twenty Thousand Leagues Under the Seas?|Jules Verne;Verne|1
 Art & books|Sea tales|Which epic by Homer follows a hero's ten-year voyage home?|The Odyssey;Odyssey|1
 Art & books|Sea tales|What is the name of the island where Peter Pan lives?|Neverland;Never Land;Never Never Land|1
-Art & books|Sea tales|Who is the young narrator of Treasure Island?|Jim Hawkins;Jim;Hawkins|2
-Art & books|Sea tales|What is the name of Long John Silver's parrot?|Captain Flint;Flint|2
 Art & books|Sea tales|In Life of Pi, what is the tiger called?|Richard Parker|2
 Art & books|Sea tales|Which one-eyed giant did Odysseus blind?|Polyphemus;Cyclops|2
-Art & books|Sea tales|What is the name of Captain Hook's ship?|Jolly Roger;The Jolly Roger|2
 Art & books|Sea tales|Who wrote Life of Pi?|Yann Martel;Martel|3
 Art & books|Sea tales|Who wrote Captains Courageous?|Rudyard Kipling;Kipling|3
 Art & books|Sea tales|Which Joseph Conrad story follows a steamboat journey up the Congo?|Heart of Darkness|3
@@ -2071,3 +2031,386 @@ General|Sea lore|What colour is the navigation light on a ship's port side?|Red|
 General|Sea lore|Which knot makes a fixed loop at the end of a rope?|Bowline|3
 General|Landmarks|What is the rail tunnel under the English Channel called?|Channel Tunnel;Chunnel;Eurotunnel|1
 General|Words|What is the opposite of zenith?|Nadir|3
+Pop culture|Video games|What is the name of Nintendo's plumber hero in the red cap?|Mario;Super Mario|1
+Pop culture|Video games|What is the name of Mario's taller brother in green?|Luigi|1
+Pop culture|Video games|Which princess does Mario usually rescue?|Peach;Princess Peach|1
+Pop culture|Video games|What is the name of the turtle-like villain Mario fights?|Bowser;King Koopa|1
+Pop culture|Video games|What colour is Sonic the Hedgehog?|Blue|1
+Pop culture|Video games|In The Legend of Zelda, what is the name of the hero in green?|Link|1
+Pop culture|Video games|Which battle royale game features dances called emotes and a shrinking storm?|Fortnite|1
+Pop culture|Video games|Which round yellow character eats dots and flees ghosts in a 1980 arcade game?|Pac-Man;Pacman|1
+Pop culture|Video games|What is the name of the giant ape who throws barrels in a 1981 arcade game?|Donkey Kong|1
+Pop culture|Video games|Which company makes the Xbox?|Microsoft|1
+Pop culture|Video games|In Animal Crossing, which raccoon sells you a house on a loan?|Tom Nook;Nook|2
+Pop culture|Video games|Which game series follows the Master Chief?|Halo|2
+Pop culture|Video games|Which open-world crime series is set in fictional cities like Los Santos and Vice City?|Grand Theft Auto;GTA|1
+Pop culture|Video games|Which life-simulation game has characters who speak Simlish?|The Sims;Sims|1
+Pop culture|Video games|Which pink puffball can inhale enemies to copy their powers?|Kirby|1
+Pop culture|Video games|In Among Us, what are the hidden saboteurs called?|Impostors;Impostor;Imposters;Imposter|1
+Pop culture|Video games|Which archaeologist adventurer is the heroine of Tomb Raider?|Lara Croft;Croft|1
+Pop culture|Video games|What is the name of the princess Link protects in The Legend of Zelda?|Zelda;Princess Zelda|1
+Pop culture|Video games|Which Pokémon is number 1 in the original Pokédex?|Bulbasaur|2
+Pop culture|Video games|Which friendly green dinosaur does Mario ride?|Yoshi|1
+Pop culture|Video games|Which Nintendo handheld launched in 1989 with Tetris bundled?|Game Boy;Gameboy|2
+Pop culture|Video games|Which Nintendo console could be played on a TV or carried as a handheld from 2017?|Nintendo Switch;Switch|1
+Pop culture|Video games|In which game do players fling birds at pigs with a slingshot?|Angry Birds|1
+Pop culture|Video games|Which mobile game has players matching rows of sweets?|Candy Crush;Candy Crush Saga|1
+Pop culture|Video games|Which augmented-reality game had people catching creatures in parks in 2016?|Pokémon Go;Pokemon Go|1
+Pop culture|Video games|In Street Fighter, which character shouts Hadouken?|Ryu;Ken|2
+Pop culture|Video games|Which Nintendo racing series features banana peels and blue shells?|Mario Kart|1
+Pop culture|Video games|Which series follows the soldier Kratos?|God of War|2
+Pop culture|Video games|Which studio develops the main Pokémon games?|Game Freak;Gamefreak|3
+Pop culture|Video games|Which game's ghosts are named Blinky, Pinky, Inky and Clyde?|Pac-Man;Pacman|2
+Pop culture|Video games|What is the name of Sonic's two-tailed fox friend?|Tails;Miles Prower|2
+Pop culture|Video games|Which shooting series includes Modern Warfare and Black Ops?|Call of Duty;COD|1
+Pop culture|Video games|In Minecraft, what green creature sneaks up and explodes?|Creeper|1
+Pop culture|Video games|Which online game platform lets users build games and buy Robux?|Roblox|1
+Pop culture|Internet|Which video site was founded in 2005 and bought by Google in 2006?|YouTube|1
+Pop culture|Internet|What was the first video ever posted on YouTube, set at the San Diego Zoo, called?|Me at the zoo|3
+Pop culture|Internet|Which photo app with square pictures did Facebook buy in 2012?|Instagram|1
+Pop culture|Internet|Which app is known for short dance videos and its For You page?|TikTok;Tik Tok|1
+Pop culture|Internet|What was Twitter renamed in 2023?|X|1
+Pop culture|Internet|Which app's messages and photos famously disappeared after viewing, with a ghost logo?|Snapchat|1
+Pop culture|Internet|What is the name of the Shiba Inu dog meme that spoke in broken English like such wow?|Doge|2
+Pop culture|Internet|Which 1987 song became an internet prank where people are tricked into clicking it?|Never Gonna Give You Up|2
+Pop culture|Internet|Which singer is the star of the Rickroll?|Rick Astley;Astley|1
+Pop culture|Internet|What was the 2014 viral challenge where people poured iced water over their heads for charity?|Ice Bucket Challenge|1
+Pop culture|Internet|In 2015, people argued online whether a dress was blue and black or which other colours?|White and gold;Gold and white|1
+Pop culture|Internet|Which grumpy-faced cat became a meme star in 2012?|Grumpy Cat;Tardar Sauce|1
+Pop culture|Internet|What does the internet slang GOAT stand for?|Greatest of all time|1
+Pop culture|Internet|What does FOMO stand for?|Fear of missing out|1
+Pop culture|Internet|Which K-pop song's horse-riding dance became YouTube's first video to hit a billion views?|Gangnam Style|1
+Pop culture|Internet|Which online encyclopedia anyone can edit launched in 2001?|Wikipedia|1
+Pop culture|Internet|Which streaming site is best known for live video game streams and its purple logo?|Twitch|1
+Pop culture|Internet|Which word for a paid public figure on social media became common in the 2010s?|Influencer|1
+Pop culture|Internet|Which chat app, popular with gamers, uses servers and channels?|Discord|2
+Pop culture|Internet|Which website calls itself the front page of the internet?|Reddit|2
+Pop culture|Internet|Which Swedish YouTuber was the most-subscribed individual creator for years?|PewDiePie;Felix Kjellberg|2
+Pop culture|Internet|Which YouTuber is famous for huge stunts and cash giveaways?|MrBeast;Mr Beast;Jimmy Donaldson|1
+Pop culture|Internet|Which 2011 meme showed a cartoon cat with a Pop-Tart body flying through space trailing a rainbow?|Nyan Cat|2
+Pop culture|Internet|What do you call a small picture like a smiley face used in texts, from the Japanese for picture character?|Emoji|1
+Pop culture|Internet|Which word game, bought by The New York Times in 2022, gives you six tries at a five-letter word?|Wordle|1
+Pop culture|Internet|In 2013 which word did Oxford Dictionaries name its Word of the Year?|Selfie|3
+Pop culture|Celebrities|Which reality TV family includes Kim, Khloé and Kourtney?|Kardashian;Kardashians|1
+Pop culture|Celebrities|Which singer's fans are called the Beyhive?|Beyoncé;Beyonce|1
+Pop culture|Celebrities|Which singer's fans are called Little Monsters?|Lady Gaga;Gaga|1
+Pop culture|Celebrities|Which singer's fans are called Beliebers?|Justin Bieber;Bieber|1
+Pop culture|Celebrities|Which singer's fans are called Arianators?|Ariana Grande;Ariana|2
+Pop culture|Celebrities|Which wrestler-turned-actor is nicknamed The Rock?|Dwayne Johnson;Johnson|1
+Pop culture|Celebrities|Which hotel heiress starred in The Simple Life with Nicole Richie?|Paris Hilton;Hilton|2
+Pop culture|Celebrities|Which talk show host gave away cars to her whole audience in 2004?|Oprah Winfrey;Oprah|1
+Pop culture|Celebrities|Which singer wore a dress made of raw meat at the 2010 MTV awards?|Lady Gaga;Gaga|1
+Pop culture|Celebrities|Which billionaire's company SpaceX launches rockets?|Elon Musk;Musk|1
+Pop culture|Celebrities|Which youngest Kardashian-Jenner sister built Kylie Cosmetics?|Kylie Jenner;Kylie|1
+Pop culture|Celebrities|Which actress and Goop founder starred in Shakespeare in Love?|Gwyneth Paltrow;Paltrow|2
+Pop culture|Celebrities|Which TV chef is famous for shouting at cooks on Hell's Kitchen?|Gordon Ramsay;Ramsay|1
+Pop culture|Celebrities|Which judge was famous for being blunt on American Idol and The X Factor?|Simon Cowell;Cowell|1
+Pop culture|Celebrities|Which Scottish singer's 2009 audition on Britain's Got Talent with I Dreamed a Dream went viral?|Susan Boyle;Boyle|2
+Pop culture|Celebrities|Which singer won the first season of American Idol in 2002?|Kelly Clarkson;Clarkson|2
+Pop culture|Celebrities|What nickname was given to the couple Brad Pitt and Angelina Jolie?|Brangelina|1
+Pop culture|Celebrities|What nickname was given to Ben Affleck and Jennifer Lopez in the early 2000s?|Bennifer|2
+Pop culture|Celebrities|Which singer is known by the initials J.Lo?|Jennifer Lopez;Lopez|1
+Pop culture|Celebrities|Which actress tripped on the stairs while going up to collect her 2013 Oscar?|Jennifer Lawrence;Lawrence|2
+Pop culture|Celebrities|Which rapper interrupted Taylor Swift at the 2009 MTV awards?|Kanye West;Kanye;Ye;West|1
+Pop culture|Superheroes|What is Batman's real name?|Bruce Wayne;Wayne|1
+Pop culture|Superheroes|What green substance weakens Superman?|Kryptonite|1
+Pop culture|Superheroes|Which Avenger carries a round shield with a star in the middle?|Captain America;Steve Rogers;Cap|1
+Pop culture|Superheroes|Which Avenger's alter ego is the billionaire Tony Stark?|Iron Man;Ironman|1
+Pop culture|Superheroes|Which Amazon princess carries a Lasso of Truth?|Wonder Woman;Diana Prince;Diana|1
+Pop culture|Superheroes|Which Marvel villain snaps his fingers wearing the Infinity Gauntlet?|Thanos|1
+Pop culture|Superheroes|Which comic book writer made cameos in nearly every Marvel film until his death in 2018?|Stan Lee|1
+Pop culture|Superheroes|Which wisecracking Marvel antihero in red breaks the fourth wall?|Deadpool|1
+Pop culture|Superheroes|Which talking tree in Guardians of the Galaxy only says I am...?|Groot|1
+Pop culture|Superheroes|Which Batman villain is known as the Clown Prince of Crime?|The Joker;Joker|1
+Pop culture|Superheroes|Which newspaper does Clark Kent work for?|Daily Planet;The Daily Planet|2
+Pop culture|Superheroes|Which X-Men character has metal claws and fast healing?|Wolverine;Logan|1
+Pop culture|Superheroes|Which professor leads the X-Men?|Charles Xavier;Professor X;Xavier|1
+Pop culture|Superheroes|Which DC hero is known as the fastest man alive?|The Flash;Flash;Barry Allen|1
+Pop culture|Superheroes|What is the name of Captain America's best friend, who became the Winter Soldier?|Bucky Barnes;Bucky|2
+Pop culture|Superheroes|What is the name of Thor's mischievous adopted brother?|Loki|1
+Pop culture|Superheroes|Which Spider-Man film introduced the multiverse to Miles Morales in 2018?|Into the Spider-Verse;Spider-Man: Into the Spider-Verse;Spider-Verse|2
+Pop culture|Toys & games|What is the name of Barbie's boyfriend?|Ken|1
+Pop culture|Toys & games|Which colourful cube puzzle was invented by a Hungarian professor in 1974?|Rubik's Cube;Rubiks Cube;Rubik's;Rubik|1
+Pop culture|Toys & games|Which furry talking toy with big eyes was the craze of Christmas 1998?|Furby|1
+Pop culture|Toys & games|Which Japanese digital pet on a keychain had to be fed and cleaned?|Tamagotchi|1
+Pop culture|Toys & games|Which board game has players buying properties like Park Place and Boardwalk?|Monopoly|1
+Pop culture|Toys & games|Which board game asks who did it, where and with what weapon?|Clue;Cluedo|1
+Pop culture|Toys & games|Which game has players stacking wooden blocks and pulling them out without toppling the tower?|Jenga|1
+Pop culture|Toys & games|Which game has players twisting their bodies onto coloured dots on a mat?|Twister|1
+Pop culture|Toys & games|Which stuffed toys with heart-shaped tags caused a collecting frenzy in the 1990s?|Beanie Babies;Beanie Baby|1
+Pop culture|Toys & games|Which 2017 craze was a small toy with weighted arms that spun on your finger?|Fidget spinner;Fidget spinners|1
+Pop culture|Toys & games|Which dolls with wild, upright neon hair were inspired by Scandinavian folklore?|Troll dolls;Trolls;Troll|1
+Pop culture|Toys & games|Which card game sees players shout its name when they have one card left?|Uno|1
+Pop culture|Toys & games|Which word game scores letter tiles on a board?|Scrabble|1
+Pop culture|Toys & games|Which Hasbro soldier toy from 1964 was sold as an action figure rather than a doll?|G.I. Joe;GI Joe|2
+Pop culture|Toys & games|Which potato-shaped toy has removable eyes, ears and mouth?|Mr. Potato Head;Mr Potato Head;Potato Head|1
+Pop culture|Toys & games|Which drawing toy has two white knobs and is erased by shaking it?|Etch A Sketch;Etch-a-Sketch;Etch a sketch|1
+Pop culture|Toys & games|Which party game has players guessing words from drawings?|Pictionary|1
+Pop culture|Toys & games|Which collectible battling tops became a 2000s craze with the cry let it rip?|Beyblade;Beyblades|2
+Pop culture|Toys & games|Which fantasy role-playing game uses a 20-sided die and a Dungeon Master?|Dungeons & Dragons;Dungeons and Dragons;D&D;DnD|1
+Pop culture|Brands|Which fast-food chain's mascot is a clown named Ronald?|McDonald's;McDonalds|1
+Pop culture|Brands|Which fast-food chain is famous for the Whopper?|Burger King|1
+Pop culture|Brands|Which coffee chain's logo is a green twin-tailed siren?|Starbucks|1
+Pop culture|Brands|What is Nike's famous three-word slogan?|Just Do It|1
+Pop culture|Brands|Which tech company's logo is an apple with a bite taken out?|Apple|1
+Pop culture|Brands|Which brand of fizzy drink has a secret formula and a red and white logo?|Coca-Cola;Coca Cola;Coke|1
+Pop culture|Brands|Which Swedish furniture store sells flat-pack furniture and meatballs?|IKEA|1
+Pop culture|Brands|Which chocolate bar's slogan says have a break?|KitKat;Kit Kat|1
+Pop culture|Brands|Which colonel is the face of KFC?|Colonel Sanders;Sanders;Harland Sanders|1
+Pop culture|Brands|Which candy-coated chocolates are printed with a small letter m?|M&M's;M&Ms;M and Ms;M&M|1
+Pop culture|Brands|What is the name of the Pillsbury mascot made of dough?|Pillsbury Doughboy;Doughboy;Poppin' Fresh|2
+Pop culture|Brands|Which tiger mascot says they're grrreat for Frosted Flakes?|Tony the Tiger;Tony|1
+Pop culture|Brands|Which online store started out selling books in 1995 from Jeff Bezos's garage?|Amazon|1
+Pop culture|Brands|What is the name of Amazon's voice assistant?|Alexa|1
+Pop culture|Brands|What is the name of Apple's voice assistant?|Siri|1
+Pop culture|Brands|Which luxury French fashion house uses an interlocking double C logo?|Chanel|1
+Pop culture|Brands|Which brand of sneakers is famous for the Chuck Taylor All Star?|Converse|2
+Pop culture|Brands|Which Japanese company makes the Walkman?|Sony|2
+Pop culture|Brands|Which video rental chain famously turned down buying Netflix and closed nearly all its stores?|Blockbuster|1
+Pop culture|Brands|Which energy drink says it gives you wings?|Red Bull|1
+Pop culture|Brands|Which company's logo is four coloured window panes?|Microsoft;Windows|2
+Pop culture|Sitcoms|In Friends, which character says How you doin'?|Joey;Joey Tribbiani|1
+Pop culture|Sitcoms|In Friends, what is Ross's profession?|Palaeontologist;Paleontologist;Dinosaur scientist|2
+Pop culture|Sitcoms|In The Office (US), who is the boss of the Scranton branch for most of the show?|Michael Scott;Michael|1
+Pop culture|Sitcoms|In The Big Bang Theory, which character has a spot on the couch nobody else may sit on?|Sheldon;Sheldon Cooper|1
+Pop culture|Sitcoms|In How I Met Your Mother, which character says suit up?|Barney;Barney Stinson|1
+Pop culture|Sitcoms|In Brooklyn Nine-Nine, what is Jake Peralta's job?|Detective;Police detective|1
+Pop culture|Sitcoms|In Parks and Recreation, which town does Leslie Knope work in?|Pawnee|2
+Pop culture|Sitcoms|Which sitcom follows the Pritchett-Dunphy clan?|Modern Family|1
+Pop culture|Sitcoms|In Schitt's Creek, which family loses its fortune and moves to a small town?|Rose;The Roses;Rose family|2
+Pop culture|Sitcoms|In Cheers, where everybody knows your name, what kind of place is Cheers?|Bar;Pub|1
+Pop culture|Sitcoms|Which Boston psychiatrist from Cheers got his own Seattle spin-off?|Frasier;Frasier Crane|1
+Pop culture|Sitcoms|In The Fresh Prince of Bel-Air, which actor played the Fresh Prince?|Will Smith;Smith|1
+Pop culture|Sitcoms|Which sitcom is set at the fictional Greendale Community College?|Community|2
+Pop culture|Animation|What is the name of Homer Simpson's wife?|Marge;Marge Simpson|1
+Pop culture|Animation|What does Homer Simpson exclaim when he makes a mistake?|D'oh;Doh|1
+Pop culture|Animation|In which town do the Simpsons live?|Springfield|1
+Pop culture|Animation|Which sea sponge lives in a pineapple under the sea?|SpongeBob;SpongeBob SquarePants;Spongebob Squarepants|1
+Pop culture|Animation|What is the name of SpongeBob's starfish best friend?|Patrick;Patrick Star|1
+Pop culture|Animation|What is the name of the restaurant where SpongeBob flips Krabby Patties?|Krusty Krab;The Krusty Krab|1
+Pop culture|Animation|What does Scooby-Doo's gang call their van?|Mystery Machine;The Mystery Machine|1
+Pop culture|Animation|Which Looney Tunes rabbit asks What's up, Doc?|Bugs Bunny;Bugs|1
+Pop culture|Animation|Which cartoon cat and mouse are always fighting?|Tom and Jerry|1
+Pop culture|Animation|In South Park, which character is frequently killed?|Kenny;Kenny McCormick|1
+Pop culture|Animation|In Family Guy, what is the name of the talking dog?|Brian;Brian Griffin|1
+Pop culture|Animation|Which grandfather-and-grandson cartoon features a mad scientist who turned himself into a pickle?|Rick and Morty|1
+Pop culture|Animation|In Bluey, what breed of dog is Bluey?|Blue Heeler;Heeler;Australian Cattle Dog;Cattle dog|2
+Pop culture|Animation|Which British pig cartoon has a little brother called George?|Peppa Pig;Peppa|1
+Pop culture|Animation|Which inventor and his dog star in A Grand Day Out and The Wrong Trousers?|Wallace and Gromit;Wallace & Gromit|1
+Pop culture|Animation|In Avatar: The Last Airbender, what is the name of Aang's flying bison?|Appa|2
+Pop culture|Animation|In Adventure Time, what is the name of Finn's magical dog?|Jake;Jake the Dog|2
+Pop culture|Animation|What is the name of the Teenage Mutant Ninja Turtles' rat sensei?|Splinter;Master Splinter|1
+Pop culture|Animation|Which Teenage Mutant Ninja Turtle wears a blue mask and uses katanas?|Leonardo;Leo|2
+Pop culture|TV shows|Which Netflix series features Eleven and the Upside Down?|Stranger Things|1
+Pop culture|TV shows|What snack does Eleven love in Stranger Things?|Eggo waffles;Eggos;Eggo;Waffles|1
+Pop culture|TV shows|Which Korean survival drama has players compete in deadly children's games for money?|Squid Game|1
+Pop culture|TV shows|Which HBO fantasy series is based on A Song of Ice and Fire?|Game of Thrones;GoT|1
+Pop culture|TV shows|In Game of Thrones, what is the name of the seat ruled from King's Landing?|Iron Throne;The Iron Throne|1
+Pop culture|TV shows|Which chemistry teacher turned drug kingpin calls himself Heisenberg?|Walter White;Walt;Walter|1
+Pop culture|TV shows|Which Netflix series is about the British royal family?|The Crown;Crown|1
+Pop culture|TV shows|Which reality show has a host saying you're fired?|The Apprentice;Apprentice|1
+Pop culture|TV shows|Which reality show sends singles to a villa in Mallorca to couple up?|Love Island|1
+Pop culture|TV shows|Which reality competition has drag queens told to sashay away?|RuPaul's Drag Race;Drag Race;RuPauls Drag Race|1
+Pop culture|TV shows|Which reality show strands contestants on an island where the tribe has spoken?|Survivor|1
+Pop culture|TV shows|Which baking show sees amateur bakers in a white tent hoping for a Hollywood handshake?|The Great British Bake Off;Great British Bake Off;Bake Off;Great British Baking Show|1
+Pop culture|TV shows|Which talent show has judges' red buzzers and a golden buzzer?|Got Talent;America's Got Talent;Britain's Got Talent|1
+Pop culture|TV shows|Which singing show has judges turn their chairs around?|The Voice;Voice|1
+Pop culture|TV shows|Which Netflix true-crime docuseries about Joe Exotic was a lockdown hit in 2020?|Tiger King|1
+Pop culture|TV shows|Which time-travelling Time Lord travels in the TARDIS?|Doctor Who;The Doctor|1
+Pop culture|TV shows|Which Star Wars series introduced Grogu, nicknamed Baby Yoda?|The Mandalorian;Mandalorian|1
+Pop culture|TV shows|Which Netflix period drama produced by Shonda Rhimes is set in Regency London's marriage season?|Bridgerton|1
+Pop culture|TV shows|Which Netflix chess drama made Anya Taylor-Joy a star in 2020?|The Queen's Gambit;Queens Gambit;Queen's Gambit|1
+Pop culture|TV shows|Which Netflix series follows the Addams Family daughter at Nevermore Academy?|Wednesday|1
+Pop culture|TV shows|Which game show asks contestants to phone a friend or ask the audience?|Who Wants to Be a Millionaire?;Who Wants to Be a Millionaire;Millionaire|1
+Pop culture|TV shows|In Jeopardy!, contestants must phrase their answers as what?|Question;A question|1
+Pop culture|TV shows|Which game show has contestants spin a big wheel and buy vowels?|Wheel of Fortune|1
+Pop culture|TV shows|Which game show has the catchphrase come on down?|The Price Is Right;Price is Right|2
+Pop culture|TV shows|In which show do Ross and Rachel argue that they were on a break?|Friends|1
+Pop culture|Catchphrases|Which wizard shouts You shall not pass?|Gandalf|1
+Pop culture|Catchphrases|Which space saga says May the Force be with you?|Star Wars|1
+Pop culture|Catchphrases|Which film's characters say Hakuna Matata?|The Lion King;Lion King|1
+Pop culture|Catchphrases|What does E.T. want to do in his most famous line?|Phone home;E.T. phone home;ET phone home|1
+Pop culture|Catchphrases|In Star Trek, what is Spock's farewell?|Live long and prosper|1
+Pop culture|Catchphrases|Which Harry Potter spell makes things float?|Wingardium Leviosa|1
+Pop culture|Catchphrases|Which Harry Potter killing curse must never be spoken lightly?|Avada Kedavra|2
+Pop culture|Catchphrases|In The Hunger Games, may the odds be... what?|Ever in your favor;Be ever in your favor;Ever in your favour;Ever in your favour|1
+Pop culture|Catchphrases|In Mean Girls, what colour do they wear on Wednesdays?|Pink|1
+Pop culture|Catchphrases|In Terminator 2, which word follows Hasta la vista?|Baby|1
+Pop culture|Film franchises|What is the name of the school Harry Potter attends?|Hogwarts|1
+Pop culture|Film franchises|What sport do Harry Potter's wizards play on broomsticks?|Quidditch|1
+Pop culture|Film franchises|What is Darth Vader's real name?|Anakin Skywalker;Anakin|1
+Pop culture|Film franchises|Where must Frodo destroy the One Ring?|Mount Doom;Mt Doom;Orodruin|1
+Pop culture|Film franchises|Which franchise features Dominic Toretto and talks a lot about family?|Fast & Furious;Fast and Furious;The Fast and the Furious|1
+Pop culture|Film franchises|Which dinosaur theme park opens disastrously in a 1993 film?|Jurassic Park|1
+Pop culture|Film franchises|Which green ogre lives in a swamp and marries Princess Fiona?|Shrek|1
+Pop culture|Film franchises|Which yellow henchmen serve Gru?|Minions;Minion|1
+Pop culture|Film franchises|What is the name of the cowboy toy in Toy Story?|Woody;Sheriff Woody|1
+Pop culture|Film franchises|In The Hunger Games, what is the name of the heroine?|Katniss;Katniss Everdeen|1
+Pop culture|Film franchises|In Twilight, Bella has to choose between a vampire and what?|Werewolf;A werewolf|1
+Pop culture|Film franchises|What does Marty McFly travel back in time in?|DeLorean;A DeLorean|1
+Pop culture|Film franchises|In Ghostbusters, who you gonna call?|Ghostbusters|1
+Pop culture|Film franchises|What nickname was given to the same-day 2023 release of Barbie and Oppenheimer?|Barbenheimer|1
+Pop culture|Film franchises|Who played Barbie in the 2023 film?|Margot Robbie;Robbie|1
+Pop culture|Film franchises|Which animated film's song tells us we don't talk about Bruno?|Encanto|1
+Pop culture|Fashion & trends|Which baggy trousers did MC Hammer make famous?|Hammer pants;Parachute pants;Harem pants|2
+Pop culture|Fashion & trends|Which plastic clog brand is famous for holes and charms called Jibbitz?|Crocs|1
+Pop culture|Fashion & trends|Which hairstyle is business at the front, party at the back?|Mullet|1
+Pop culture|Fashion & trends|Which wristband craze of the 1990s snapped around your arm?|Slap bracelet;Slap bracelets;Slap band|2
+Pop culture|Fashion & trends|What is the name of the yearly New York fashion fundraiser held on the first Monday in May?|Met Gala;The Met Gala|1
+Pop culture|Fashion & trends|In the dab dance move, you drop your head into the crook of which joint?|Elbow;Your elbow|1
+Pop culture|Fashion & trends|Which 1990s Spanish hit came with a hands-and-hips dance done at every wedding?|Macarena|1
+Pop culture|Fashion & trends|Which 2016 internet trend had people freezing still in a video set to Black Beatles?|Mannequin Challenge|2
+Pop culture|Fashion & trends|Which dance move did Michael Jackson make famous by appearing to glide backwards?|Moonwalk;The moonwalk|1
+Pop culture|Fashion & trends|Which phone with a built-in keyboard was nicknamed the CrackBerry?|BlackBerry|2
+Pop culture|Music stars|Which singer is known as the King of Pop?|Michael Jackson;Jackson|1
+Pop culture|Music stars|Which Korean boy band has a fanbase called ARMY?|BTS;Bangtan Boys|1
+Pop culture|Music stars|Which boy band came out of The X Factor in 2010 with Harry Styles?|One Direction;1D|1
+Pop culture|Music stars|Which girl group included Scary, Sporty, Baby, Ginger and Posh?|Spice Girls;The Spice Girls|1
+Pop culture|Music stars|Which singer's 2023-24 tour was called The Eras Tour?|Taylor Swift;Swift|1
+Pop culture|Music stars|Which singer hid her face behind wigs on stage and sang Chandelier?|Sia|1
+Pop culture|Music stars|Which singer released Bad Guy at 17 with her brother Finneas?|Billie Eilish;Eilish|1
+Pop culture|Music stars|Which rapper is known as Slim Shady?|Eminem;Marshall Mathers|1
+Pop culture|Music stars|Which pop star is famous for a Super Bowl wardrobe malfunction in 2004?|Janet Jackson;Janet|2
+Pop culture|Music stars|Which boy band sang I Want It That Way?|Backstreet Boys;The Backstreet Boys|1
+Pop culture|Music stars|Which former Destiny's Child singer is married to Jay-Z?|Beyoncé;Beyonce|1
+Pop culture|Music stars|Which country singer's theme park in Tennessee is called Dollywood?|Dolly Parton;Dolly|1
+Pop culture|Music stars|Which singer's song Old Town Road broke the record for weeks at number one in the US in 2019?|Lil Nas X|2
+Pop culture|Video games|In Pokémon, which professor gives you your first Pokémon in the original games?|Professor Oak;Oak|2
+Pop culture|Video games|What are the three starter types in the main Pokémon games: fire, water and what?|Grass|1
+Pop culture|Video games|What does a mushroom do to Mario in Super Mario Bros.?|Makes him grow;Grow;Makes him bigger;Bigger;Super Mario|1
+Pop culture|Video games|In The Legend of Zelda, what is the name of the evil king who keeps returning?|Ganon;Ganondorf|2
+Pop culture|Video games|Which Nintendo console of 2006 had a motion-sensing remote?|Wii;Nintendo Wii|1
+Pop culture|Video games|Which dance game has players stepping on arrows on a floor pad?|Dance Dance Revolution;DDR|1
+Pop culture|Video games|Which music game had players strum a plastic guitar to rock songs from 2005?|Guitar Hero|1
+Pop culture|Video games|Which farming game made by one developer, Eric Barone, came out in 2016?|Stardew Valley|2
+Pop culture|Video games|In The Last of Us, what is the name of the teenage girl Joel protects?|Ellie|2
+Pop culture|Video games|Which hit 2017 survival game spawned the phrase winner winner chicken dinner?|PUBG;PlayerUnknown's Battlegrounds;Battlegrounds|2
+Pop culture|Video games|Which Atari game from 1972 was a simple table tennis match?|Pong|1
+Pop culture|Video games|Which 1978 arcade game had rows of aliens descending on the player?|Space Invaders|1
+Pop culture|Video games|Which game series is set in the post-apocalyptic Wasteland with Vault Boy?|Fallout|2
+Pop culture|Video games|Which online fantasy game launched in 2004 and is set in Azeroth?|World of Warcraft;WoW;Warcraft|2
+Pop culture|Video games|Which fighting series is known for the shout Finish him?|Mortal Kombat|1
+Pop culture|Video games|In Star Fox, what kind of animal is the hero, Fox McCloud?|Fox|1
+Pop culture|Video games|In Super Mario, what does collecting 100 coins give you?|Extra life;1-up;One up;1up;A life|1
+Pop culture|Video games|Which hero of a Nintendo series is a bounty hunter in a power suit?|Samus;Samus Aran|2
+Pop culture|Video games|Which Nintendo fighting series pits Mario, Link and Pikachu against each other?|Super Smash Bros.;Super Smash Bros;Smash Bros;Smash|1
+Pop culture|Internet|Which video app was shut down in 2017 and was known for six-second looping clips?|Vine|2
+Pop culture|Internet|What was the name of the social network with Tom as everyone's first friend?|Myspace;MySpace|1
+Pop culture|Internet|Which word describes a celebrity being publicly dropped by fans after a scandal?|Cancelled;Canceled;Cancel culture|1
+Pop culture|Internet|What do you call a long, angry thread of posts arguing online, often with fire emojis?|Flame war;Flame wars|3
+Pop culture|Internet|Which internet slang word means a person who posts to provoke others?|Troll|1
+Pop culture|Internet|In texting, what does LOL stand for?|Laughing out loud;Laugh out loud|1
+Pop culture|Internet|In texting, what does BRB stand for?|Be right back|1
+Pop culture|Internet|Which swiping dating app launched in 2012?|Tinder|1
+Pop culture|Internet|Which character, a frog with a smug face, became a widely used meme?|Pepe;Pepe the Frog|2
+Pop culture|Internet|Which meme shows a man turning to look at another woman while his girlfriend glares?|Distracted Boyfriend|1
+Pop culture|Internet|Which meme dog sits calmly in a burning room saying this is fine?|This is fine;This Is Fine dog|2
+Pop culture|Internet|What do people call a video that spreads very fast online?|Viral;Going viral|1
+Pop culture|Internet|Which phrase is shouted when people catch someone being fooled, from an MTV prank show?|You got punk'd;Punk'd;Punkd|2
+Pop culture|Internet|What is the name of the 2009 photo-taking trend of lying face down in odd places?|Planking|2
+Pop culture|Internet|Which video chat app became a verb during 2020 lockdowns?|Zoom|1
+Pop culture|Internet|Which streaming service has a red N logo?|Netflix|1
+Pop culture|Internet|Which streaming service's green logo plays music for free with ads?|Spotify|1
+Pop culture|Internet|Which Disney streaming service launched in 2019?|Disney+;Disney Plus|1
+Pop culture|Celebrities|Which actor slapped Chris Rock at the 2022 Oscars?|Will Smith;Smith|1
+Pop culture|Celebrities|Which British prince married actress Meghan Markle in 2018?|Prince Harry;Harry|1
+Pop culture|Celebrities|Which former Disney star sang Wrecking Ball on a swinging ball?|Miley Cyrus;Miley|1
+Pop culture|Celebrities|Which actor plays Jack Reacher and Ethan Hunt?|Tom Cruise;Cruise|1
+Pop culture|Celebrities|Which comedian hosted The Tonight Show from 1992 to 2009 and loves cars?|Jay Leno;Leno|2
+Pop culture|Celebrities|Which talk show host danced into her studio and ended with be kind to one another?|Ellen DeGeneres;Ellen|1
+Pop culture|Celebrities|Which actor, star of John Wick and The Matrix, became a meme for being kind and ageless?|Keanu Reeves;Keanu|1
+Pop culture|Celebrities|Which tennis star married Reddit co-founder Alexis Ohanian?|Serena Williams;Serena|2
+Pop culture|Celebrities|Which Kardashian married Travis Barker of Blink-182 in 2022?|Kourtney Kardashian;Kourtney|3
+Pop culture|Celebrities|Which American football star did Taylor Swift start dating in 2023?|Travis Kelce;Kelce|1
+Pop culture|Celebrities|Which famous chef's catchphrase is Bam!?|Emeril Lagasse;Emeril|3
+Pop culture|Celebrities|Which domestic queen was jailed in 2004 and later co-hosted a show with Snoop Dogg?|Martha Stewart;Martha|2
+Pop culture|Superheroes|Which Marvel hero shrinks with a special suit?|Ant-Man;Antman|1
+Pop culture|Superheroes|Which Avenger is a master archer?|Hawkeye;Clint Barton|1
+Pop culture|Superheroes|Which spy Avenger is Natasha Romanoff?|Black Widow|1
+Pop culture|Superheroes|Which sorcerer supreme lives at 177A Bleecker Street?|Doctor Strange;Stephen Strange;Dr Strange|2
+Pop culture|Superheroes|Which DC hero is the king of Atlantis?|Aquaman;Arthur Curry|1
+Pop culture|Superheroes|Which green-skinned Guardian of the Galaxy is Thanos's adopted daughter?|Gamora|2
+Pop culture|Superheroes|Which raccoon fights alongside the Guardians of the Galaxy?|Rocket;Rocket Raccoon|1
+Pop culture|Superheroes|Which Spider-Man villain has four mechanical arms?|Doctor Octopus;Doc Ock;Dr Octopus;Otto Octavius|1
+Pop culture|Superheroes|Which Batman villain leaves riddles?|The Riddler;Riddler|1
+Pop culture|Superheroes|Which Batman villain is an ice-cold scientist with a freeze gun?|Mr. Freeze;Mr Freeze;Mister Freeze|1
+Pop culture|Toys & games|Which doll brand has the slogan you can be anything?|Barbie|1
+Pop culture|Toys & games|Which large-eyed doll brand with big heads and pouty lips rivalled Barbie from 2001?|Bratz|2
+Pop culture|Toys & games|Which toy car brand from Mattel has orange tracks and loops?|Hot Wheels|1
+Pop culture|Toys & games|Which springy metal toy walks down stairs?|Slinky|1
+Pop culture|Toys & games|Which squishy putty comes in an egg-shaped case?|Silly Putty|1
+Pop culture|Toys & games|Which bear toy brand lets children build and stuff their own bear in a shop?|Build-A-Bear;Build a Bear;Build-A-Bear Workshop|1
+Pop culture|Toys & games|Which card game is the tagline A party game for horrible people?|Cards Against Humanity|2
+Pop culture|Toys & games|Which strategy board game has players trading wood, brick and sheep?|Catan;Settlers of Catan|2
+Pop culture|Toys & games|Which trading card game features planeswalkers and was created by Richard Garfield?|Magic: The Gathering;Magic the Gathering;Magic;MTG|2
+Pop culture|Toys & games|Which game sees players draw cards with mimes and words to act out?|Charades|1
+Pop culture|Toys & games|Which classic board game has players climbing ladders and sliding down snakes?|Snakes and Ladders;Chutes and Ladders|1
+Pop culture|Toys & games|Which toy goes up and down on a string wound around its middle?|Yo-yo;Yoyo|1
+Pop culture|Brands|Which fast-food chain's mascot is a little girl with red pigtails?|Wendy's;Wendys|1
+Pop culture|Brands|Which taco chain's chihuahua said Yo quiero Taco Bell?|Taco Bell|1
+Pop culture|Brands|Which ride-sharing app launched in 2009 lets you call a car on your phone?|Uber|1
+Pop culture|Brands|Which home-rental app lets travellers stay in strangers' spare rooms?|Airbnb|1
+Pop culture|Brands|Which Japanese brand makes the Prius and the Corolla?|Toyota|1
+Pop culture|Brands|Which tyre company's chubby mascot is made of tyres?|Michelin|1
+Pop culture|Brands|Which chocolate maker's Pennsylvania town has streetlights shaped like its Kisses?|Hershey;Hershey's|2
+Pop culture|Brands|Which Italian chocolate spread made with hazelnuts comes in a jar with a white lid?|Nutella|1
+Pop culture|Sitcoms|In Friends, which character works as a chef?|Monica;Monica Geller|1
+Pop culture|Sitcoms|In Friends, which character plays Smelly Cat on guitar?|Phoebe;Phoebe Buffay|1
+Pop culture|Sitcoms|In The Office (US), which character loves beets and runs a farm?|Dwight;Dwight Schrute|1
+Pop culture|Sitcoms|In The Office (US), what does Michael say after an innuendo?|That's what she said;Thats what she said|1
+Pop culture|Sitcoms|In which comedy do Leslie Knope and Ron Swanson work for a small-town government?|Parks and Recreation;Parks and Rec|1
+Pop culture|Sitcoms|In New Girl, what is the game the friends play with complicated rules?|True American|3
+Pop culture|Sitcoms|In Brooklyn Nine-Nine, what is the name of the stern captain?|Holt;Raymond Holt;Captain Holt|2
+Pop culture|Sitcoms|In It's Always Sunny in Philadelphia, what is the name of the gang's bar?|Paddy's Pub;Paddy's;Paddys|2
+Pop culture|Sitcoms|Which comedy is set at the Sacred Heart hospital with J.D. and Turk?|Scrubs|2
+Pop culture|Sitcoms|Which 2000s British sitcom was set in a paper merchant's office in Slough?|The Office;Office|2
+Pop culture|Animation|In SpongeBob SquarePants, what is the name of the grumpy squid?|Squidward;Squidward Tentacles|1
+Pop culture|Animation|In SpongeBob, what is the name of the crab who owns the Krusty Krab?|Mr. Krabs;Mr Krabs;Eugene Krabs;Krabs|1
+Pop culture|Animation|Which cartoon dog loves Scooby Snacks?|Scooby-Doo;Scooby Doo;Scooby|1
+Pop culture|Animation|Which Looney Tunes bird always escapes Wile E. Coyote?|Road Runner;Roadrunner|1
+Pop culture|Animation|Which cartoon sailor man gets strong from spinach?|Popeye|1
+Pop culture|Animation|In Pokémon, what is the name of Ash's main rival in the original show?|Gary;Gary Oak|2
+Pop culture|Animation|Which anime follows Goku and the search for seven magic balls?|Dragon Ball;Dragon Ball Z;Dragonball|1
+Pop culture|Animation|Which anime features titans attacking a walled city?|Attack on Titan;Shingeki no Kyojin|1
+Pop culture|Animation|Which anime follows a ninja named Naruto?|Naruto|1
+Pop culture|Animation|In The Powerpuff Girls, which ingredient made them by accident?|Chemical X|2
+Pop culture|Animation|Which cartoon show follows a boy called Ash Ketchum who wants to be a master trainer?|Pokémon;Pokemon|1
+Pop culture|TV shows|Which reality series follows the Kardashian family from 2007 to 2021?|Keeping Up with the Kardashians;KUWTK|1
+Pop culture|TV shows|Which teen drama follows a high school glee club in Ohio?|Glee|1
+Pop culture|TV shows|Which Disney Channel show starred Miley Cyrus as a secret pop star?|Hannah Montana|1
+Pop culture|TV shows|Which Disney Channel movie had the song We're All in This Together?|High School Musical|1
+Pop culture|TV shows|Which teen drama follows the rich kids of Manhattan's Upper East Side, narrated by an anonymous blogger?|Gossip Girl|1
+Pop culture|TV shows|Which drama follows a group of surgeons at Seattle Grace hospital?|Grey's Anatomy;Greys Anatomy|1
+Pop culture|TV shows|Which show features four New York women, including Carrie Bradshaw?|Sex and the City|1
+Pop culture|TV shows|Which teen drama features Archie, Betty, Veronica and Jughead?|Riverdale|1
+Pop culture|TV shows|Which series follows survivors of a plane crash on a mysterious island?|Lost|1
+Pop culture|TV shows|Which HBO show follows a mob boss in therapy?|The Sopranos;Sopranos|1
+Pop culture|TV shows|Which Netflix heist series follows the Professor and robbers in Dalí masks?|Money Heist;La Casa de Papel|1
+Pop culture|TV shows|Which Netflix series stars Henry Cavill as a monster hunter?|The Witcher;Witcher|1
+Pop culture|TV shows|Which Netflix show sees Marie Kondo ask if things spark joy?|Tidying Up with Marie Kondo;Tidying Up|2
+Pop culture|TV shows|Which show's tagline was The truth is out there?|The X-Files;X-Files;X Files|1
+Pop culture|TV shows|Which 1990s show followed lifeguards on a California beach?|Baywatch|1
+Pop culture|TV shows|Which reality show films people living in a house with cameras and evictions?|Big Brother|1
+Pop culture|TV shows|Which cooking competition makes chefs work with mystery basket ingredients?|Chopped|2
+Pop culture|TV shows|Which reality show has the host hand out roses?|The Bachelor;Bachelor;The Bachelorette|1
+Pop culture|Film franchises|What are non-magic people called in Harry Potter?|Muggles;Muggle|1
+Pop culture|Film franchises|Which tiny green Jedi Master speaks in backwards sentences?|Yoda|1
+Pop culture|Film franchises|Which tiny hobbit-like creature in The Lord of the Rings calls the ring my precious?|Gollum;Smeagol;Sméagol|1
+Pop culture|Film franchises|Which franchise features the Autobots and Decepticons?|Transformers|1
+Pop culture|Film franchises|Which Pixar film features a rat who wants to cook in Paris?|Ratatouille|1
+Pop culture|Film franchises|Which Disney princess has hair long enough to climb?|Rapunzel|1
+Pop culture|Film franchises|What is the name of the gingerbread man in Shrek?|Gingy;Gingerbread Man|2
+Pop culture|Fashion & trends|Which shoe brand makes the iconic three-stripe sneakers?|Adidas|1
+Pop culture|Fashion & trends|Which brand's velour tracksuits were a 2000s celebrity uniform?|Juicy Couture;Juicy|2
+Pop culture|Fashion & trends|Which 1990s toy craze put collectible cardboard discs into play?|Pogs;Pog|2
+Pop culture|Fashion & trends|Which jewellery with mood-changing colours was a 1970s fad?|Mood ring;Mood rings|1
+Pop culture|Fashion & trends|Which 2010s subculture was known for beards, plaid shirts and fixed-gear bikes?|Hipster;Hipsters|2
+Pop culture|Music stars|Which singer's real name is Abel Tesfaye?|The Weeknd;Weeknd|2
+Pop culture|Music stars|Which rapper's real name is Aubrey Graham?|Drake|2
+Pop culture|Music stars|Which singer's real name is Robert Zimmerman?|Bob Dylan;Dylan|2
+Pop culture|Music stars|Which singer is nicknamed RiRi?|Rihanna|1
+Pop culture|Music stars|Which rapper headlined the 2025 Super Bowl halftime show?|Kendrick Lamar;Kendrick|2
+Pop culture|Music stars|Which singer wore a white swan dress to the 2001 Oscars?|Björk;Bjork|2
+Pop culture|Music stars|Which British band featured Robbie Williams and Gary Barlow?|Take That|2
+Pop culture|Music stars|Which teen idol from Canada was known for the song Complicated?|Avril Lavigne;Avril|1
+Pop culture|Music stars|Which BTS song was their first all-English single, in 2020?|Dynamite|2
