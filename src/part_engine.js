@@ -108,12 +108,12 @@ float fun(vec2 p){if(uVx.z<=0.)return 0.;vec2 d=p-uVx.xy;return -uVx.z/(1.+dot(d
 void main(){vec2 p=uCam.xz+aG.x*vec2(cos(aG.y),sin(aG.y));float fa=1.-smoothstep(60.,240.,aG.x);vec3 o=vec3(0.);
  for(int i=0;i<${NWV};i++){vec4 w=uW[i];if(w.z>1.8)continue;float th=w.z*dot(w.xy,p)-uWo[i]*uT;o.x+=.6*w.w*w.x*cos(th);o.z+=.6*w.w*w.y*cos(th);o.y+=w.w*sin(th);}
  vec3 P=vec3(p.x,fun(p),p.y)+o*fa*uAmp;vW=vec3(p.x,P.y,p.y);gl_Position=uVP*vec4(P,1.);}`));
- gl.attachShader(pp,sh(gl.FRAGMENT_SHADER,HEAD+`varying vec3 vW;uniform vec3 uEye,uHz,uAmb,uMoon,uSkyM,uSkyT,uDeep,uGlint,uFogC;uniform vec2 uGd;uniform vec3 uLP[6];uniform vec3 uLC[6];uniform float uFog,uCap,uRip,uRain;uniform vec3 uGlow;uniform vec4 uSh[6];uniform vec4 uSd[6];uniform vec4 uRg[8];uniform sampler2D uSM;uniform mat4 uLVP;uniform float uShOn;
+ gl.attachShader(pp,sh(gl.FRAGMENT_SHADER,HEAD+`varying vec3 vW;uniform vec3 uEye,uHz,uAmb,uMoon,uSkyM,uSkyT,uDeep,uGlint,uFogC;uniform vec2 uGd;uniform vec3 uLP[6];uniform vec3 uLC[6];uniform float uFog,uCap,uRip,uRain;uniform vec3 uGlow;uniform vec4 uSh[6];uniform vec4 uSd[6];uniform vec4 uRg[8];uniform sampler2D uSM;uniform mat4 uLVP;uniform float uShOn;uniform vec3 uEdg;
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 vec3 arm(float a,float lr,float N,float W,float k){float ph=N*(a-W*uT)-k*lr;return vec3(.5+.5*sin(ph),.5*N*cos(ph),-.5*k*cos(ph));}
 vec2 rg(vec2 p){float a=vn(p);return vec2(vn(p+vec2(.07,0.))-a,vn(p+vec2(0.,.07))-a)/.07;}
-void main(){vec2 p=vW.xz;float d=length(vW-uEye);vec2 g=vec2(0.);float hh=0.;
+void main(){if(uEdg.z>0.&&dot(vW.xz,uEdg.xy)>uEdg.z)discard;vec2 p=vW.xz;float d=length(vW-uEye);vec2 g=vec2(0.);float hh=0.;
  for(int i=0;i<${NWV};i++){vec4 w=uW[i];float th=w.z*dot(w.xy,p)-uWo[i]*uT;g+=w.w*w.z*w.xy*cos(th);hh+=w.w*sin(th);}
  g*=uAmp;hh*=uAmp;
  float near=1.-smoothstep(25.,180.,d),mid=1.-smoothstep(120.,700.,d);g*=.25+.75*mid;
@@ -169,7 +169,7 @@ void main(){vec2 p=vW.xz;float d=length(vW-uEye);vec2 g=vec2(0.);float hh=0.;
  if(uGlow.x+uGlow.y+uGlow.z>0.){float sp=pow(vn(p*2.7+vec2(uT*.13,-uT*.09)),14.)*near;col=mix(col,col*.35,clamp(fo,0.,.85));col+=uGlow*(clamp(fo,0.,1.)*1.15+cap*.14+sp*.9+(sw*.9+lip*.55)*.8);}
  col=mix(col,uFogC,1.-exp(-d*uFog));gl_FragColor=vec4(col,1.);}`));
  gl.bindAttribLocation(pp,0,"aG");gl.linkProgram(pp);if(!gl.getProgramParameter(pp,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pp));
- const U={};for(const n of["uVP","uCam","uW","uWo","uT","uAmp","uVx","uEye","uHz","uAmb","uMoon","uSkyM","uSkyT","uDeep","uGlint","uFogC","uGd","uLP","uLC","uFog","uCap","uRip","uRain","uGlow","uSh","uSd","uRg","uSM","uLVP","uShOn"])U[n]=gl.getUniformLocation(pp,n);{const pv=gl.getParameter(gl.CURRENT_PROGRAM);gl.useProgram(pp);gl.uniform1i(U.uSM,1);gl.useProgram(pv)}
+ const U={};for(const n of["uVP","uCam","uW","uWo","uT","uAmp","uVx","uEye","uHz","uAmb","uMoon","uSkyM","uSkyT","uDeep","uGlint","uFogC","uGd","uEdg","uLP","uLC","uFog","uCap","uRip","uRain","uGlow","uSh","uSd","uRg","uSM","uLVP","uShOn"])U[n]=gl.getUniformLocation(pp,n);{const pv=gl.getParameter(gl.CURRENT_PROGRAM);gl.useProgram(pp);gl.uniform1i(U.uSM,1);gl.useProgram(pv)}
  // polar grid: fine rings near the camera, coarse to the horizon
  const NS=200,RINGS=[];for(let r=.4;r<4200;r*=1.034)RINGS.push(r);const G=[],IX=[];for(const r of RINGS)for(let j=0;j<=NS;j++)G.push(r,j/NS*Math.PI*2);
  for(let i=0;i<RINGS.length-1;i++)for(let j=0;j<NS;j++){const a=i*(NS+1)+j,b=a+NS+1;IX.push(a,b,a+1,a+1,b,b+1)}
@@ -180,7 +180,7 @@ void main(){vec2 p=vW.xz;float d=length(vW-uEye);vec2 g=vec2(0.);float hh=0.;
   gl.uniformMatrix4fv(U.uVP,false,new Float32Array(o.vp));gl.uniform3fv(U.uCam,o.eye);gl.uniform3fv(U.uEye,o.eye);gl.uniform4fv(U.uW,W4);gl.uniform1fv(U.uWo,WO);gl.uniform1f(U.uT,o.t);
   gl.uniform1f(U.uAmp,SEA.amp);gl.uniform4fv(U.uVx,SEA.vx);
   gl.uniform3fv(U.uHz,o.hz);gl.uniform3fv(U.uAmb,o.amb);gl.uniform3fv(U.uMoon,V.nz(o.moon));gl.uniform1f(U.uFog,o.fog);gl.uniform3fv(U.uFogC,o.fogc);
-  gl.uniform3fv(U.uSkyM,w.skyM);gl.uniform3fv(U.uSkyT,w.skyT);gl.uniform3fv(U.uDeep,w.deep);gl.uniform3fv(U.uGlint,w.glint);gl.uniform2fv(U.uGd,w.gd);gl.uniform1f(U.uCap,w.cap);gl.uniform1f(U.uRip,w.rip);gl.uniform3fv(U.uGlow,w.glow||Z3);
+  gl.uniform3fv(U.uSkyM,w.skyM);gl.uniform3fv(U.uSkyT,w.skyT);gl.uniform3fv(U.uDeep,w.deep);gl.uniform3fv(U.uGlint,w.glint);gl.uniform2fv(U.uGd,w.gd);gl.uniform3fv(U.uEdg,w.edg||Z3);gl.uniform1f(U.uCap,w.cap);gl.uniform1f(U.uRip,w.rip);gl.uniform3fv(U.uGlow,w.glow||Z3);
   const lp=new Float32Array(18),lc=new Float32Array(18);o.lights.slice(0,6).forEach(([p,c],i)=>{lp.set(p,i*3);lc.set(c,i*3)});gl.uniform3fv(U.uLP,lp);gl.uniform3fv(U.uLC,lc);
   gl.uniform1f(U.uRain,o.rain||0);const so=!!(o.lvp&&RD.shadowTex);gl.uniform1f(U.uShOn,so?1:0);if(so){gl.uniformMatrix4fv(U.uLVP,false,new Float32Array(o.lvp));gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,RD.shadowTex);gl.activeTexture(gl.TEXTURE0)}gl.uniform4fv(U.uSh,o.sh||Z24);gl.uniform4fv(U.uSd,o.sd||Z24);gl.uniform4fv(U.uRg,o.rg||Z32);
   for(let i=1;i<4;i++)gl.disableVertexAttribArray(i);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);

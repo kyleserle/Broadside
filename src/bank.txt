@@ -1902,7 +1902,6 @@ Words|Books|What is the study of where words come from called?|Etymology|2
 Words|Books|Who published a famous English dictionary in 1755?|Samuel Johnson;Dr Johnson;Johnson|2
 Words|Books|What is an author's made-up name, or nom de plume, also called?|Pen name;Pseudonym|2
 Words|Books|What is a person who writes dictionaries called?|Lexicographer|3
-Words|Grammar|What is an abbreviation said letter by letter, like BBC, called?|Initialism|3
 Words|Languages|What is the French word for thank you?|Merci|1
 Words|Languages|What is the German word for please?|Bitte|2
 Words|Languages|What does deja vu literally mean?|Already seen|2
@@ -2014,7 +2013,6 @@ Pop culture|Video games|Which battle royale game features dances called emotes a
 Pop culture|Video games|Which round yellow character eats dots and flees ghosts in a 1980 arcade game?|Pac-Man;Pacman|1
 Pop culture|Video games|What is the name of the giant ape who throws barrels in a 1981 arcade game?|Donkey Kong|1
 Pop culture|Video games|Which company makes the Xbox?|Microsoft|1
-Pop culture|Video games|In Animal Crossing, which raccoon sells you a house on a loan?|Tom Nook;Nook|2
 Pop culture|Video games|Which game series follows the Master Chief?|Halo|2
 Pop culture|Video games|Which open-world crime series is set in fictional cities like Los Santos and Vice City?|Grand Theft Auto;GTA|1
 Pop culture|Video games|Which life-simulation game has characters who speak Simlish?|The Sims;Sims|1

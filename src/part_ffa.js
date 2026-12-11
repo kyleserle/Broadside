@@ -22,11 +22,15 @@ function ffBotAim(s,r){const L=ffLive(ST).filter(x=>x!==s);if(!L.length)return""
 function ffAimOk(id,tg){if(tg==="BR"){const s=ST.sh.find(x=>x.id===id);return!!(s&&!s.out&&(s.brc||0)<FFBRACES)}const t=ST.sh.find(x=>x.id===tg);return!!(t&&t.id!==id&&!t.out&&!t.bye)}
 function ffDefaultAim(s){const p=H.lastTg[s.id];if(p!=="BR"&&ffAimOk(s.id,p))return p;const L=ffLive(ST).filter(x=>x!==s);return L.length?L[Math.floor(Math.random()*L.length)].id:""}
 function ffResolve(q){const order=ffLive(ST).sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);H.hitBy={};
- const rem={};for(const s of ST.sh){Object.assign(s,{nf:0,wst:0,dl:0,gl:0,br:0,brf:0,bk:0,gb:0,bgl:0});if(s.out||s.bye){s.tg="";Object.assign(s,{txt:"",ok:0,ms:-1,dmg:0,miss:0,mult:1});continue}
+ const rem={};for(const s of ST.sh){Object.assign(s,{nf:0,wst:0,dl:0,gl:0,br:0,brf:0,bk:0,gb:0,bgl:0,ftf:0});if(s.out||s.bye){s.tg="";Object.assign(s,{txt:"",ok:0,ms:-1,dmg:0,miss:0,mult:1});continue}
   const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;s.tg=H.tg[s.id]||ffDefaultAim(s);H.lastTg[s.id]=s.tg;
   if(s.ok){s.st=(s.st||0)+1;s.mult=streakMult(s.st);s.dmg=Math.round(s.conf*s.mult);s.miss=0;s.tms+=s.ms;s.lg.push(s.dmg)}
   else{s.st=0;s.mult=1;s.dmg=0;s.miss=Math.max(1,Math.round(s.conf*.3));s.duds+=s.conf;s.lg.push(-s.conf)}
   if(s.tg==="BR"){s.brc=(s.brc||0)+1;if(s.ok)rem[s.id]=s.br=s.conf;else s.brf=1}}
+ // answer order uses this round's times, which the loop above has only just filled in
+ order.sort((a,b)=>(a.ms<0)-(b.ms<0)||a.ms-b.ms);
+ // first to fire: when every captain afloat answers right, the fastest one aiming at a rival gets two extra balls
+ if(order.length>=2&&order.every(s=>s.ok&&s.ms>=0)){const f=order.find(s=>s.tg!=="BR");if(f){f.ftf=1;f.dmg+=FTF;if(f.lg.length)f.lg[f.lg.length-1]+=FTF}}
  const RIGHT=order.filter(s=>s.ok&&s.ms>=0);
  for(const s of order){if(s.tg==="BR")continue;if(s.out){s.nf=1;continue}const t=ST.sh.find(x=>x.id===s.tg);if(!t||!s.ok)continue;if(t.out||t.bye){s.wst=1;continue}
   // the first balls into a braced ship meet the brace (70% glance off); the rest may miss if the shooter answered late
@@ -150,7 +154,7 @@ function ffRows(st,R_){const me=meShip(),rows=[...st.sh].filter(s=>!s.bye&&(!s.o
   const t=st.sh.find(x=>x.id===s.tg),tn=t?(t.id===ME?"you":shipName(t)):"";
   const gx=s.gb?` · ${s.gb} glanced`:"";
   if(s.tg==="BR"){b.textContent=s.ok?"braced":"failed to brace";if(s.ok){b.style.color="#ffd25e";d.className="ok ffr"}}
-  else b.textContent=s.nf?"sunk before firing":!t?"":s.wst?`→ ${tn} · too late`:s.ok&&!s.dl?`→ ${tn} · ${s.gb?`0 of ${s.dmg} hit${gx}`:`all ${s.gl} missed`}`:s.ok?`→ ${tn} · ${s.gl||s.gb?`${s.dl} of ${s.dmg} hit`:plural(s.dl,"hit")}${gx}${s.mult>1?` ×${s.mult.toFixed(1)}`:""}`:`→ ${tn} · missed`;
+  else b.textContent=s.nf?"sunk before firing":!t?"":s.wst?`→ ${tn} · too late`:s.ok&&!s.dl?`→ ${tn} · ${s.gb?`0 of ${s.dmg} hit${gx}`:`all ${s.gl} missed`}`:s.ok?`→ ${tn} · ${s.gl||s.gb?`${s.dl} of ${s.dmg} hit`:plural(s.dl,"hit")}${gx}${s.mult>1?` ×${s.mult.toFixed(1)}`:""}${s.ftf?" · first to fire":""}`:`→ ${tn} · missed`;
   d.append(a,b);R_.append(d)}}
 // ---- client: the aim picker, shown with the powder
 // the target picker: the name-and-hull list in the top left grows and slides to the middle of the battle; tap a ship to lock it in,
