@@ -292,6 +292,7 @@ function wireGame(){const g=GR;
  g.on("seat",m=>{if(H&&!m.sameTab)hostSeat(m.peer,m.by,!!(m.data&&m.data.bye),m.data||{})});
  g.on("pick",m=>{if(H&&!m.sameTab&&m.data)hostPick(m.peer,m.data.rd,m.data.c,m.data.tg)});
  g.on("ans",m=>{if(H&&!m.sameTab&&m.data)hostAns(m.peer,m.data.rd,m.data.txt,m.data.el)});
+ g.on("chat",m=>{if(m.sameTab||!m.data)return;chatAdd(m.peer,m.data.t)});
  g.on("emo",m=>{const d=m.data;if(d&&typeof d.k==="number"&&EMO[d.k]){const v=V_(m.peer);v.emo=EMO[d.k];v.emoT=rt}});
  g.onPeers(ch=>{resolveNames(ch.peers.map(p=>p.by));for(const p of ch.left){if(H){const s=ST.sh.find(x=>x.id===p.peer);if(s){if(ST.ph==="lobby")ST.sh.splice(ST.sh.indexOf(s),1);else if(!s.gone){s.gone=1;H.goneAt[s.id]=now()}pushState()}}
   else if(p.peer===HOSTPEER&&!hostLostAt)hostLostAt=now()}
@@ -305,7 +306,7 @@ setInterval(()=>{if(H||!GR)return;const t=now();
  if(ST.ph==="q"&&myAns!=null&&!me.a)GR.emit("ans",{rd:ST.rd,txt:myAns,el:MYEL}).catch(()=>{});
  if(me.gone&&!me.bye)GR.emit("seat",mine()).catch(()=>{})},1000);
 function resetBattle(){FIN=null;CS=null;for(const k in PULL)delete PULL[k];INTRO=null;for(const k in vis)delete vis[k];BALLS.length=0;P.length=0;DEB.length=0;FALLS.length=0;WORDS.length=0;FLASH.length=0;TIMERS.forEach(clearTimeout);TIMERS.length=0;TS=1;orbSp=1;navReset();FADE=null;demoDamage();setShot("demo",true)}
-function leaveGame(){clearInterval(mySeatTimer);aimClose(1);if(GR){const g=GR,bye=H&&!H.solo&&ST?g.emit("state",{...ST,bye:1,sq:++SQ}):!H?g.emit("seat",{bye:1}):Promise.resolve();Promise.resolve(bye).catch(()=>{}).finally(()=>g.leave().catch(()=>{}))}GR=null;hostLostAt=0;if(H&&ROOM)ROOM.presence({host:null}).catch(()=>{});H=null;ST=null;HOSTPEER=null;lastKey="";$('qp').hidden=true;resetBattle()}
+function leaveGame(){chatReset();clearInterval(mySeatTimer);aimClose(1);if(GR){const g=GR,bye=H&&!H.solo&&ST?g.emit("state",{...ST,bye:1,sq:++SQ}):!H?g.emit("seat",{bye:1}):Promise.resolve();Promise.resolve(bye).catch(()=>{}).finally(()=>g.leave().catch(()=>{}))}GR=null;hostLostAt=0;if(H&&ROOM)ROOM.presence({host:null}).catch(()=>{});H=null;ST=null;HOSTPEER=null;lastKey="";$('qp').hidden=true;resetBattle()}
 const TIMERS=[];const later=(f,ms)=>{const id=setTimeout(()=>{TIMERS.splice(TIMERS.indexOf(id),1);f()},ms);TIMERS.push(id)};
 // ---------------- client state handling
 function onState(st,local){if(!st||!Array.isArray(st.sh))return;
@@ -321,7 +322,7 @@ function krRank(st){return[...st.sh].sort((a,b)=>(a.bye||0)-(b.bye||0)||b.pts-a.
 function meShip(){return ST&&ST.sh.find(s=>s.id===ME)}
 function themShip(){const me=meShip();return ST&&(me?rivalOf(me):ST.sh[1])}
 const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
-function panel(id){if(VIEW!=="howto")show(null);$('qp').hidden=!id;for(const k of["pConf","pAns","pRev"])$(k).hidden=k!==id}
+function panel(id){gChatVis();if(VIEW!=="howto")show(null);$('qp').hidden=!id;for(const k of["pConf","pAns","pRev"])$(k).hidden=k!==id}
 function scoreLine(st){const me=meShip(),th=themShip();$('qRd').textContent=st.tb?`Tie-breaker${st.tb>1?" "+st.tb:""} · first right answer wins`:"";
  if(st.kr){const k=st.km?Math.ceil(100*st.kh/st.km):100,rk=krRank(st);$('qScore').textContent=(me?`You ${me.pts} · ${ordN(rk.indexOf(me)+1)} of ${st.sh.length}`:`${shipName(rk[0])} leads ${rk[0].pts}`)+` · Kraken ${k}%`;return}
  if(st.ff){$('qScore').textContent=(me?(me.out?"Sunk · watching":`Your hull ${hullOf(me)}`):"Watching");return}
@@ -474,6 +475,20 @@ function gameOver(st){if(st.kr)return gameOverKr(st);if(st.ff)return gameOverFF(
   show("over")}
 // three or more ships: every captain has a seat colour, the same on every screen
 function colOf(s){if(s&&ST&&ST.sh.length>=3){const i=ST.sh.findIndex(x=>x.id===s.id);if(i>=0)return PCOL[i%PCOL.length]}return LABC[s?bandOf(s.id):0]}
+// ---------------- lobby chat: short plain-text messages between the crews waiting in a lobby (not kept anywhere)
+let CHAT=[],chatLast=0;
+function chatReset(){CHAT=[];chatDraw()}
+function chatAdd(peer,t){t=String(t||"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,120);if(!t)return;
+ const s=ST&&ST.sh.find(x=>x.id===peer);CHAT.push({nm:s?shipName(s):"A captain",col:s?colOf(s):"#aaa",t,me:peer===ME});if(CHAT.length>40)CHAT.shift();chatDraw();if(peer!==ME)tone(990,.03,"square",.015)}
+function chatDraw(){const el=$('chLog');if(!el)return;el.innerHTML="";if(!CHAT.length){const d=document.createElement("div");d.className="chnone";d.textContent="No messages yet. Say ahoy to the crew.";el.append(d);$('gcLog').innerHTML="";return}
+ for(const c of CHAT){const d=document.createElement("div"),b=document.createElement("b");b.style.color=c.col;b.textContent=c.nm+(c.me?" (you)":"");d.append(b,c.t);el.append(d)}el.scrollTop=el.scrollHeight;gChatDraw()}
+function chatSend(i){const t=i.value.trim();if(!t||!GR)return;if(rt-chatLast<.6)return;chatLast=rt;
+ GR.emit("chat",{t:t.slice(0,120)}).then(()=>{},er=>{if(er&&er.code==="not_permitted"){canSend=false;netNote()}});chatAdd(ME,t);i.value=""}
+$('chForm').onsubmit=e=>{e.preventDefault();chatSend($('chIn'))};$('gcForm').onsubmit=e=>{e.preventDefault();chatSend($('gcIn'))};
+// in a match: the last three lines, small and dim under the question panel; brightens for a moment when a message lands
+let gcT=0;function gChatDraw(){const el=$('gcLog');el.innerHTML="";for(const c of CHAT.slice(-3)){const d=document.createElement("div"),b=document.createElement("b");b.style.color=c.col;b.textContent=c.nm;d.append(b,c.t);el.append(d)}
+ const g=$('gChat');g.classList.add("new");clearTimeout(gcT);gcT=setTimeout(()=>g.classList.remove("new"),2500)}
+function gChatVis(){const on=!!(GR&&!(H&&H.solo));if($('gChat').hidden===on)$('gChat').hidden=!on}
 function renderCrew(){const st=ST;if(!st)return;$('cTitle').textContent=`Duel ${String(st.code||"").toUpperCase()}`;
  const ff=st.md==="ff",big=st.sh.length>=3;$('cSub').textContent=`${st.label||"Mixed"} · ${st.sh.length}/${MAXS} ships${big?ff?" · free-for-all":" · the fleet fights the kraken":""}`;
  $('cMode').hidden=!big;$('cModeK').classList.toggle("on",!ff);$('cModeF').classList.toggle("on",ff);$('cModeK').disabled=$('cModeF').disabled=!H;

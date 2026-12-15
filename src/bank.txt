@@ -8,7 +8,6 @@ General|Brands|What was Nike's original company name?|Blue Ribbon Sports|3
 General|Brands|What was Google's original name in 1996?|BackRub;Back Rub|3
 General|Toys|Which Danish company makes plastic building bricks?|LEGO|1
 General|Inventions|What did Percy Spencer invent after a chocolate bar melted in his pocket near a radar set?|Microwave oven;Microwave|2
-General|Inventions|Which Scottish engineer gave the first public demonstration of television, in 1926?|John Logie Baird;Logie Baird;Baird|3
 General|Games|What is the most expensive property on a standard Monopoly board?|Mayfair;Boardwalk|2
 General|Games|How many squares are on a chessboard?|64;sixty-four|1
 General|Games|What do the opposite faces of a standard die always add up to?|7;seven|2
@@ -90,7 +89,6 @@ Science|Biology|Which part of a cell is often called its powerhouse?|Mitochondri
 Science|Biology|What does DNA stand for?|Deoxyribonucleic acid;Deoxyribonucleic|2
 Science|Computing|Who invented the World Wide Web in 1989?|Tim Berners-Lee;Berners-Lee;Berners Lee|2
 Science|Navigation|Which instrument measures a star's angle above the horizon?|Sextant;Octant|2
-Science|Navigation|What did John Harrison invent to solve the longitude problem?|Marine chronometer;Chronometer;Sea clock|3
 History|Rome|Who was the first Roman emperor?|Augustus;Octavian;Caesar Augustus|2
 History|Ancient world|Which Carthaginian general crossed the Alps with elephants?|Hannibal;Hannibal Barca|2
 History|Ancient world|Which city-state's King Leonidas fought at Thermopylae?|Sparta|2
@@ -99,9 +97,7 @@ History|Egypt|Which stone was the key to reading Egyptian hieroglyphs?|Rosetta S
 History|Middle Ages|At which 1066 battle did William the Conqueror win the English crown?|Hastings;Battle of Hastings|1
 History|Middle Ages|Which English king agreed to the Magna Carta in 1215?|John;King John|2
 History|Middle Ages|What name is given to the plague that killed about a third of Europe in the 1340s?|Black Death;Bubonic plague|1
-History|Exploration|Which Portuguese explorer reached India by sea in 1498?|Vasco da Gama;da Gama|2
 History|Exploration|Who led the first expedition to reach the South Pole, in 1911?|Roald Amundsen;Amundsen|2
-History|Exploration|What was Captain Cook's ship on his first voyage?|Endeavour;HMS Endeavour;Endeavor|3
 History|Revolutions|Which Paris fortress-prison was stormed on 14 July 1789?|Bastille;The Bastille|1
 History|Revolutions|Who led the Bolsheviks in the 1917 Russian Revolution?|Vladimir Lenin;Lenin|1
 History|Cold War|In what year did the Berlin Wall fall?|1989|1
@@ -118,9 +114,6 @@ History|Empires|Which Inca citadel sits high above the Urubamba valley in Peru?|
 History|America|In what year was the US Declaration of Independence adopted?|1776|1
 History|Naval|At which 1805 battle was Admiral Nelson killed?|Trafalgar;Battle of Trafalgar|1
 History|Naval|Which Spanish fleet sailed against England in 1588?|Armada;Spanish Armada|1
-History|Naval|What was Nelson's flagship at Trafalgar?|HMS Victory;Victory|2
-History|Naval|What is the nickname of the frigate USS Constitution?|Old Ironsides|3
-History|Naval|Which 1571 battle was the last great clash of oared galleys?|Lepanto;Battle of Lepanto|3
 History|Shipwrecks|In what year did the Titanic sink?|1912|1
 Movies & TV|Classics|Which 1942 film features the line Here's looking at you, kid?|Casablanca|2
 Movies & TV|Classics|Which Hitchcock film features the Bates Motel?|Psycho|2
@@ -330,16 +323,12 @@ Words|Letters|Which is the only letter that appears in no US state name?|!Q|3
 Words|Nautical|What is the right side of a ship called, facing forward?|Starboard|1
 Words|Nautical|What unit of speed is one nautical mile per hour?|Knot|1
 Words|Nautical|What is the pirate flag with a skull and crossbones called?|Jolly Roger|1
-Words|Nautical|What is the spar that sticks forward from a ship's bow?|Bowsprit|2
-Words|Nautical|What is the timber spine along the bottom of a hull called?|Keel|2
-Words|Nautical|Which word for the back of a ship also means strict?|Stern|2
 General|Brands|Which car maker's logo shows four interlocking rings?|Audi|1
 General|Brands|Which fast-food chain was founded by Colonel Harland Sanders?|KFC;Kentucky Fried Chicken|1
 General|Brands|What did the 3M company's name originally stand for?|Minnesota Mining and Manufacturing|3
 General|Inventions|Who is credited with inventing the telephone in 1876?|Alexander Graham Bell;Graham Bell;Bell|1
 General|Inventions|Which Swedish chemist invented dynamite and founded a set of prizes?|Alfred Nobel;Nobel|1
 General|Inventions|What did Laszlo Biro invent?|Ballpoint pen;Ballpoint;Biro;Ballpoint pen|2
-General|Inventions|Which fastener's name comes from the French words for velvet and hook?|Velcro|3
 General|Landmarks|In which Italian city is the famous leaning tower?|Pisa|1
 General|Landmarks|Which ancient wonder was a lighthouse on an island off Egypt?|Lighthouse of Alexandria;Pharos;Pharos of Alexandria;Alexandria|2
 General|Landmarks|Which monument in India did Shah Jahan build for his wife?|Taj Mahal|1
@@ -353,9 +342,7 @@ General|Money|Whose portrait is on the US one-dollar bill?|George Washington;Was
 General|Money|What is the currency of Japan?|Yen|1
 General|Money|What is the currency of Poland?|Zloty|3
 General|Royalty|Which royal house has ruled the UK since 1917?|Windsor;House of Windsor|2
-General|Sea lore|Sailors crossing which line traditionally face an initiation by King Neptune?|Equator;The line|2
 General|Sea lore|What is the giant sea monster of Norse legend said to drag ships under?|Kraken|1
-General|Sea lore|What is a ship's kitchen called?|Galley|1
 General|Games|How many pieces does each player start with in chess?|16;sixteen|2
 General|Games|In Scrabble, how many points is the letter Z worth?|10;ten|2
 General|Games|Which board game features Colonel Mustard and Professor Plum?|Cluedo;Clue|1
@@ -445,9 +432,7 @@ History|Leaders|Which South African leader spent 27 years in prison before becom
 History|Leaders|Which first emperor of a unified China was buried with the Terracotta Army?|Qin Shi Huang;Qin Shi Huangdi;Shi Huangdi|3
 History|Empires|Which empire was ruled from the city of Cusco?|Inca;Incas;Inca Empire|2
 History|Empires|Which empire was ruled by sultans from Istanbul until 1922?|Ottoman;Ottoman Empire;Ottomans|2
-History|Naval|Which Tudor warship sank in 1545 and was raised from the Solent in 1982?|Mary Rose|3
 History|Naval|Which ship's crew mutinied against Captain Bligh in 1789?|Bounty;HMS Bounty|2
-History|Shipwrecks|Which Swedish warship sank on its maiden voyage in 1628 and is now a museum?|Vasa;Wasa|3
 Movies & TV|Animation|In The Lion King, what is the name of Simba's father?|Mufasa|1
 Movies & TV|Animation|What kind of creature is Shrek?|Ogre|1
 Movies & TV|Animation|Which Pixar film follows a robot cleaning up an abandoned Earth?|WALL-E;Wall-E;Walle|1
@@ -609,8 +594,6 @@ Art & books|Novels|Which novel follows the Joad family on the road to California
 Art & books|Sea tales|Which Jules Verne captain commands the submarine Nautilus?|Captain Nemo;Nemo|2
 Art & books|Sea tales|Who wrote The Old Man and the Sea?|Ernest Hemingway;Hemingway|2
 Art & books|Sea tales|Who wrote Robinson Crusoe?|Daniel Defoe;Defoe|2
-Art & books|Sea tales|Which Patrick O'Brian hero commands HMS Surprise?|Jack Aubrey;Aubrey|3
-Art & books|Sea tales|Which C.S. Forester hero rises from midshipman to admiral in Nelson's navy?|Horatio Hornblower;Hornblower|3
 Art & books|Children's books|Which bear lives in the Hundred Acre Wood?|Winnie-the-Pooh;Winnie the Pooh;Pooh|1
 Art & books|Fantasy|What is the name of Harry Potter's owl?|Hedwig|1
 Art & books|Fantasy|Who wrote A Game of Thrones?|George R.R. Martin;George RR Martin;Martin|2
@@ -644,10 +627,6 @@ Words|Origins|The word shampoo comes from which language?|Hindi;Hindustani|3
 Words|Origins|Which word for a boss comes from the Japanese for squad leader?|Honcho;Head honcho|3
 Words|Nautical|What is the left side of a ship called, facing forward?|Port|1
 Words|Nautical|What is the lookout platform near the top of a mast called?|Crow's nest;Crows nest|1
-Words|Nautical|What is a ship's steering gear, wheel or tiller, called?|Helm|2
-Words|Nautical|What is a toilet on a ship called?|Head;Heads|2
-Words|Nautical|Which phrase for being stranded first described a ship beached above the waterline?|High and dry|2
-Words|Nautical|What is the mess room for a warship's officers called?|Wardroom|3
 Geography|Capitals|What is the capital of Spain?|Madrid|1
 Geography|Capitals|What is the capital of Portugal?|Lisbon;Lisboa|1
 Geography|Capitals|What is the capital of Ireland?|Dublin|1
@@ -991,17 +970,8 @@ History|Stuarts|Which city's great fire of 1666 began in a bakery on Pudding Lan
 History|Stuarts|Which English king was beheaded in 1649?|Charles I;Charles the First|2
 History|Stuarts|Who ruled England as Lord Protector in the 1650s?|Oliver Cromwell;Cromwell|1
 History|Reformation|Which German monk published his 95 Theses in 1517?|!Martin Luther;Luther|1
-History|Exploration|What was Columbus's flagship on his 1492 voyage?|Santa Maria|2
-History|Exploration|Which British explorer was killed in Hawaii in 1779?|James Cook;Captain Cook;Cook|2
-History|Exploration|Who led the British expedition that died returning from the South Pole in 1912?|Robert Falcon Scott;Captain Scott;Scott|2
 History|Exploration|Whose ship Endurance was crushed by Antarctic ice in 1915?|Ernest Shackleton;Shackleton|2
-History|Exploration|Which pair led the US expedition to the Pacific coast from 1804 to 1806?|Lewis and Clark;Clark and Lewis|2
 History|Exploration|Which Spanish conquistador defeated the Aztec Empire?|Hernan Cortes;Hernando Cortes;Cortes;Cortez|2
-History|Exploration|Which Spanish conquistador conquered the Inca Empire?|Francisco Pizarro;Pizarro|2
-History|Exploration|Which Italian navigator's first name was given to America?|Amerigo Vespucci;Vespucci;Amerigo|2
-History|Exploration|Which ship carried Charles Darwin around the world?|Beagle;HMS Beagle|1
-History|Exploration|Which Spanish explorer was the first European to see the Pacific from the Americas, in 1513?|Balboa;Vasco Nunez de Balboa|3
-History|Exploration|Which Chinese admiral led huge treasure fleets in the early 1400s?|Zheng He;Cheng Ho|3
 History|Firsts|Which brothers made the first powered aeroplane flight, in 1903?|Wright brothers;Wright;Wrights;Orville and Wilbur Wright|1
 History|Firsts|Who made the first solo nonstop flight across the Atlantic, in 1927?|Charles Lindbergh;Lindbergh|2
 History|Firsts|Who was the first woman to fly solo across the Atlantic?|Amelia Earhart;Earhart|2
@@ -1047,7 +1017,6 @@ History|World War II|Which 1940 air campaign saw the RAF fight off the Luftwaffe
 History|World War II|Which young diarist hid from the Nazis in Amsterdam?|Anne Frank;Frank|1
 History|World War II|In what year was D-Day?|1944|1
 History|World War II|Which 1942 sea battle turned the Pacific war against Japan?|Midway;Battle of Midway|2
-History|World War II|Which German battleship sank HMS Hood in 1941 and was sunk days later?|Bismarck|2
 History|World War II|At which English country house did Allied codebreakers crack Enigma?|Bletchley Park;Bletchley|2
 History|World War II|What was the name of the plane that dropped the bomb on Hiroshima?|Enola Gay|3
 History|Cold War|What name did Churchill give to the line dividing Europe after World War II?|Iron Curtain|2
@@ -1055,11 +1024,6 @@ History|Cold War|Which military alliance was founded in 1949?|NATO;North Atlanti
 History|Cold War|Which war ended with the fall of Saigon in 1975?|Vietnam War;Vietnam|1
 History|Cold War|Which country gained independence from Britain in 1947, with Nehru as its first prime minister?|India|1
 History|Naval|Which admiral signalled England expects that every man will do his duty?|Horatio Nelson;Nelson;Lord Nelson|1
-History|Naval|Which ship was found adrift in the Atlantic in 1872 with nobody aboard?|Mary Celeste;Marie Celeste|2
-History|Naval|Which Confederate ironclad fought the USS Monitor in 1862?|CSS Virginia;Virginia;Merrimack;Merrimac|3
-History|Naval|Which ship rescued the Titanic's survivors?|Carpathia;RMS Carpathia|3
-History|Naval|Which US battleship blew up in Havana harbour in 1898, leading to war with Spain?|Maine;USS Maine|3
-History|Shipwrecks|Which liner was sunk by a German U-boat in 1915?|Lusitania;RMS Lusitania|2
 Movies & TV|Classics|Which 1972 film follows Don Vito Corleone and his family?|The Godfather;Godfather|1
 Movies & TV|Classics|Which 1939 epic stars Vivien Leigh as Scarlett O'Hara?|Gone with the Wind|1
 Movies & TV|Classics|Which 1952 musical has Gene Kelly dancing through a downpour?|Singin' in the Rain;Singing in the Rain|1
@@ -1465,11 +1429,7 @@ Food & drink|Cocktails|Which whiskey cocktail is made with sugar, bitters and or
 Food & drink|Cocktails|Which Venetian cocktail mixes prosecco with white peach puree?|Bellini|2
 Food & drink|Cocktails|Which bourbon and mint drink is served at the Kentucky Derby?|Mint julep;Julep|2
 Food & drink|Cocktails|Which tiki cocktail's name comes from the Tahitian word for good?|Mai Tai|3
-Food & drink|At sea|Which salted, dried fish fed sailors on long voyages?|Cod;Salt cod;Bacalao;Stockfish|2
-Food & drink|At sea|Which pickled cabbage did Captain Cook carry to fight scurvy?|Sauerkraut|2
 Food & drink|At sea|Which British steamed suet pudding with currants has a famously cheeky name?|Spotted dick|2
-Food & drink|At sea|What did sailors nickname the tough salted beef in their rations?|Salt horse|3
-Food & drink|At sea|Which sailors' stew gave the people of Liverpool their nickname?|Lobscouse;Scouse|3
 Food & drink|Pasta|Which layered pasta dish is baked with meat sauce and bechamel?|Lasagne;Lasagna|1
 Food & drink|Pasta|Which creamy Italian rice dish is cooked by slowly stirring in stock?|Risotto|1
 Food & drink|Pasta|What are small Italian potato dumplings called?|Gnocchi|1
@@ -1879,18 +1839,8 @@ Words|Origins|The word muscle comes from the Latin for which little animal?|Mous
 Words|Origins|The word disaster literally means a bad what?|Star|3
 Words|Nautical|What is the front of a ship called?|Bow|1
 Words|Nautical|What do sailors call someone clumsy and new to the sea?|Landlubber;Lubber|1
-Words|Nautical|What does a sailor mean by aye aye?|Yes;Understood;Will do|1
-Words|Nautical|What word means toward the back of a ship?|Aft;Astern|2
 Words|Nautical|What is a ship's prison called?|Brig|2
-Words|Nautical|What was the punishment of dragging a sailor under a ship's hull called?|Keelhauling;Keelhaul|2
 Words|Nautical|What do sailors call the bottom of the sea, where drowned men go?|Davy Jones's locker;Davy Jones locker|2
-Words|Nautical|What does avast mean?|Stop;Halt;Stop that|2
-Words|Nautical|What is a sailor's bed or bunk on board called?|Berth;Bunk|2
-Words|Nautical|Which officer is in charge of a ship's rigging, anchors and deck crew?|Boatswain;Bosun|3
-Words|Nautical|What is the rope used to hoist a sail called?|Halyard;Halliard|3
-Words|Nautical|What is the load line painted on a ship's hull called?|Plimsoll line;Plimsoll|3
-Words|Nautical|How many bells are rung at the end of a four-hour watch?|8|3
-Words|Nautical|When a ship leans to one side because of uneven cargo, what is it said to have?|List;A list|3
 Words|Letters|How many letters are in the English alphabet?|26|1
 Words|Letters|How many vowels are there in the English alphabet, not counting Y?|5|1
 Words|Letters|Which is the most commonly used letter in English?|!E|2
@@ -1907,11 +1857,8 @@ Words|Languages|What is the German word for please?|Bitte|2
 Words|Languages|What does deja vu literally mean?|Already seen|2
 Words|Languages|What does faux pas literally mean?|False step|3
 Words|Origins|What is a fortnight?|Two weeks;14 days;Fourteen days;14|1
-Words|Nautical|What is the tall upright pole that carries a ship's sails?|Mast|1
 Words|Nautical|What is a rebellion by a ship's crew against its officers called?|Mutiny|1
 Words|Nautical|What is the board or bridge for walking between a ship and the shore?|Gangplank;Gangway|1
-Words|Nautical|What is the side of a ship sheltered from the wind called?|Leeward;Lee;Lee side|2
-Words|Nautical|What is the horizontal spar that a square sail hangs from?|Yard;Yardarm|3
 General|Flags|Which country's flag has a red maple leaf?|Canada|1
 General|Flags|Which country's flag is a red circle on a white background?|Japan|1
 General|Flags|Which UK nation's flag shows a red dragon?|Wales|1
@@ -1940,15 +1887,7 @@ General|Brands|Which coffee chain is named after a character in Moby-Dick?|Starb
 General|Brands|Which toy company makes Barbie?|Mattel|2
 General|Brands|What does the H in H&M stand for?|Hennes|3
 General|Inventions|Who developed a long-lasting light bulb in 1879?|Thomas Edison;Edison|1
-General|Inventions|Which Scottish engineer's improved steam engine powered the Industrial Revolution?|James Watt;Watt|2
 General|Inventions|What did James Dyson famously make without a bag?|Vacuum cleaner;Vacuum;Hoover|2
-General|Inventions|Which Italian is credited with inventing radio?|Guglielmo Marconi;Marconi|2
-General|Inventions|What did Benjamin Franklin invent to protect buildings in storms?|Lightning rod;Lightning conductor|2
-General|Inventions|Which German built the first practical petrol-powered car, in 1886?|Karl Benz;Benz;Carl Benz|2
-General|Inventions|Which drink did pharmacist John Pemberton invent in 1886?|Coca-Cola;Coke|2
-General|Inventions|In which country was the Rubik's Cube invented?|Hungary|2
-General|Inventions|Bluetooth is named after a king of which country?|Denmark|2
-General|Inventions|Which material did Wallace Carothers invent at DuPont in 1935?|Nylon|3
 General|Games|How many cards are in a standard deck, without jokers?|52|1
 General|Games|Which video game plumber wears a red cap?|Mario;Super Mario|1
 General|Games|Which video game features blocks, Steve and exploding creepers?|Minecraft|1
@@ -1999,8 +1938,6 @@ General|Gems|Which gem is formed inside an oyster?|Pearl|1
 General|Gems|Which green gemstone is a kind of beryl?|Emerald|2
 General|Gems|What is the birthstone for April?|Diamond|3
 General|Sea lore|Which distress signal in Morse code is three dots, three dashes, three dots?|SOS|1
-General|Sea lore|What colour is the navigation light on a ship's port side?|Red|2
-General|Sea lore|Which knot makes a fixed loop at the end of a rope?|Bowline|3
 General|Landmarks|What is the rail tunnel under the English Channel called?|Channel Tunnel;Chunnel;Eurotunnel|1
 General|Words|What is the opposite of zenith?|Nadir|3
 Pop culture|Video games|What is the name of Nintendo's plumber hero in the red cap?|Mario;Super Mario|1
