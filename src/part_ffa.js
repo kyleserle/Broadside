@@ -242,7 +242,7 @@ function gameOverFF(st){const me=st.sh.find(s=>s.id===ME),w=st.sh.find(s=>s.id==
   b.textContent=`${s.bye?"left":s.out?`sunk round ${s.srd}`:`hull ${hullOf(s)}`} · dealt ${s.pts}${s.kills?` · sank ${s.kills}`:""}`;d.append(a,b);L.append(d)});
  if(me){const tok=me.lg.map(v=>v>0?`+${v}`:v<0?`−${-v}`:"·"),lines=[tok.slice(0,5).join(" "),tok.slice(5).join(" ")].filter(Boolean);
   const res=w===me?(last?`Last ship afloat of ${n}`:`Strongest hull of ${n}`):me.out?`Sunk in round ${me.srd} · ${ordN(pos)} of ${n}`:`${ordN(pos)} of ${n} · hull ${hullOf(me)}`;
-  $('share').textContent=`Broadside · ${st.bz?"Blitz":"Free-for-all"} · ${DAYLBL}\n${(st.bz?[tok.slice(0,6).join(" "),tok.slice(6,12).join(" "),tok.slice(12).join(" ")].filter(Boolean):lines).join("\n")}\n${res}${me.kills?` · sank ${me.kills}`:""}`}
+  $('share').textContent=`Broadside · ${st.bz?"Blitz":"Free-for-all"} · ${DAYLBL}\n${(st.bz?[tok.slice(0,8).join(" "),tok.slice(8,16).join(" "),tok.slice(16,24).join(" ")+(tok.length>24?` +${tok.length-24} more`:"")].filter(Boolean):lines).join("\n")}\n${res}${me.kills?` · sank ${me.kills}`:""}`}
  $('share').hidden=!me;$('oAgain').hidden=!H;$('oAgain').textContent=H&&H.solo?"Play again":"Rematch";show("over")}
 // ---- the closing set piece: the winner finishes every ship still afloat, a different scene for each number left (1–5).
 // After a dip to black the survivors are staged around the arena centre; CS.pos overrides their layout, CS.ev fires on scene time.
@@ -325,7 +325,8 @@ function whirlCam(id,t){const C=[SEA.vx[0],0,SEA.vx[1]],q=LAY[id];if(!q)return n
 // fires at its target, tightly staggered (slowest first, so the fastest lands the last shot): the fastest right answer hits for 10, the next 7, the rest 5.
 // A wrong answer misfires (no shot). When every ship is right the heat rises (faster ships, a second off the clock, faster music,
 // tighter volleys). Who broke it pays: when the heat is on, every ship that misses (wrong or no answer) loses 3 hull per heat level.
-const BZN=12,BZDMG=[10,7,5],BZBRK=3;
+// no round limit: questions run until one ship is left afloat. BZN is only a safety stop (hull decides) for a fleet that stops answering
+const BZN=40,BZDMG=[10,7,5],BZBRK=3;
 // hull by lobby size, so big lobbies still sink down to one ship: 55 for 3-4 ships, 50 for 5, 45 for 6
 const BZHP=n=>n>=6?45:n===5?50:55;
 const bzPay=h=>BZBRK*(h||0);

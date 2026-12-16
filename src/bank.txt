@@ -193,8 +193,6 @@ Sports|Olympics|Which city hosted the 2016 Summer Olympics?|Rio de Janeiro;Rio|1
 Sports|Olympics|Who has won the most Olympic gold medals of any athlete?|Michael Phelps;Phelps|1
 Sports|Olympics|In which French town were the first Winter Olympics held, in 1924?|Chamonix|3
 Sports|Athletics|Who set the 100 metres world record of 9.58 seconds in 2009?|Usain Bolt;Bolt|1
-Sports|Cricket|What trophy do England and Australia contest in Test cricket?|The Ashes;Ashes|2
-Sports|Cricket|How many balls are bowled in a standard over?|6;six|2
 Sports|Motorsport|Which driver shares the record of seven F1 world titles with Michael Schumacher?|Lewis Hamilton;Hamilton|2
 Sports|Motorsport|Which French town hosts the famous 24-hour sports car race?|Le Mans|2
 Sports|Rugby|Which country's rugby team performs the haka?|New Zealand|1
@@ -508,7 +506,6 @@ Sports|Olympics|How many events make up a decathlon?|10;ten|2
 Sports|Olympics|Which athlete won four gold medals at the 1936 Berlin Olympics?|Jesse Owens;Owens|2
 Sports|Athletics|How long is a marathon, to the nearest mile?|26;26 miles|2
 Sports|Athletics|Who was the first person to run a mile in under four minutes, in 1954?|Roger Bannister;Bannister|2
-Sports|Cricket|What is it called when a batter is out without scoring?|Duck|2
 Sports|Motorsport|Which Italian team has won the most F1 constructors' titles?|Ferrari;Scuderia Ferrari|1
 Sports|Motorsport|Which famous 500-mile race is held each May in Indiana?|Indianapolis 500;Indy 500;Indy|2
 Sports|Rugby|How many points is a try worth in rugby union?|5;five|2
@@ -1354,13 +1351,6 @@ Sports|Athletics|Which Swedish pole vaulter has broken the world record again an
 Sports|Athletics|In which event did Dick Fosbury change technique forever in 1968?|High jump|2
 Sports|Athletics|How many hurdles are in a men's 110 metres hurdles race?|10|3
 Sports|Athletics|What is the longest track race at the Olympics?|10,000 metres;10000;10000m;10k|3
-Sports|Cricket|What is a score of 100 runs by one batter called?|Century;Ton;Hundred|1
-Sports|Cricket|Which London ground is called the home of cricket?|Lord's;Lords|2
-Sports|Cricket|Which Indian batter, the Little Master, made 100 international centuries?|Sachin Tendulkar;Tendulkar|2
-Sports|Cricket|What sits on top of the stumps?|Bails;Bail|2
-Sports|Cricket|What does LBW stand for?|Leg before wicket|2
-Sports|Cricket|Which Australian finished with a Test batting average of 99.94?|Don Bradman;Bradman|2
-Sports|Cricket|What is the cricket format with 20 overs per side called?|Twenty20;T20|2
 Sports|Motorsport|What flag is waved when a race is won?|Chequered flag;Chequered;Checkered;Checkered flag|1
 Sports|Motorsport|Which Dutch driver won four F1 world titles in a row from 2021?|Max Verstappen;Verstappen|1
 Sports|Motorsport|Which tiny country has held a Grand Prix on its harbour streets since 1929?|Monaco|1
@@ -2414,11 +2404,6 @@ Sports|Ice hockey|What is the area where players sit after a foul called?|Penalt
 Sports|Ice hockey|Which country has won the most Olympic men's ice hockey golds?|Canada|2
 Sports|Ice hockey|Which Canadian city's NHL team is the Maple Leafs?|Toronto|1
 Sports|Ice hockey|What is the miracle of the 1980 Winter Olympics, when US students beat the Soviets, called?|Miracle on Ice;The Miracle on Ice|2
-Sports|Cricket|How many players are on a cricket team?|11;Eleven|1
-Sports|Cricket|What is the person who throws the ball at the stumps called?|Bowler|1
-Sports|Cricket|How many runs are scored when the ball crosses the boundary without bouncing?|6;Six|1
-Sports|Cricket|Which country won the first men's Cricket World Cup, in 1975?|West Indies|2
-Sports|Cricket|What is the Indian franchise T20 league called?|IPL;Indian Premier League|1
 Sports|Rugby|What shape is a rugby ball?|Oval|1
 Sports|Rugby|What is the tightly bound pushing contest between forwards called?|Scrum|1
 Sports|Rugby|What is the New Zealand rugby team called?|All Blacks;The All Blacks|1

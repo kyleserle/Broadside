@@ -330,7 +330,7 @@ const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
 function panel(id){gChatVis();if(VIEW!=="howto")show(null);$('qp').hidden=!id;for(const k of["pConf","pAns","pRev"])$(k).hidden=k!==id}
 function scoreLine(st){const me=meShip(),th=themShip();$('qRd').textContent=st.tb?`Tie-breaker${st.tb>1?" "+st.tb:""} · first right answer wins`:"";
  if(st.kr){const k=st.km?Math.ceil(100*st.kh/st.km):100,rk=krRank(st);$('qScore').textContent=(me?`You ${me.pts} · ${ordN(rk.indexOf(me)+1)} of ${st.sh.length}`:`${shipName(rk[0])} leads ${rk[0].pts}`)+` · Kraken ${k}%`;return}
- if(st.ff){if(st.bz&&!st.tb)$('qRd').textContent=`Blitz · round ${st.rd} of ${st.n}`;$('qScore').textContent=(me?(me.out?"Sunk · watching":`Your hull ${hullOf(me)}`):"Watching");return}
+ if(st.ff){if(st.bz&&!st.tb)$('qRd').textContent=`Blitz · round ${st.rd}`;$('qScore').textContent=(me?(me.out?"Sunk · watching":`Your hull ${hullOf(me)}`):"Watching");return}
  $('qScore').textContent=me&&th?`You ${me.pts} · ${shipName(th)} ${th.pts}`:st.sh.map(s=>`${shipName(s)} ${s.pts}`).join(" · ")}
 // ---- opening: the ships spiral in from far apart and pass on opposite headings, yardarm to yardarm, for the opening broadside
 // a new game: dress the arena and reset the battle (the Maelstrom skips the intro, so round 1 can be the entry point)
@@ -343,7 +343,7 @@ function onIntro(st){if(VIEW!=="howto")show(null);$('qp').hidden=true;AREA_E=nul
  if(st.kr){KR.riseT=time+.9;setShot("k_ring",true);word("THE FLEET",`${st.sh.length} ships, one sea`,"gold",40,2.2);drum();
   later(()=>{roar(1.4);shake=Math.max(shake,3);setShot("k_rise",true,{v:meShip()?ME:st.sh[0].id,sg:1})},1500);
   later(()=>word("THE KRAKEN RISES","right answers are cannon hits · only the top gun survives","red",38,2.6),3000);return}
- if(st.ff&&st.bz){setShot("ff_ring",true);word("BLITZ",`${st.sh.length} ships · easy questions · fastest gun hits hardest`,"gold",44,2.4);drum();
+ if(st.ff&&st.bz){setShot("ff_ring",true);word("BLITZ",`${st.sh.length} ships · no round limit · last ship afloat wins`,"gold",44,2.4);drum();
   later(()=>{setShot("ff_top",false,{dur:2.4});word("AIM FAST","5 seconds to click a ship · fastest right answer hits hardest","red",32,2.6)},3200);
   later(()=>word("KEEP THE HEAT","every ship right: it heats up · whoever misses takes damage","gold",30,4.4),6000);return}
  if(st.ff){setShot("ff_ring",true);word("FREE-FOR-ALL",`${st.sh.length} ships · last ship afloat wins`,"gold",40,2.4);drum();
