@@ -23,7 +23,7 @@ General|Codes|In the NATO phonetic alphabet, what word stands for the letter X?|
 General|Codes|In Morse code, which letter is a single dot?|!E|3
 General|Aviation|What colour is an aircraft's so-called black box?|Orange|2
 General|Cloning|What was the name of the first mammal cloned from an adult cell, a sheep?|Dolly;Dolly the sheep|1
-General|Numbers|What is 90 in Roman numerals?|!XC|1
+General|Numbers|What is 90 in Roman numerals?|!XC|2
 General|Numbers|How many sides does a dodecagon have?|12;twelve|2
 General|Sea lore|What is the name of the ghost ship doomed to sail forever?|Flying Dutchman;The Flying Dutchman|2
 General|Sea lore|How many feet are in a fathom?|6;six|2
@@ -82,7 +82,7 @@ Science|Space|What is the hottest planet in the solar system?|Venus|2
 Science|Space|What is the nearest large spiral galaxy to the Milky Way?|Andromeda|2
 Science|Space|What is the largest volcano in the solar system?|Olympus Mons|3
 Science|Space|Which was the first space shuttle to fly into space, in 1981?|Columbia|3
-Science|Earth|What was the supercontinent that existed about 300 million years ago?|Pangaea;Pangea|1
+Science|Earth|What was the supercontinent that existed about 300 million years ago?|Pangaea;Pangea|2
 Science|Earth|Which layer of the Earth lies between the crust and the core?|Mantle|1
 Science|Earth|Which scale ranks the hardness of minerals from 1 to 10?|Mohs;Mohs scale|2
 Science|Biology|Which part of a cell is often called its powerhouse?|Mitochondria;Mitochondrion|1
@@ -94,7 +94,7 @@ History|Ancient world|Which Carthaginian general crossed the Alps with elephants
 History|Ancient world|Which city-state's King Leonidas fought at Thermopylae?|Sparta|2
 History|Egypt|Whose tomb did Howard Carter open in 1922?|Tutankhamun;Tutankhamen;King Tut|1
 History|Egypt|Which stone was the key to reading Egyptian hieroglyphs?|Rosetta Stone;Rosetta|1
-History|Middle Ages|At which 1066 battle did William the Conqueror win the English crown?|Hastings;Battle of Hastings|1
+History|Middle Ages|At which 1066 battle did William the Conqueror win the English crown?|Hastings;Battle of Hastings|2
 History|Middle Ages|Which English king agreed to the Magna Carta in 1215?|John;King John|2
 History|Middle Ages|What name is given to the plague that killed about a third of Europe in the 1340s?|Black Death;Bubonic plague|1
 History|Exploration|Who led the first expedition to reach the South Pole, in 1911?|Roald Amundsen;Amundsen|2
@@ -112,8 +112,8 @@ History|Empires|What was the capital of the Byzantine Empire?|Constantinople;Byz
 History|Empires|Which people built the city of Tenochtitlan?|Aztecs;Aztec;Mexica|2
 History|Empires|Which Inca citadel sits high above the Urubamba valley in Peru?|Machu Picchu|2
 History|America|In what year was the US Declaration of Independence adopted?|1776|1
-History|Naval|At which 1805 battle was Admiral Nelson killed?|Trafalgar;Battle of Trafalgar|1
-History|Naval|Which Spanish fleet sailed against England in 1588?|Armada;Spanish Armada|1
+History|Naval|At which 1805 battle was Admiral Nelson killed?|Trafalgar;Battle of Trafalgar|2
+History|Naval|Which Spanish fleet sailed against England in 1588?|Armada;Spanish Armada|2
 History|Shipwrecks|In what year did the Titanic sink?|1912|1
 Movies & TV|Classics|Which 1942 film features the line Here's looking at you, kid?|Casablanca|2
 Movies & TV|Classics|Which Hitchcock film features the Bates Motel?|Psycho|2
@@ -423,7 +423,7 @@ History|Tudors|How many wives did Henry VIII have?|6;six|1
 History|Tudors|Which English queen was known as the Virgin Queen?|Elizabeth I;Elizabeth;Elizabeth the First|1
 History|Exploration|In which year did Columbus first reach the Americas?|1492|1
 History|Exploration|Whose expedition was the first to sail around the world, returning in 1522?|Ferdinand Magellan;Magellan|2
-History|Exploration|Who reached the summit of Everest with Tenzing Norgay in 1953?|Edmund Hillary;Hillary|1
+History|Exploration|Who reached the summit of Everest with Tenzing Norgay in 1953?|Edmund Hillary;Hillary|2
 History|Revolutions|Which ship carried the Pilgrims to America in 1620?|Mayflower;The Mayflower|1
 History|World War I|Whose assassination in Sarajevo in 1914 set off World War I?|Archduke Franz Ferdinand;Franz Ferdinand|2
 History|World War II|What was the German air force called in World War II?|Luftwaffe|2
@@ -660,7 +660,7 @@ Geography|Capitals|Which is the northernmost capital city of a sovereign country
 Geography|Rivers|Which river flows through London?|Thames|1
 Geography|Rivers|What is the longest river in Africa?|Nile|1
 Geography|Rivers|New Orleans stands on which river?|Mississippi|1
-Geography|Rivers|Which sacred river flows through the Indian city of Varanasi?|Ganges;Ganga|1
+Geography|Rivers|Which sacred river flows through the Indian city of Varanasi?|Ganges;Ganga|2
 Geography|Rivers|Which river carved the Grand Canyon?|Colorado;Colorado River|1
 Geography|Rivers|Which river flows through Rome?|Tiber;Tevere|2
 Geography|Rivers|Which river flows through Dublin?|Liffey|2
@@ -712,7 +712,7 @@ Geography|Lakes|What is the deepest lake in the world?|Baikal;Lake Baikal|2
 Geography|Lakes|What is the largest lake in Africa?|Victoria;Lake Victoria|2
 Geography|Lakes|In which country is Loch Ness?|Scotland|1
 Geography|Lakes|What is the world's largest lake by area, despite its name?|Caspian Sea;Caspian|2
-Geography|Lakes|Chicago lies on the shore of which Great Lake?|Michigan;Lake Michigan|1
+Geography|Lakes|Chicago lies on the shore of which Great Lake?|Michigan;Lake Michigan|2
 Geography|Lakes|Lake Geneva lies between Switzerland and which country?|France|2
 Geography|Lakes|Which huge lake was created by Egypt's Aswan High Dam?|Lake Nasser;Nasser|3
 Geography|Borders|Which is the only country that borders Portugal?|Spain|1
@@ -870,7 +870,7 @@ Science|Physics|What does a Geiger counter detect?|Radiation;Radioactivity|2
 Science|Physics|What is mass per unit of volume called?|Density|2
 Science|Physics|A light-year is a measure of what?|Distance|2
 Science|Physics|Which of Newton's laws says every action has an equal and opposite reaction?|Third;3rd;3|2
-Science|Physics|Which unit of magnetic field is named after a Serbian-American inventor?|Tesla|2
+Science|Physics|Which unit of magnetic field is named after a Serbian-American inventor?|Tesla;Nikola Tesla|2
 Science|Physics|Who discovered the electron in 1897?|J. J. Thomson;JJ Thomson;Thomson|3
 Science|Physics|Who discovered the atomic nucleus in 1911?|Ernest Rutherford;Rutherford|3
 Science|Space|Which planet is called the Red Planet?|Mars|1
@@ -899,7 +899,7 @@ Science|Space|What is the largest object in the asteroid belt?|Ceres|3
 Science|Space|Which moon of Jupiter is the most volcanic body in the solar system?|Io|3
 Science|Earth|What is the outermost layer of the Earth called?|Crust|1
 Science|Earth|What is the name for molten rock while it is still underground?|Magma|1
-Science|Earth|What type of rock forms in layers from sand and mud?|Sedimentary|1
+Science|Earth|What type of rock forms in layers from sand and mud?|Sedimentary|2
 Science|Earth|What is the hardest natural mineral?|Diamond|1
 Science|Earth|What are giant sea waves caused by undersea earthquakes called?|Tsunami;Tsunamis|1
 Science|Earth|Stalactites hang from cave ceilings. What grows up from the floor?|Stalagmites;Stalagmite|1
@@ -934,7 +934,7 @@ Science|Navigation|What are lines of longitude also called?|Meridians;Meridian|2
 History|Ancient world|Which Egyptian queen was the lover of Mark Antony?|Cleopatra|1
 History|Ancient world|Which city fell to Greeks hidden inside a wooden horse?|Troy|1
 History|Ancient world|Which Greek city is called the birthplace of democracy?|Athens|1
-History|Ancient world|Which wall did the Romans start building across northern Britain in AD 122?|Hadrian's Wall;Hadrians Wall|1
+History|Ancient world|Which wall did the Romans start building across northern Britain in AD 122?|Hadrian's Wall;Hadrians Wall|2
 History|Ancient world|Which gladiator led a great slave revolt against Rome in 73 BC?|Spartacus|1
 History|Ancient world|Darius and Xerxes ruled which ancient empire?|Persian Empire;Persia;Persian;Achaemenid|2
 History|Ancient world|Which philosopher tutored the young Alexander the Great?|Aristotle|2
@@ -968,7 +968,7 @@ History|Tudors|Who was Henry VIII's first wife?|!Catherine of Aragon;Katherine o
 History|Tudors|Which Scottish queen was executed in 1587 on Elizabeth I's orders?|Mary, Queen of Scots;Mary Queen of Scots;Mary Stuart|2
 History|Stuarts|Which city's great fire of 1666 began in a bakery on Pudding Lane?|London|1
 History|Stuarts|Which English king was beheaded in 1649?|Charles I;Charles the First|2
-History|Stuarts|Who ruled England as Lord Protector in the 1650s?|Oliver Cromwell;Cromwell|1
+History|Stuarts|Who ruled England as Lord Protector in the 1650s?|Oliver Cromwell;Cromwell|2
 History|Reformation|Which German monk published his 95 Theses in 1517?|!Martin Luther;Luther|1
 History|Exploration|Whose ship Endurance was crushed by Antarctic ice in 1915?|Ernest Shackleton;Shackleton|2
 History|Exploration|Which Spanish conquistador defeated the Aztec Empire?|Hernan Cortes;Hernando Cortes;Cortes;Cortez|2
@@ -1012,7 +1012,7 @@ History|World War I|What was the largest sea battle of World War I, fought in 19
 History|World War II|In what year did World War II end?|1945|1
 History|World War II|Which attack in December 1941 brought the US into World War II?|Pearl Harbor;Pearl Harbour|1
 History|World War II|Which city was hit by the first atomic bomb used in war?|Hiroshima|1
-History|World War II|From which French port were Allied troops rescued by little ships in 1940?|Dunkirk;Dunkerque|1
+History|World War II|From which French port were Allied troops rescued by little ships in 1940?|Dunkirk;Dunkerque|2
 History|World War II|Which 1940 air campaign saw the RAF fight off the Luftwaffe?|Battle of Britain|1
 History|World War II|Which young diarist hid from the Nazis in Amsterdam?|Anne Frank;Frank|1
 History|World War II|In what year was D-Day?|1944|1
@@ -1023,7 +1023,7 @@ History|Cold War|What name did Churchill give to the line dividing Europe after 
 History|Cold War|Which military alliance was founded in 1949?|NATO;North Atlantic Treaty Organization|2
 History|Cold War|Which war ended with the fall of Saigon in 1975?|Vietnam War;Vietnam|1
 History|Cold War|Which country gained independence from Britain in 1947, with Nehru as its first prime minister?|India|1
-History|Naval|Which admiral signalled England expects that every man will do his duty?|Horatio Nelson;Nelson;Lord Nelson|1
+History|Naval|Which admiral signalled England expects that every man will do his duty?|Horatio Nelson;Nelson;Lord Nelson|2
 Movies & TV|Classics|Which 1972 film follows Don Vito Corleone and his family?|The Godfather;Godfather|1
 Movies & TV|Classics|Which 1939 epic stars Vivien Leigh as Scarlett O'Hara?|Gone with the Wind|1
 Movies & TV|Classics|Which 1952 musical has Gene Kelly dancing through a downpour?|Singin' in the Rain;Singing in the Rain|1
@@ -1116,7 +1116,7 @@ Movies & TV|Sci-fi|Who is revealed to be Luke Skywalker's father?|Darth Vader;Va
 Movies & TV|Sci-fi|Which colour pill does Neo take in The Matrix?|Red|1
 Movies & TV|Sci-fi|Which 1982 Spielberg film features a stranded alien who wants to phone home?|E.T.;ET;E.T. the Extra-Terrestrial|1
 Movies & TV|Sci-fi|Which James Cameron films are set on the moon Pandora?|Avatar|1
-Movies & TV|Sci-fi|What is the desert planet in Dune called?|Arrakis;Dune|1
+Movies & TV|Sci-fi|What is the desert planet in Dune called?|Arrakis;Dune|2
 Movies & TV|Sci-fi|What species is Chewbacca?|Wookiee;Wookie|2
 Movies & TV|Sci-fi|In Back to the Future, what speed must the DeLorean reach to time travel, in mph?|88|2
 Movies & TV|Sci-fi|What is the AI that turns on humanity in the Terminator films?|Skynet|2
@@ -1241,7 +1241,7 @@ Music|Instruments|Which Scottish instrument has a bag and drones?|Bagpipes;Bagpi
 Music|Instruments|What is the largest and lowest brass instrument?|Tuba|1
 Music|Instruments|Which woodwind instrument is held sideways to play?|Flute|1
 Music|Instruments|Which instrument did Louis Armstrong play?|Trumpet;Cornet|1
-Music|Instruments|What is the nickname for an accordion or concertina?|Squeezebox;Squeeze box|1
+Music|Instruments|What is the nickname for an accordion or concertina?|Squeezebox;Squeeze box|2
 Music|Instruments|Which large string instrument has about 47 strings and seven pedals?|Harp;Concert harp;Pedal harp|2
 Music|Instruments|What is the largest instrument in the orchestra's string section?|Double bass;Contrabass;Bass|2
 Music|Instruments|What are an orchestra's large copper kettledrums called?|Timpani;Kettledrums|2
@@ -1355,8 +1355,8 @@ Sports|Athletics|In which event did Dick Fosbury change technique forever in 196
 Sports|Athletics|How many hurdles are in a men's 110 metres hurdles race?|10|3
 Sports|Athletics|What is the longest track race at the Olympics?|10,000 metres;10000;10000m;10k|3
 Sports|Cricket|What is a score of 100 runs by one batter called?|Century;Ton;Hundred|1
-Sports|Cricket|Which London ground is called the home of cricket?|Lord's;Lords|1
-Sports|Cricket|Which Indian batter, the Little Master, made 100 international centuries?|Sachin Tendulkar;Tendulkar|1
+Sports|Cricket|Which London ground is called the home of cricket?|Lord's;Lords|2
+Sports|Cricket|Which Indian batter, the Little Master, made 100 international centuries?|Sachin Tendulkar;Tendulkar|2
 Sports|Cricket|What sits on top of the stumps?|Bails;Bail|2
 Sports|Cricket|What does LBW stand for?|Leg before wicket|2
 Sports|Cricket|Which Australian finished with a Test batting average of 99.94?|Don Bradman;Bradman|2
@@ -1464,12 +1464,12 @@ Food & drink|Dishes|Which Belgian dish is mussels served with chips?|Moules frit
 Food & drink|Dishes|What are Japanese grilled chicken skewers called?|Yakitori|2
 Food & drink|Dishes|What is the spongy sourdough flatbread of Ethiopia called?|Injera|3
 Food & drink|Sauces|Which sauce is made by whisking egg yolk with oil?|Mayonnaise;Mayo|1
-Food & drink|Sauces|Which English county gives its name to a dark, tangy sauce?|Worcestershire|1
+Food & drink|Sauces|Which English county gives its name to a dark, tangy sauce?|Worcestershire|2
 Food & drink|Sauces|Which sweet Japanese soy glaze is brushed on grilled meat?|Teriyaki|1
 Food & drink|Sauces|What is the garlic mayonnaise of Provence called?|Aioli;Aïoli|2
 Food & drink|Sauces|What is the white sauce made from milk and a butter-flour roux called?|Bechamel;White sauce|2
 Food & drink|Sauces|What fermented fish sauce did the ancient Romans love?|Garum|3
-Food & drink|Desserts|Which meringue dessert is named after a Russian ballerina?|Pavlova|1
+Food & drink|Desserts|Which meringue dessert is named after a Russian ballerina?|Pavlova|2
 Food & drink|Desserts|Which custard dessert has a crust of burnt sugar?|Creme brulee|1
 Food & drink|Desserts|Which German chocolate cake is layered with cherries and cream?|Black Forest gateau;Black Forest cake;Black Forest|1
 Food & drink|Desserts|What is Italian-style ice cream called?|Gelato|1
@@ -1532,7 +1532,7 @@ Nature|Primates|Which Borneo monkey is famous for its huge drooping nose?|Probos
 Nature|Birds|Which bird lays its eggs in other birds' nests?|Cuckoo|1
 Nature|Birds|Which flightless birds live in large colonies in Antarctica?|Penguins;Penguin;Emperor penguin|1
 Nature|Birds|Which pink bird gets its colour from the shrimp and algae it eats?|Flamingo|1
-Nature|Birds|Which Australian bird is famous for its laughing call?|Kookaburra|1
+Nature|Birds|Which Australian bird is famous for its laughing call?|Kookaburra|2
 Nature|Birds|Which seabird with a colourful beak is nicknamed the sea parrot?|Puffin|1
 Nature|Birds|Which bird of prey can turn its head about 270 degrees?|Owl|1
 Nature|Birds|What is a baby owl called?|Owlet|2
@@ -1554,7 +1554,7 @@ Nature|Insects|How many legs does an insect have?|6|1
 Nature|Insects|How many legs does a spider have?|8|1
 Nature|Insects|Which insects light up at night?|Fireflies;Firefly;Lightning bugs;Glow-worms|1
 Nature|Insects|Which arachnid has a venomous sting at the end of its tail?|Scorpion|1
-Nature|Insects|What does a butterfly caterpillar form around itself before changing?|Chrysalis;Pupa;Cocoon|1
+Nature|Insects|What does a butterfly caterpillar form around itself before changing?|Chrysalis;Pupa;Cocoon|2
 Nature|Insects|What is a male honeybee called?|Drone|2
 Nature|Insects|What is the hard outer skeleton of an insect called?|Exoskeleton|2
 Nature|Insects|Which insect's female sometimes eats the male after mating?|Praying mantis;Mantis|2
@@ -1707,7 +1707,7 @@ Art & books|Sea tales|Who wrote Captains Courageous?|Rudyard Kipling;Kipling|3
 Art & books|Sea tales|Which Joseph Conrad story follows a steamboat journey up the Congo?|Heart of Darkness|3
 Art & books|Poetry|What kind of Japanese poem has 17 syllables?|Haiku|1
 Art & books|Poetry|How many lines does a sonnet have?|14|1
-Art & books|Poetry|Which Scottish poet wrote Auld Lang Syne?|Robert Burns;Burns;Rabbie Burns|1
+Art & books|Poetry|Which Scottish poet wrote Auld Lang Syne?|Robert Burns;Burns;Rabbie Burns|2
 Art & books|Poetry|Who wrote Do not go gentle into that good night?|Dylan Thomas;Thomas|2
 Art & books|Poetry|Which poet wandered lonely as a cloud and saw daffodils?|William Wordsworth;Wordsworth|2
 Art & books|Poetry|Who wrote the epic poem Paradise Lost?|John Milton;Milton|2
@@ -2327,10 +2327,10 @@ Sports|Tennis|Which treat with cream is traditionally eaten at Wimbledon?|Strawb
 Sports|Tennis|Which tennis-playing sisters are named Venus and Serena?|Williams;The Williams sisters;Williams sisters|1
 Sports|Tennis|In which city is the Australian Open played?|Melbourne|1
 Sports|Tennis|In which city is the French Open played?|Paris|1
-Sports|Tennis|What is the name for a serve that clips the net and lands in, so it is taken again?|Let|1
+Sports|Tennis|What is the name for a serve that clips the net and lands in, so it is taken again?|Let|2
 Sports|Tennis|What comes after 15 and 30 in tennis scoring?|40;Forty|1
 Sports|Tennis|What do you call it when a player wins all four Grand Slams in one year?|Grand Slam;Calendar Grand Slam;Golden Slam|2
-Sports|Tennis|How many sets must a man win to take a Grand Slam singles match?|3;Three|1
+Sports|Tennis|How many sets must a man win to take a Grand Slam singles match?|3;Three|2
 Sports|Tennis|What is the line at the back of the court called?|Baseline|1
 Sports|Tennis|What do you call a shot hit before the ball bounces?|Volley|1
 Sports|Tennis|What is a serve called when the server fails twice in a row?|Double fault|1
@@ -2363,7 +2363,7 @@ Sports|Baseball|How many bases are there on a baseball diamond, including home p
 Sports|Baseball|What do you call a hit that lets the batter run all the way around the bases?|Home run;Homer|1
 Sports|Baseball|Which team plays at Wrigley Field?|Chicago Cubs;Cubs|1
 Sports|Baseball|Which player stands on the mound and throws to the batter?|Pitcher|1
-Sports|Baseball|What do you call four balls pitched outside the strike zone, giving the batter first base?|Walk;Base on balls|1
+Sports|Baseball|What do you call four balls pitched outside the strike zone, giving the batter first base?|Walk;Base on balls|2
 Sports|Baseball|Which song is traditionally sung during the seventh-inning stretch?|Take Me Out to the Ball Game|1
 Sports|Baseball|Which Los Angeles team moved from Brooklyn in 1958?|Dodgers;Los Angeles Dodgers|2
 Sports|Golf|What is the name of the short grass around the hole?|Green;Putting green|1
@@ -2374,16 +2374,16 @@ Sports|Golf|What small peg holds the ball up for the first shot of a hole?|Tee|1
 Sports|Golf|What is the expected number of strokes for a hole called?|Par|1
 Sports|Golf|Which Northern Irish golfer completed the career Grand Slam at the 2025 Masters?|Rory McIlroy;McIlroy|2
 Sports|Golf|What is the person who carries a golfer's clubs called?|Caddie;Caddy|1
-Sports|Olympics|Which country's athletes walk in first at the Olympic opening ceremony?|Greece|1
+Sports|Olympics|Which country's athletes walk in first at the Olympic opening ceremony?|Greece|2
 Sports|Olympics|What is lit at the start of the Olympics and carried in a relay beforehand?|Olympic flame;Flame;Torch;Olympic torch|1
 Sports|Olympics|What colour medal is given for second place?|Silver|1
 Sports|Olympics|How often are the Summer Olympics held, in years?|4;Four;Every four years|1
 Sports|Olympics|Which winter sport involves sliding stones across ice towards a target?|Curling|1
-Sports|Olympics|Which winter event combines cross-country skiing and rifle shooting?|Biathlon|1
+Sports|Olympics|Which winter event combines cross-country skiing and rifle shooting?|Biathlon|2
 Sports|Olympics|Which sliding sport sees athletes go down an ice track head first on a small sled?|Skeleton|2
 Sports|Olympics|Which water sport is a team game played in a pool with goals?|Water polo|1
 Sports|Olympics|Which board sport made its Olympic debut on ocean waves in 2021?|Surfing|2
-Sports|Olympics|Which dance-like sport with battles made its Olympic debut in Paris in 2024?|Breaking;Breakdancing;Breakdance|1
+Sports|Olympics|Which dance-like sport with battles made its Olympic debut in Paris in 2024?|Breaking;Breakdancing;Breakdance|2
 Sports|Olympics|Which Jamaican sprinter won the 100 metres at three straight Olympics?|Usain Bolt;Bolt|1
 Sports|Swimming|Which swimming stroke is done face down with both arms moving together over the water?|Butterfly;Fly|1
 Sports|Swimming|Which swimming stroke is done on your back?|Backstroke;Back stroke|1

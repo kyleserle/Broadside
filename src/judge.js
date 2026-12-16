@@ -16,6 +16,13 @@ function close(u,a){if(!u||!a)return false;if(u===a)return true;const un=/\d/.te
  if(l.length-s.length>=2&&l.startsWith(s.slice(0,-1))&&!/^(.)\1*$/.test(l.slice(s.length-1)))return false;
  return Math.abs(u.length-a.length)<=t&&dl(u,a)<=t}
 const tol=L=>L<=4?0:L<=7?1:L<=11?2:3;
+// real names one typo apart: never a typo of each other
+const CONF=new Set("gambia zambia austria australia slovakia slovenia iran iraq niger nigeria mali malawi dominica dominican republic guinea guyana sweden swaziland latvia lithuania mauritania mauritius".split(" ").concat(["guinea bissau","equatorial guinea","papua new guinea"]));
+// sound-alike spelling, word by word: Hendricks/Hendrix, Philips/Phillips, Katie/Katy, Chaikovsky/Tchaikovsky
+const ph=x=>x.split(" ").map(w=>/\d/.test(w)||w.length<4?w:w.replace(/^tch/,"ch").replace(/ph/g,"f").replace(/ck/g,"k").replace(/[kc]s/g,"x").replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/q/g,"k").replace(/wh/g,"w").replace(/(ie|ey|ee|y)$/,"i").replace(/(.)\1+/g,"$1")).join(" ");
+// the usual short forms of first names: Mike Jordan, Jimmy Hendrix, Tom Hanks
+const NICK={};for(const g of ["michael mike mick mickey","james jim jimmy jimi jamie","robert rob bob bobby robbie bert","william will bill billy willie liam","thomas tom tommy","david dave davey","daniel dan danny","christopher chris kit","steven stephen steve stevie","joseph joe joey","anthony tony","alexander alex alec sandy","andrew andy drew","benjamin ben benny","samuel sam sammy","matthew matt","nicholas nick nicky","peter pete","richard rick ricky dick rich","edward ed eddie ted teddy","frederick fred freddie freddy","albert al bert","alfred alf al fred","elizabeth liz lizzie beth betty eliza","katherine catherine kate katie kathy cathy kat","jennifer jen jenny","abraham abe","charles charlie chuck","lawrence larry","john jon johnny jack","henry harry hank","gerald jerry","francis frank frankie","gregory greg","ronald ron ronnie","donald don donnie","kenneth ken kenny","timothy tim timmy","patrick pat paddy","susan sue suzy","margaret maggie meg peggy","rafael rafa","cristiano cristiano","leonardo leo","maximilian max","vincent vince vinny","zachary zach zack","jacob jake","joshua josh","nathaniel nathan nate","raymond ray","walter walt","theodore theo ted teddy","victoria vicky tori","rebecca becky","deborah debbie deb","jessica jess jessie","samantha sam sammy","pamela pam","barbara barb babs","dorothy dot dolly","isabella bella izzy","gabriel gabe","philip phil","douglas doug","jeffrey jeff","louis lou","marvin marv","mitchell mitch","oliver ollie","reginald reg reggie","sebastian seb","stanley stan","terence terry","vladimir vlad"]){const L=g.split(" ");for(const w of L)(NICK[w]=NICK[w]||new Set()).add(L[0])}
+const nick=(w,t)=>w===t||!!(NICK[w]&&NICK[t]&&[...NICK[w]].some(x=>NICK[t].has(x)));
 // answers: "Name;Alias;Alias", a leading ! means strict (no single-keyword credit)
 function judge(input,answers){const strict=String(answers).startsWith("!"),list=String(answers).replace(/^!/,"").split(";"),u=norm(input);if(!u)return false;
  for(const ans of list){const a=norm(ans);if(!a)continue;const g=x=>x.split(" ").filter(w=>!GENERIC.has(w)).join(" "),ug=g(u),ag=g(a),ns=x=>x.replace(/ /g,"");
@@ -23,8 +30,14 @@ function judge(input,answers){const strict=String(answers).startsWith("!"),list=
   // (Cape Horn is not Cape Town, Red Sea is not Dead Sea), and North is never South
   const gw=x=>x.split(" ").filter(w=>GENERIC.has(w)).join(" "),dir=x=>x.split(" ").filter(w=>DIRS.has(w)).join(" ");
   if(dir(u)&&dir(a)&&dir(u)!==dir(a))continue;
+  if(u!==a&&CONF.has(u)&&CONF.has(a))continue;
   const near=!(ug&&ag)||gw(u)!==gw(a)||dl(ns(ug),ns(ag))<=tol(Math.max(ns(ug).length,ns(ag).length))+1;
   if(near&&(close(u,a)||close(ns(u),ns(a))))return true;if(ug&&ag&&close(ug,ag))return true;
+  // spelled by ear: the same checks on how the words sound
+  const pu=ph(u),pa=ph(a);if((pu!==u||pa!==a)&&near&&(close(pu,pa)||close(ns(pu),ns(pa))))return true;
+  // a person's name with the first name shortened or spelled by ear: the surname must match, and the first name be the same name (Mike for Michael, Jimmy for Jimi)
+  {const uw=u.split(" "),aw=a.split(" "),n=aw.length;if(n>=2&&uw.length===n&&!GENERIC.has(aw[n-1])&&aw[n-1].length>=4&&(close(uw[n-1],aw[n-1])||close(ph(uw[n-1]),ph(aw[n-1])))&&
+   uw.slice(0,-1).every((w,i)=>{const t=aw[i];return w===t||GENERIC.has(t)?w===t:nick(w,t)||close(w,t)||close(ph(w),ph(t))||(i===0&&w.length>=3&&t.startsWith(w))}))return true}
   if(strict)continue;const at=a.split(" ").filter(w=>w.length>=4&&!GENERIC.has(w)&&!/^\d+$/.test(w)),ut=u.split(" ");
   const key=(w,t)=>{const L=Math.max(w.length,t.length);return w===t||(L>=6&&dl(w,t)<=(L<=8?1:2))};const uk=ut.filter(w=>!GENERIC.has(w));
   if(at.length&&a.split(" ").length>1&&uk.length&&uk.every(w=>w.length>=5&&at.some(t=>key(w,t))))return true}
