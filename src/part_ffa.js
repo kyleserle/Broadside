@@ -1,8 +1,8 @@
 // ---------------- FREE-FOR-ALL: three to six ships, each aims in secret at one rival before the question; last ship afloat wins
 // Targets stay with the host (H.tg) until the reveal. Volleys land in answer order, so a ship sunk by a faster rival never fires.
 // The reveal: about five seconds on one volley (your own, or the one that sank you), then the whole round again from overhead.
-const PCOL=["#c9a55c","#c47c66","#7d9cb8","#8ea878","#a58bb0","#6fa59c"],PCOLF=PCOL.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
-const FFHP=n=>[30,30,30,30,28,26,25][Math.min(6,n)]||25,FF_R=n=>34+n*3.5,FFA=5000,FFB=10000;
+const PCOL=["#c9a55c","#c47c66","#7d9cb8","#8ea878","#a58bb0","#6fa59c","#c2819e","#cbc2a4"],PCOLF=PCOL.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
+const FFHP=n=>[30,30,30,30,28,26,25,24,23][Math.min(8,n)]||23,FF_R=n=>34+n*3.5+Math.max(0,n-6)*3,FFA=5000,FFB=10000;
 // every cannonball has this chance to miss: a little luck in every broadside
 // a race against the other captains: of everyone who answered right, the fastest never misses, the slowest has a 15% chance per ball, and the rest fall in between
 const ffMiss=(s,R)=>{const i=R.indexOf(s);return R.length<2||i<0?0:.15*i/(R.length-1)};
@@ -14,7 +14,7 @@ const ffLive=st=>st.sh.filter(s=>!s.out&&!s.bye);
 const seatOf=s=>ST?ST.sh.findIndex(x=>x.id===s.id):-1;
 // fleet colours are dealt afresh every match (seeded by the match id, so every screen agrees): a renamed captain can't be picked out by last game's colour
 let CPERM=null,CPE=null;
-function colIx(s){const i=Math.max(0,seatOf(s)),e=ST&&ST.e||0;if(CPE!==e){CPE=e;const r=rng(e|0),p=[0,1,2,3,4,5];for(let k=5;k>0;k--){const j=Math.floor(r()*(k+1));[p[k],p[j]]=[p[j],p[k]]}CPERM=p}return CPERM[i%6]}
+function colIx(s){const i=Math.max(0,seatOf(s)),e=ST&&ST.e||0;if(CPE!==e){CPE=e;const r=rng(e|0),p=PCOL.map((_,i)=>i);for(let k=p.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[p[k],p[j]]=[p[j],p[k]]}CPERM=p}return CPERM[i%PCOL.length]}
 let PMODE="kr";try{const v=localStorage.getItem("bs-mode");if(v==="ff"||v==="bz")PMODE=v}catch(e){}
 function setMode(m){PMODE=m==="ff"||m==="bz"?m:"kr";try{localStorage.setItem("bs-mode",PMODE)}catch(e){}if(H&&ST&&ST.ph==="lobby"&&!H.solo){ST.md=PMODE;pushState()}}
 // ---- host
@@ -200,7 +200,7 @@ function ffCam(k,a){const R0=navR(),C=[OC[0],0,OC[1]];
  if(k==="ff_push"){const p=LAY[SHOT.id];if(p){const id=ST&&ST.sh.some(s=>s.id===ME)?ME:ST&&ST.sh[0].id,q=LAY[id],an=q?Math.atan2(q.z-C[2],q.x-C[0]):.8,o=26-a*1.5,h=58-a*3;
   return{eye:[p.x+Math.cos(an)*o,h,p.z+Math.sin(an)*o],tgt:[p.x,2,p.z],fov:50}}k="ff_top"}
  if(k==="ff_ring"){const an=.4+a*.06,r=R0+72;return{eye:[C[0]+Math.cos(an)*r,40-a*.8,C[2]+Math.sin(an)*r],tgt:[C[0],3,C[2]],fov:52}}
- const id=ST&&ST.sh.some(s=>s.id===ME)?ME:ST&&ST.sh[0].id,p=LAY[id],an=p?Math.atan2(p.z-C[2],p.x-C[0]):.8,o=R0*1.05,h=R0*2.3+30;
+ const id=ST&&ST.sh.some(s=>s.id===ME)?ME:ST&&ST.sh[0].id,p=LAY[id],an=p?Math.atan2(p.z-C[2],p.x-C[0]):.8,o=R0*1.05,h=R0*2.3+30+Math.max(0,(ST?ST.sh.length:0)-6)*12;
  return{eye:[C[0]+Math.cos(an)*o,h,C[2]+Math.sin(an)*o],tgt:[C[0]+Math.cos(an)*R0*.1,0,C[2]+Math.sin(an)*R0*.1],fov:52}}
 // ---- HUD: every ship in its seat colour with its hull, top left; tags with hull bars over the ships in the overhead
 function ffHud(bot){const st=ST,me=meShip();
@@ -326,9 +326,10 @@ function whirlCam(id,t){const C=[SEA.vx[0],0,SEA.vx[1]],q=LAY[id];if(!q)return n
 // A wrong answer misfires (no shot). When every ship is right the heat rises (faster ships, a second off the clock, faster music,
 // tighter volleys). Who broke it pays: when the heat is on, every ship that misses (wrong or no answer) loses 3 hull per heat level.
 // no round limit: questions run until one ship is left afloat. BZN is only a safety stop (hull decides) for a fleet that stops answering
-const BZN=40,BZDMG=[10,7,5],BZBRK=3;
-// hull by lobby size, so big lobbies still sink down to one ship: 55 for 3-4 ships, 50 for 5, 45 for 6
-const BZHP=n=>n>=6?45:n===5?50:55;
+// damage by answer order: 10 / 7 / 5 for the rest; once two ships are left it is 10 for the faster right answer, 5 for the slower
+const BZN=40,BZDMG=[10,7,5],BZDMG2=[10,5],BZBRK=3;
+// hull by lobby size, so big lobbies still sink down to one ship: 55 for 3-4 ships, 50 for 5, 45 for 6, 42 for 7, 40 for 8
+const BZHP=n=>n>=8?40:n===7?42:n===6?45:n===5?50:55;
 const bzPay=h=>BZBRK*(h||0);
 // the heat explained in one line, for the aim and question panels
 function bzHeatLine(h){return`<b>Heat ${h}</b> · every ship was right. Miss this one and you take <b>${bzPay(h)} damage</b>. All right again: heat ${h+1}.`}
@@ -347,7 +348,7 @@ function bzResolve(q){const L=ffLive(ST);H.hitBy={};
   const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;if(!ffAimOk(s.id,s.tg))s.tg=bzNext(s);H.lastTg[s.id]=s.tg}
  const R=L.filter(s=>s.ok).sort((a,b)=>a.ms-b.ms),all=L.length>=2&&R.length===L.length,h0=ST.heat||0;
  delete ST.cf;ST.heat=all?h0+1:0;ST.hl=!all&&h0>0?h0:0;
- R.forEach((s,i)=>{s.rk=i+1;s.dmg=BZDMG[Math.min(i,BZDMG.length-1)]*(s.ls?2:1);s.st=(s.st||0)+1;s.tms+=s.ms});
+ const DT=L.length<=2?BZDMG2:BZDMG;R.forEach((s,i)=>{s.rk=i+1;s.dmg=DT[Math.min(i,DT.length-1)]*(s.ls?2:1);s.st=(s.st||0)+1;s.tms+=s.ms});
  // everyone fires at once, so a ship going down this round still gets its volley off. A ship sunk this round belongs to
  // the fastest right answer among the ships that hit it: that captain gets the sinking and the plunder
  for(const s of R){const t=ST.sh.find(x=>x.id===s.tg);if(!t){s.lg.push(0);continue}
@@ -413,6 +414,21 @@ function bzRows(st,R_){if(st.heat||st.hl){const h=document.createElement("div");
 
 // ---- the aim: five seconds over the circle from above. Move the pointer onto a ship (it lights up in its colour) and click it.
 // No click keeps the ship you last fired at. The ships keep sailing, so you have to chase them.
+// heat border: pixel flames creep in from the bottom corners and up the sides while the heat holds, taller and brighter each level;
+// they stay at the edges (the middle of the bottom edge only smoulders) and fade out when the heat breaks. Drawn before the dither, under every HUD element.
+let FLK=0,FLT=0;const FLV=[0,.3,.55,.75,.9,1];
+function bzFlames(o,bot){const on=ST&&ST.bz&&!FIN&&(ST.ph==="cat"||ST.ph==="q"||ST.ph==="rev"),tgt=on?FLV[Math.min(5,ST.heat||0)]:0,dt=Math.min(.1,Math.max(0,rt-FLT));FLT=rt;
+ FLK+=tgt>FLK?Math.min(tgt-FLK,dt*.7):Math.max(tgt-FLK,-dt*(on?.45:2));if(FLK<.01)return;
+ const k=FLK,t=rt,yb=LH-bot,yt=bot,al=.45+.55*k,fl=p=>.62+.22*Math.sin(p*.19+t*2.3)+.14*Math.sin(p*.53-t*5.1)+.1*Math.sin(p*1.37+t*9.7+Math.sin(p*.07)*3),
+  C=[`rgba(110,24,10,${.5*al})`,`rgba(196,70,22,${.55*al})`,`rgba(244,168,70,${.55*al})`],band=(h,f)=>[h,h*.62,h*.28];
+ const g=o.createLinearGradient(0,yb,0,yb-34*k);g.addColorStop(0,`rgba(190,64,18,${.2*k})`);g.addColorStop(1,"rgba(190,64,18,0)");o.fillStyle=g;o.fillRect(0,yb-34*k,LW,34*k);
+ for(let x=0;x<LW;x++){const u=Math.min(x,LW-1-x)/(LW/2),h=Math.round(k*(3+15*(1-u)*(1-u))*fl(x));if(h<1)continue;const B=band(h);
+  for(let j=0;j<3;j++){const q=Math.round(B[j]);if(q<1)break;o.fillStyle=C[j];o.fillRect(x,yb-q,1,q)}}
+ const span=yb-yt;for(let y=Math.round(yb-span*.72);y<yb;y++){const v=(yb-y)/span,w0=k*16*Math.pow(1-v/.72,2.2);if(w0<.6)continue;
+  for(const sd of[0,1]){const w=Math.round(w0*fl(y*1.7+sd*91));if(w<1)continue;const B=band(w);
+   for(let j=0;j<3;j++){const q=Math.round(B[j]);if(q<1)break;o.fillStyle=C[j];o.fillRect(sd?LW-q:0,y,q,1)}}}
+ if(k>.45){const n=Math.floor(k*16);o.fillStyle=`rgba(250,186,96,${.7*al})`;for(let i=0;i<n;i++){const hs=Math.sin(i*127.1)*43758.5%1,h2=Math.abs(Math.sin(i*311.7)*24634.6%1),a=Math.abs(hs),
+   c=(t*(.25+h2*.3)+h2)%1,x=(i%2?a*70:LW-a*70)+Math.sin(t*2+i)*3,y=yb-c*(30+40*k);o.globalAlpha=c01((1-c)*2.5);o.fillRect(Math.round(x),Math.round(y),1,1)}o.globalAlpha=1}}
 let BZLAST="",BZH="",BZRH="",BZMX=-1,BZMY=-1;
 const bzAiming=()=>{const me=meShip();return!!(ST&&ST.bz&&ST.ph==="cat"&&me&&!me.out&&!me.bye)};
 function bzAimStart(st){const me=meShip();panel("pConf");scoreLine(st);$('cKick').textContent=st.q.c;$('cCat').textContent=st.q.s||st.q.c;$('conf').innerHTML="";$('aim').hidden=true;BZH="";
