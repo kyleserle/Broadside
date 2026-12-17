@@ -238,14 +238,21 @@ varying float vX;uniform float uCut;void main(){if(vX>uCut)discard;vec4 e=fract(
   const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,null);if(ok)SH={sp,tex,fb,SMS}}catch(e){SH=null}
  A.forEach(a=>gl.enableVertexAttribArray(a));const ID=new Float32Array(M.id()),MS_=new Float32Array(16),MO_=new Float32Array(16);
  const put=(b,m,dyn)=>{b.n=m.P.length/3;[m.P,m.N,m.C,m.K].forEach((arr,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b.b[i]);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW)});return b};
+ // static meshes are stored indexed: identical vertices (position, normal, colour, kind all equal) are merged, so the GPU's vertex cache
+ // shades each shared corner once. The triangle list is unchanged, so the picture is identical.
+ const putIx=(b,m)=>{const n=m.P.length/3,P=m.P,N=m.N,C=m.C,K=m.K;if(n<64)return put(b,m,false);
+  const map=new Map(),ix=new Uint16Array(n),oP=[],oN=[],oC=[],oK=[];let u=0;
+  for(let i=0;i<n;i++){const a=i*3,k=P[a]+","+P[a+1]+","+P[a+2]+","+N[a]+","+N[a+1]+","+N[a+2]+","+C[a]+","+C[a+1]+","+C[a+2]+","+K[i];let j=map.get(k);
+   if(j===undefined){if(u>65535)return put(b,m,false);j=u++;map.set(k,j);oP.push(P[a],P[a+1],P[a+2]);oN.push(N[a],N[a+1],N[a+2]);oC.push(C[a],C[a+1],C[a+2]);oK.push(K[i])}ix[i]=j}
+  if(u>n*.9)return put(b,m,false);put(b,{P:oP,N:oN,C:oC,K:oK},false);b.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);b.n=n;return b};
  return{gl,
-  upload(m,dyn){return put({b:[0,1,2,3].map(()=>gl.createBuffer()),n:0},m,dyn)},update(b,m){return put(b,m,true)},
+  upload(m,dyn){const b={b:[0,1,2,3].map(()=>gl.createBuffer()),n:0};return dyn?put(b,m,true):putIx(b,m)},update(b,m){if(b.ib){gl.deleteBuffer(b.ib);b.ib=null}return put(b,m,true)},
   frame(o){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);
    gl.uniformMatrix4fv(U.uVP,false,new Float32Array(o.vp));gl.uniform3fv(U.uEye,o.eye);gl.uniform3fv(U.uHz,o.hz);gl.uniform3fv(U.uAmb,o.amb);gl.uniform3fv(U.uMoon,V.nz(o.moon));gl.uniform1f(U.uT,o.t);gl.uniform1f(U.uTv,o.t);gl.uniform1f(U.uFog,o.fog);gl.uniform2fv(U.uShip,o.ship);gl.uniform3fv(U.uTint,[1,1,1]);gl.uniform3fv(U.uWv,[0,0,0]);gl.uniform3fv(U.uKey,o.key||[.17,.19,.27]);gl.uniform3fv(U.uGl,V.nz(o.gl||[.1,.2,-1]));gl.uniform3fv(U.uFogC,o.fogc||V.sc(o.hz,.42));
    const so=!!(o.lvp&&SH);gl.uniform1f(U.uShOn,so?1:0);gl.uniform1f(U.uRcv,1);if(so){gl.uniformMatrix4fv(U.uLVP,false,new Float32Array(o.lvp));gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,SH.tex);gl.activeTexture(gl.TEXTURE0)}
    const lp=new Float32Array(18),lc=new Float32Array(18);o.lights.slice(0,6).forEach(([p,c],i)=>{lp.set(p,i*3);lc.set(c,i*3)});gl.uniform3fv(U.uLP,lp);gl.uniform3fv(U.uLC,lc)},
   draw(b,S,O,cut=1e4,rim=0,lines=false){if(!b.n||(mode&&lines))return;const u=mode?SU:U;gl.uniformMatrix4fv(u.uS,false,S?(MS_.set(S),MS_):ID);gl.uniformMatrix4fv(u.uO,false,O?(MO_.set(O),MO_):ID);gl.uniform1f(u.uCut,cut);if(!mode)gl.uniform1f(U.uRim,rim);
-   b.b.forEach((bf,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.vertexAttribPointer(A[i],i===3?1:3,gl.FLOAT,false,0,0)});gl.drawArrays(lines?gl.LINES:gl.TRIANGLES,0,b.n)},
+   b.b.forEach((bf,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.vertexAttribPointer(A[i],i===3?1:3,gl.FLOAT,false,0,0)});if(b.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.ib);gl.drawElements(lines?gl.LINES:gl.TRIANGLES,b.n,gl.UNSIGNED_SHORT,0)}else gl.drawArrays(lines?gl.LINES:gl.TRIANGLES,0,b.n)},
   tint(c){if(!mode)gl.uniform3fv(U.uTint,c||[1,1,1])},
   wave(w){gl.uniform3fv((mode?SU:U).uWv,w||[0,0,0])},
   recv(on){if(!mode)gl.uniform1f(U.uRcv,on?1:0)},

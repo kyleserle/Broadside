@@ -194,7 +194,7 @@ function hostTick(){if(!H||!ST)return;const t=now(),dt=Math.max(0,t-(H.lastT||t)
  if(t-(H.lastPush||0)>1500&&GR)pushState()}
 setInterval(hostTick,100);
 // free-for-all and blitz rooms hold up to 8 ships: send each ship without the fields still at their starting value, and fill them back in on arrival
-const SH0={by:null,bot:null,hull:0,pts:0,used:[],c:0,a:0,conf:0,txt:"",ok:0,ms:-1,lg:[],tms:0,hits:0,duds:0,st:0,dmg:0,mult:1,miss:0,gone:0,kb:"",tg:"",auto:0,ftf:0,heal:0,cf:0};for(const k of FFKEYS)if(!(k in SH0))SH0[k]=0;
+const SH0={by:null,bot:null,hull:0,pts:0,used:[],c:0,a:0,conf:0,txt:"",ok:0,ms:-1,lg:[],tms:0,hits:0,duds:0,st:0,dmg:0,mult:1,miss:0,gone:0,kb:"",tg:"",auto:0,ftf:0,heal:0,cf:0,mk:[]};for(const k of FFKEYS)if(!(k in SH0))SH0[k]=0;
 function wire(S){if(!S.ff)return S;return{...S,zc:1,sh:S.sh.map(s=>{const t={};for(const k in s){const d=SH0[k],v=s[k];if(d!==undefined&&(v===d||(Array.isArray(d)&&Array.isArray(v)&&!v.length)))continue;t[k]=v}return t})}}
 function unwire(S){if(S&&S.zc&&Array.isArray(S.sh))for(const s of S.sh)for(const k in SH0)if(s[k]===undefined)s[k]=Array.isArray(SH0[k])?[]:SH0[k];return S}
 function pushState(){if(!H)return;H.lastPush=now();ST.sq=++SQ;ST.left=ST.ph==="cat"||ST.ph==="q"?Math.max(0,Math.round(H.deadline-now())):ST.ph==="intro"?Math.max(0,Math.round(H.nextAt-now())):0;
@@ -639,7 +639,8 @@ function stepFalls(dt){for(let i=FALLS.length;i--;){const f=FALLS[i];f.t+=dt;
  else if(f.ph===1){f.vel[1]-=9*dt;for(let k=0;k<3;k++)f.pos[k]+=f.vel[k]*dt;f.ang=Math.min(1.55,f.ang+f.w*dt);const top=M.ap(fallM(f),[0,f.top,f.piv[2]]);
   if(top[1]<.4||f.pos[1]<.2){f.ph=2;column([top[0],0,top[2]]);column(V.lp(top,f.pos,.5));splashS(1.4);shake=Math.max(shake,2)}}
  else{f.ang+=(1.53-f.ang)*dt*1.5;f.pos[1]+=(-.25-f.pos[1])*dt*1.2;f.vel[0]*=.99;f.vel[2]*=.99;f.pos[0]+=f.vel[0]*dt*.2;f.pos[2]+=f.vel[2]*dt*.2;if(f.t>40){f.pos[1]-=dt*.3;if(f.t>55)FALLS.splice(i,1)}}}}
-function buildShip(id){const v=V_(id);if(!RD||v.built===v.lvl)return;
+// damage rebuilds of sails and rigging are spread out, at most one ship per frame, so a volley hitting many ships at once doesn't stall a frame
+let BLDT=-1,FRN=0;function buildShip(id){const v=V_(id);if(!RD||v.built===v.lvl)return;if(v.built!==undefined&&v.line&&BLDT===FRN)return;BLDT=FRN;
  const S=(SHIPT[v.t]||WS);for(let i=0;i<S.SEC.length;i++){if(!v.alive[i])continue;const m=S.sails(i,v.lvl,v.seed+i);if(v.sail[i])RD.update(v.sail[i],m);else v.sail[i]=RD.upload(m,true)}
  const L=S.lines(v.lvl,v.alive,v.seed);if(v.line)RD.update(v.line,L);else v.line=RD.upload(L,true);v.built=v.lvl}
 function buildScars(id){const v=V_(id);if(!RD||!v.scarDirty)return;v.scarDirty=0;const m=new W3.Mesh(),hole=[.02,.015,.01],scorch=[.1,.06,.035],wood=[.72,.56,.36];
@@ -852,7 +853,9 @@ function mistPuffs(pq,cam){const m=AR.mist||0;if(!m||!GFX.hi)return;const c=cam.
  for(const[a,b,h,s,ph]of MISTP){const x=c[0]+(((a*Rr+time*w*(.6+s*.5)-c[0])%(2*Rr)+3*Rr)%(2*Rr))-Rr,z=c[2]+(((b*Rr+time*w*.3-c[2])%(2*Rr)+3*Rr)%(2*Rr))-Rr,dd=Math.hypot(x-cam.eye[0],z-cam.eye[2]);if(dd<14)continue;
   pq([x,1.5+h*4+Math.sin(time*.2+ph*6)*.6,z],10+s*14,0,col,3+ph*.9,Math.min(.1,.035+dd*.0008)*m*c01((dd-14)/20))}}
 let OVH=0;
-function drawParticles(cam,ids,fl){if(!PR)return;PL.length=0;{const dv=V.nz(V.sub(cam.tgt,cam.eye));OVH=dv[1]<-.6&&cam.eye[1]>30?Math.max(8,cam.eye[1]*.2):0}const E=cam.eye,FC=AR.fogc,FD=AR.fog,pq=(p,s,flat,c,sh,a)=>{const dd=d2(p,E),f=Math.exp(-Math.sqrt(dd)*FD);if(a<0)a*=f;else if(f<.995)c=[lerp(FC[0],c[0],f),lerp(FC[1],c[1],f),lerp(FC[2],c[2],f)];PL.push([p[0],p[1],p[2],s,flat,c[0],c[1],c[2],sh,a,dd])};sceneParticles(pq);mistPuffs(pq,cam);
+// particle entries come from a pool reused every frame, so thousands of smoke puffs don't churn the garbage collector
+const PLP=[];let PLN=0;
+function drawParticles(cam,ids,fl){if(!PR)return;PL.length=0;PLN=0;{const dv=V.nz(V.sub(cam.tgt,cam.eye));OVH=dv[1]<-.6&&cam.eye[1]>30?Math.max(8,cam.eye[1]*.2):0}const E=cam.eye,FC=AR.fogc,FD=AR.fog,pq=(p,s,flat,c,sh,a)=>{const dd=d2(p,E),f=Math.exp(-Math.sqrt(dd)*FD);if(a<0)a*=f;else if(f<.995)c=[lerp(FC[0],c[0],f),lerp(FC[1],c[1],f),lerp(FC[2],c[2],f)];const e=PLP[PLN]||(PLP[PLN]=new Array(11));PLN++;e[0]=p[0];e[1]=p[1];e[2]=p[2];e[3]=s;e[4]=flat;e[5]=c[0];e[6]=c[1];e[7]=c[2];e[8]=sh;e[9]=a;e[10]=dd;PL.push(e)};sceneParticles(pq);mistPuffs(pq,cam);
  for(let i=0;i<P.length;i++){const p=P[i],a=c01(p.life/p.max),c=p.col;switch(p.kind){
   case"smoke":{const z=Math.min(p.sz,p.cap||3.2),in_=c01((p.max-p.life)*(p.col_?1.5:4)),age=1-a;let col=[c[0]/255*.5,c[1]/255*.48,c[2]/255*.46];if(p.warm)col=lerp3([.42,.2,.08],col,c01(age*(p.col_?6:3)));const nf_=c01((Math.sqrt(d2(p.p,E))-z*.8)/(z*2.5)),hf=OVH?c01((OVH-p.p[1])/(OVH*.6)):1;if(nf_*hf<.01)break;
    pq(p.p,z*1.15,0,col,5+(p.sd||0)*.9,nf_*hf*(p.col_?a*in_*.4:(p.bank?Math.min(a*1.6,1)*c01((p.max-p.life)*1.2)*.26:a*in_*.5)));break}
@@ -886,7 +889,11 @@ function drawParticles(cam,ids,fl){if(!PR)return;PL.length=0;{const dv=V.nz(V.su
     pq([q[0],q[1]+sz*1.25,q[2]],sz,0,[1,1,1],4.46+hsh(fr*3.3+j)*.46,-.82)}}}
  PL.sort((a,b)=>b[10]-a[10]);const f=V.nz(V.sub(cam.tgt,E)),r=V.nz(V.cr(f,[0,1,0])),u=V.cr(r,f);PR.draw(PL,VP,r,u,Math.tan(cam.fov*R/2)/glc.height*1.2)}
 function project(p){const m=VP;if(!m)return null;const x=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],y=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<=.05)return null;return[(x/w*.5+.5)*LW,(.5-y/w*.5)*LH,w]}
-function drawShip(id){const m0=shipM(id),v=V_(id);if(!m0||v.hide||(v.sinkT&&time-v.sinkT>9.5/(v.sinkSp||1)))return;buildShip(id);buildScars(id);const band=bandOf(id);
+// a ship wholly outside the camera's view is skipped in the colour pass (it still casts its shadow)
+let FRV=null,FRP=null;function inView(p,r){if(!VP)return true;if(FRV!==VP){FRV=VP;const m=VP;FRP=[];for(const[a,sg]of[[0,1],[0,-1],[1,1],[1,-1],[2,1],[2,-1]]){const q=[m[3]+sg*m[a],m[7]+sg*m[4+a],m[11]+sg*m[8+a],m[15]+sg*m[12+a]],l=Math.hypot(q[0],q[1],q[2]);FRP.push(q.map(x=>x/l))}}
+ for(const q of FRP)if(q[0]*p[0]+q[1]*p[1]+q[2]*p[2]+q[3]<-r)return false;return true}
+function drawShip(id){const m0=shipM(id),v=V_(id);if(!m0||v.hide||(v.sinkT&&time-v.sinkT>9.5/(v.sinkSp||1)))return;
+ if(!RD.inShadow&&!v.split&&!inView([m0[12],m0[13]+12,m0[14]],40))return;buildShip(id);buildScars(id);const band=bandOf(id);
  const S=(SHIPT[v.t]||WS),B=shipBuf(v.t,v.w),soot=v.lvl>=4?[1-v.lvl*.04,1-v.lvl*.05,1-v.lvl*.055]:null,F=M.S(1,1,-1),sp=v.split;
  if(!RD.inShadow&&v.alive[S.FLAGSEC]){const fm=S.flags(time+band*1.3,band,flagPat(czOf(id)));if(v.flagB)RD.update(v.flagB,fm);else v.flagB=RD.upload(fm,true)}
  const D=(m,O,cut,rim)=>{RD.draw(v.hatch&&ST&&ST.ff&&ST.ph==="rev"?shutHull(v.t,v.w,band):B.hull[band],m,O,cut,rim);if(v.scarB)RD.draw(v.scarB,m,O,cut,rim);
@@ -908,7 +915,7 @@ function seaFx(ids){SHW.fill(0);SDW.fill(0);RGW.fill(0);let i=0;
   SHW.set([p.x-h[0]*zc,p.z-h[1]*zc,h[0],h[1]],i*4);SDW.set([(I.ZS-I.ZB)/2,S.HX(zc,I.WL)+.15,clamp((v.vs||0)/5,.4,1.3)*fade*(GFX.hi?1:.8),v.kc||0],i*4);i++}
  let j=0;for(const r of RG){const a=time-r.t0;if(a>6||a<0)continue;RGW.set([r.x,r.z,a,r.s],j*4);j++}
  return{sh:SHW,sd:SDW,rg:RGW,rain:AR.rain?Math.min(1,AR.rain/300):0}}
-function render(){let c=camFor();if(BL&&BL.lin){const u=sstep(c01((rt-BL.t0)/BL.dur));c={eye:V.lp(BL.from.eye,c.eye,u),tgt:V.lp(BL.from.tgt,c.tgt,u),fov:lerp(BL.from.fov,c.fov,u)};if(u>=1)BL=null}else if(BL){const u=sstep(c01((rt-BL.t0)/BL.dur));{const ids=shipIds(),sep=krOn()?KR_R*2:ffOn()?navR()*2:Math.hypot(wpos(ids[0])[0]-wpos(ids[1])[0],wpos(ids[0])[2]-wpos(ids[1])[2]);c=arcBlend(BL.from,c,u,sceneC(),sep/2+30)}if(u>=1)BL=null}
+function render(){FRN++;let c=camFor();if(BL&&BL.lin){const u=sstep(c01((rt-BL.t0)/BL.dur));c={eye:V.lp(BL.from.eye,c.eye,u),tgt:V.lp(BL.from.tgt,c.tgt,u),fov:lerp(BL.from.fov,c.fov,u)};if(u>=1)BL=null}else if(BL){const u=sstep(c01((rt-BL.t0)/BL.dur));{const ids=shipIds(),sep=krOn()?KR_R*2:ffOn()?navR()*2:Math.hypot(wpos(ids[0])[0]-wpos(ids[1])[0],wpos(ids[0])[2]-wpos(ids[1])[2]);c=arcBlend(BL.from,c,u,sceneC(),sep/2+30)}if(u>=1)BL=null}
  c.eye=clearEye(c.eye,BL?BL.own:SHOT.own);if(!CALM){const dd=Math.hypot(c.tgt[0]-c.eye[0],c.tgt[1]-c.eye[1],c.tgt[2]-c.eye[2])*.006;c={...c,tgt:[c.tgt[0]+(Math.sin(rt*.31)+.4*Math.sin(rt*.77))*dd,c.tgt[1]+(Math.sin(rt*.43)+.3*Math.sin(rt*1.1))*dd*.7,c.tgt[2]+(Math.cos(rt*.37)+.4*Math.sin(rt*.69))*dd]}}CAM=c;const cam=CAM;
  VP=M.mul(M.persp(cam.fov*R,LW/LH,.3,3000),M.look(cam.eye,cam.tgt));
  const fw=V.nz([cam.tgt[0]-cam.eye[0],0,cam.tgt[2]-cam.eye[2]]),hp=project([cam.eye[0]+fw[0]*2500,0,cam.eye[2]+fw[2]*2500]),HZ=hp?hp[1]:LH*.35;
@@ -988,7 +995,7 @@ function healDraw(){if(!CAM)return;for(let i=HEALS.length;i--;){const h=HEALS[i]
 function hud(){
  const inGame=ST&&ST.ph!=="lobby"&&!(FIN&&FIN.lose&&time-FIN.t0>1.9),bot=LB*LBH;
  if(inGame&&ST.kr){if(!FIN)krHud(bot)}
- else if(inGame&&ST.ff){ffPort();ffShield();bzAimDraw();if(!FIN)ffHud(bot);ffTags();healDraw()}
+ else if(inGame&&ST.ff){ffPort();ffShield();bzRedDraw();bzAimDraw();if(!FIN)ffHud(bot);ffTags();healDraw()}
  else if(inGame&&ST.sh.length===2){const me=meShip()||ST.sh[0],th=rivalOf(me),vm=V_(me.id),vt=V_(th.id);
   hullBar(8,LH-12-bot,70,vm.hp/HP,`${me.id===ME?"YOU":shipName(me).toUpperCase()} ${Math.round(vm.hp)}`,colOf(me));if(me.st>=2&&ST.ph!=="rev")T(`🔥 ${me.st} in a row · next ×${streakMult(me.st+1).toFixed(1)}`,8,LH-26-bot,8,"#ffb040","left");
   hullBar(LW-78,LH-12-bot,70,vt.hp/HP,`${shipName(th).toUpperCase()} ${Math.round(vt.hp)}`,colOf(th),"right");if(th.st>=2&&ST.ph!=="rev")T(`🔥 ${th.st} in a row`,LW-8,LH-26-bot,8,"#ffb040","right");
