@@ -8,7 +8,7 @@ const FFHP=n=>[30,30,30,30,28,26,25,24,23][Math.min(8,n)]||23,FF_R=n=>34+n*3.5+M
 const ffMiss=(s,R)=>{const i=R.indexOf(s);return R.length<2||i<0?0:.15*i/(R.length-1)};
 // brace: instead of aiming, a ship braces for as many balls as it wagered; each of those has this chance to glance off. Twice a match.
 const FFGLANCE=.7,FFBRACES=2;
-const FFKEYS=["dn","out","srd","kb","tg","kills","nf","wst","dl","gl","brc","br","brf","bk","gb","bgl","rk","self","ls","lsn","brk","cc","mk","ccr","mfd"];
+const FFKEYS=["dn","out","srd","kb","tg","kills","nf","wst","dl","gl","brc","br","brf","bk","gb","bgl","rk","self","ls","lsn","brk","cc","mk","ccr","mfd","red","ds"];
 const ffOn=()=>!!(ST&&ST.ff&&ST.ph!=="lobby");
 const ffLive=st=>st.sh.filter(s=>!s.out&&!s.bye);
 const seatOf=s=>ST?ST.sh.findIndex(x=>x.id===s.id):-1;
@@ -176,7 +176,7 @@ function aimRows(st){const R_=$('tgRows'),me=meShip();R_.innerHTML="";
   let nm=mine?"You":shipName(s);if(nm.length>12)nm=nm.slice(0,11)+"…";const n=document.createElement("span");n.className="nm";n.textContent=nm;b.append(n);
   if(gone){const k=document.createElement("span");k.className="sk";k.textContent=s.bye?"left":"sunk";b.append(k)}
   else{const h=hullOf(s),f=h/(st.fh||HP),br=document.createElement("span"),i=document.createElement("i");br.className="br";i.style.width=Math.round(c01(f)*100)+"%";i.style.background=barCol(f);br.append(i);
-   const hn=document.createElement("span");hn.className="hn";hn.textContent=h;if(st.bz&&me&&(me.mk||[]).includes(s.id)){b.classList.add("mfd");const x=document.createElement("span");x.className="mx";x.textContent="×2";b.append(x)}b.append(br,hn)}
+   const hn=document.createElement("span");hn.className="hn";hn.textContent=h;if(st.bz&&!mine&&s.mk&&s.mk.length)b.classList.add("mfd");if(st.bz&&me&&(me.mk||[]).includes(s.id)){b.classList.add("mfd");const x=document.createElement("span");x.className="mx";x.textContent="×2";b.append(x)}b.append(br,hn)}
   b.onclick=()=>aimPick(s.id);if(st.bz){b.onpointerenter=()=>{BZRH=s.id};b.onpointerleave=()=>{if(BZRH===s.id)BZRH=""}}R_.append(b)}
  {const h=$('aimOv').querySelector('.tgh');if(h)h.innerHTML=st.bz?`Pick your target<small>${BZAIM/1000} seconds · no pick keeps your last target</small>`:"Pick your target<small>tap a ship · nobody knows until the guns fire</small>"}
  if(st.bz)return;
@@ -339,11 +339,11 @@ function bzAimOf(s){const a=H.tg[s.id],l=H.lastTg[s.id];return a&&ffAimOk(s.id,a
 // pile-on: three or more ships aiming at one ship gives it a last stand (its own shot counts double this round)
 function bzLock(){const L=ffLive(ST),n={};for(const s of ST.sh){s.tg=s.out||s.bye?"":bzAimOf(s);H.tg[s.id]=s.tg;s.ls=0;s.lsn=0}for(const s of L)if(s.tg)n[s.tg]=(n[s.tg]||0)+1;for(const s of L){const k=n[s.id]||0;if(k>=3){s.ls=1;s.lsn=k}}}
 // a bot leans toward whoever hit it last and a weak hull it could sink for plunder
-function bzBotAim(s,r){const L=ffLive(ST).filter(x=>x!==s);if(!L.length)return"";const mk=L.filter(x=>(s.mk||[]).includes(x.id));if(mk.length)return mk.sort((a,b)=>hullOf(a)-hullOf(b))[0].id;const pv=H.hitBy[s.id]||[],mn=Math.min(...L.map(x=>hullOf(x)));
+function bzBotAim(s,r){let L=ffLive(ST).filter(x=>x!==s);{const sf=L.filter(x=>!(x.mk&&x.mk.length));if(sf.length&&sf.length<L.length&&r()<.75)L=sf}if(!L.length)return"";const mk=L.filter(x=>(s.mk||[]).includes(x.id));if(mk.length)return mk.sort((a,b)=>hullOf(a)-hullOf(b))[0].id;const pv=H.hitBy[s.id]||[],mn=Math.min(...L.map(x=>hullOf(x)));
  const w=L.map(x=>1+(pv.includes(x.id)?1.5:0)+(hullOf(x)===mn&&hullOf(x)<=20?1.5:0));let k=r()*w.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){k-=w[i];if(k<=0)return L[i].id}return L[L.length-1].id}
 function bzNext(s){const L=ffLive(ST).sort((a,b)=>seatOf(a)-seatOf(b)),i=L.indexOf(s);return i<0||L.length<2?"":L[(i+1)%L.length].id}
 function bzResolve(q){const L=ffLive(ST);H.hitBy={};
- for(const s of ST.sh){Object.assign(s,{nf:0,wst:0,dl:0,gl:0,br:0,brf:0,bk:0,gb:0,bgl:0,ftf:0,heal:0,rk:0,self:0,brk:0,cf:0,mult:1,miss:0,dmg:0,ccr:0,mfd:0});if(!Array.isArray(s.mk))s.mk=[];
+ for(const s of ST.sh){Object.assign(s,{nf:0,wst:0,dl:0,gl:0,br:0,brf:0,bk:0,gb:0,bgl:0,ftf:0,heal:0,rk:0,self:0,brk:0,cf:0,mult:1,miss:0,dmg:0,ccr:0,mfd:0,ds:0});if(!Array.isArray(s.mk))s.mk=[];s.red=s.mk.length&&!s.out&&!s.bye?1:0;
   if(s.out||s.bye){s.tg="";Object.assign(s,{txt:"",ok:0,ms:-1});continue}
   const A=H.ans[s.id];s.txt=A?A.txt:"";s.ms=A?Math.round(A.ms):-1;s.ok=A&&judgeQ(A.txt,q)?1:0;if(!ffAimOk(s.id,s.tg))s.tg=bzNext(s);H.lastTg[s.id]=s.tg}
  const R=L.filter(s=>s.ok).sort((a,b)=>a.ms-b.ms),all=L.length>=2&&R.length===L.length,h0=ST.heat||0;
@@ -358,9 +358,14 @@ function bzResolve(q){const L=ffLive(ST);H.hitBy={};
  // close call: once a match, a ship that answered right can't be sunk that round. It stays afloat on 1 hull.
  // If it was the fastest right answer, every ship that fired on it is also marked for death by it (ccr 2; a plain save is ccr 1)
  for(const s of R)if(!s.cc&&s.dn>=ST.fh){s.dn=ST.fh-1;s.cc=1;s.ccr=1;if(s===R[0]){s.ccr=2;s.mk=[...new Set(H.hitBy[s.id]||[])].filter(id=>id!==s.id)}}
- for(const t of ST.sh)if(!t.out&&!t.bye&&t.dn>=ST.fh){const k=R.find(s=>s.tg===t.id);t.out=1;t.srd=ST.rd;t.kb=k?k.id:"";if(k)k.kills++}
+ // death shot: a red ship (marked for death last round) that sinks this round fires back as it goes down, whether or not it
+ // answered right: every ship that hit it takes double what it dealt. It lands after close call, so a close call can't save you from it
+ for(const r of L)if(r.red&&r.dn>=ST.fh)for(const s of R)if(s.tg===r.id&&s!==r){const d=2*s.dl;s.ds=(s.ds||0)+d;s.dn+=d}
+ for(const t of ST.sh)if(!t.out&&!t.bye&&t.dn>=ST.fh){const k=t.ds&&t.dn-t.ds<ST.fh?ST.sh.find(r=>r.id===t.tg):R.find(s=>s.tg===t.id);t.out=1;t.srd=ST.rd;t.kb=k?k.id:"";if(k)k.kills++}
+ // a close call the death shot then sank doesn't count
+ for(const t of ST.sh)if(t.out&&t.srd===ST.rd&&t.ccr){t.ccr=0;t.mk=[]}
  // the match is over if fewer than two ships are left: no heat to rise or break
- for(const s of ST.sh)if(s.mk&&s.mk.length)s.mk=s.out||s.bye?[]:s.mk.filter(id=>{const t=ST.sh.find(x=>x.id===id);return t&&!t.out&&!t.bye});
+ for(const s of ST.sh)if(s.mk&&s.mk.length)s.mk=s.out||s.bye||s.ccr!==2?[]:s.mk.filter(id=>{const t=ST.sh.find(x=>x.id===id);return t&&!t.out&&!t.bye});
  if(ffLive(ST).length<2){ST.heat=0;ST.hl=0}const pay=bzPay(ST.hl);
  // plunder: every ship you sink repairs 10 of your hull
  for(const s of R){if(s.out)continue;const k=ST.sh.filter(t=>t.out&&t.srd===ST.rd&&t.kb===s.id).length,h=Math.min(BZPL*k,s.dn||0);if(h>0){s.heal=(s.heal||0)+h;s.dn-=h}}
@@ -372,9 +377,10 @@ function bzPlan(st){const t0=700+(st.wait||0),g=bzGap(st.heat?st.heat-1:0),sh=st
  R.forEach((s,i)=>list.push({id:s.id,tg:s.tg,ok:1,n:s.dl,dl:s.dl,at:t0+i*g}));
  const tw=t0+R.length*g+1000;W.forEach((s,i)=>list.push({id:s.id,tg:s.tg,ok:0,n:3,at:tw+i*g}));
  const hot=st.heat?t0+R.length*g+2300:0,brk=st.hl?Math.max(t0+R.length*g+2300,W.length?tw+W.length*g+900:0):0;
- let t=Math.max(t0+R.length*g+2900,W.length?tw+W.length*g+2200:0,hot?hot+2200:0,brk?brk+3000:0);const ccAt=t;if(st.sh.some(s=>s.ccr===2))t+=5600;else if(st.sh.some(s=>s.ccr))t+=2600;const sinkAt=t,pl=st.sh.some(s=>s.heal>0);if(ffSunk(st).length)t+=pl?7000:6000;else if(pl)t+=2600;
- return{list,total:t+500,bz:{t0,hot,brk,sinkAt,ccAt}}}
-function onRevBZ(st){const plan=bzPlan(st),B=plan.bz,me=st.sh.find(s=>s.id===ME);REVN=0;FLOATS=[];BZRED={};
+ let t=Math.max(t0+R.length*g+2900,W.length?tw+W.length*g+2200:0,hot?hot+2200:0,brk?brk+3000:0);const DS=[];for(const x of st.sh)if(x.red&&x.out&&x.srd===st.rd)for(const y of st.sh)if(y.ds&&y.ok&&y.tg===x.id)DS.push({id:x.id,tg:y.id,ok:1,n:2*y.dl,dl:2*y.dl});
+ const dsAt=t;if(DS.length)t+=4600;const ccAt=t;if(st.sh.some(s=>s.ccr===2))t+=5600;else if(st.sh.some(s=>s.ccr))t+=2600;const sinkAt=t,pl=st.sh.some(s=>s.heal>0);if(ffSunk(st).length)t+=pl?7000:6000;else if(pl)t+=2600;
+ return{list,total:t+500,bz:{t0,hot,brk,sinkAt,ccAt,dsAt,DS}}}
+function onRevBZ(st){const plan=bzPlan(st),B=plan.bz,me=st.sh.find(s=>s.id===ME);REVN=0;FLOATS=[];BZRED={};for(const s of st.sh)if(s.red)BZRED[s.id]=1;
  for(const s of st.sh){const v=V_(s.id);v.fl=Math.max(s.out?0:1,hullOf(s)-(s.heal||0)+(s.self||0));if(v.hp<v.fl)v.hp=v.fl;v.bsh=0;v.ba=0;v.hatch=null}BZLAST=me&&me.tg||BZLAST;
  bzTop(.8);
  for(const v of plan.list)later(()=>bzVolley(st,v),v.at);
@@ -386,6 +392,14 @@ function onRevBZ(st){const plan=bzPlan(st),B=plan.bz,me=st.sh.find(s=>s.id===ME)
   const who=nm.length>2?nm.slice(0,-1).join(", ")+" and "+nm[nm.length-1]:nm.join(" and ");
   later(()=>{word(`HEAT ${st.hl} BROKEN`,`${who} missed · ${br.length>1?"each takes":mine?"you take":"takes"} ${bzPay(st.hl)} damage`,"red",40,2.6,.2);tone(180,.5,"sawtooth",.05,.3);tone(120,.7,"sawtooth",.04,.3,.15);if(mine)bad()},B.brk);
   for(const s of br)later(()=>bzPayFx(st,s),B.brk+500)}
+ // death shot: push in on the red ship going down and let it fire back at every ship that hit it
+ if(B.DS.length){const r=st.sh.find(s=>s.id===B.DS[0].id),nm=s=>s.id===ME?"you":shipName(s),mine=r.id===ME,hitMe=B.DS.some(v=>v.tg===ME),
+   sub=B.DS.map(v=>{const y=st.sh.find(s=>s.id===v.tg);return y.id===ME?`you take ${v.n}`:`${shipName(y)} takes ${v.n}`}).join(" · ");
+  later(()=>setShot("ff_push",false,{id:r.id,dur:1}),B.dsAt+200);
+  later(()=>{WORDS.length=0;word("DEATH SHOT",`${mine?"you go":nm(r)+" goes"} down firing · ${sub}`,"red",40,2.8,.24);tone(130,.8,"sawtooth",.05,.3);tone(98,1,"sawtooth",.04,.3,.2);if(mine)good();if(hitMe)bad()},B.dsAt+700);
+  B.DS.forEach((v,i)=>later(()=>bzVolley(st,v),B.dsAt+1300+i*260));
+  later(()=>setShot("ff_top",false,{dur:1.3}),B.dsAt+4000)}
+ for(const s of st.sh)if(s.red&&s.out&&s.srd===st.rd)later(()=>{delete BZRED[s.id]},B.sinkAt+900);
  // close call: push in on the ship that should have gone down, then name the ships it has marked for death
  const cs=st.sh.find(s=>s.ccr===2),sv=st.sh.filter(s=>s.ccr),svn=sv.map(s=>s.id===ME?"you":shipName(s)),svw=svn.length>2?svn.slice(0,-1).join(", ")+" and "+svn[svn.length-1]:svn.join(" and ");
  // a plain save (not the fastest answer) is only a short callout, no camera move
@@ -394,7 +408,7 @@ function onRevBZ(st){const plan=bzPlan(st),B=plan.bz,me=st.sh.find(s=>s.id===ME)
    who=mk.length>2?mk.slice(0,-1).join(", ")+" and "+mk[mk.length-1]:mk.join(" and ");
   later(()=>setShot("ff_push",false,{id:cs.id,dur:1}),B.ccAt+200);
   later(()=>{WORDS.length=0;word("CLOSE CALL",sv.length>1?`${svw} stay afloat · 1 hull`:`${mine?"you":nm(cs)} answered first and ${mine?"stay":"stays"} afloat · 1 hull`,"gold",40,2.4,.24);tone(300,.4,"triangle",.04,.5);tone(450,.5,"triangle",.03,.5,.15);if(sv.some(s=>s.id===ME))good()},B.ccAt+900);
-  if(mk.length)later(()=>{BZRED[cs.id]=1;word("MARKED FOR DEATH",`${mine?"your":nm(cs)+"'s"} next hit on ${who} lands double and repairs 10`,"red",36,2.6,.24);tone(140,.7,"sawtooth",.05,.3);tone(105,.9,"sawtooth",.04,.3,.18)},B.ccAt+3300);
+  if(mk.length)later(()=>{BZRED[cs.id]=1;word("MARKED FOR DEATH",`next round only · ${mine?"your":nm(cs)+"'s"} hit on ${who} lands double · sink ${mine?"you":"it"} and take double back`,"red",36,2.6,.24);tone(140,.7,"sawtooth",.05,.3);tone(105,.9,"sawtooth",.04,.3,.18)},B.ccAt+3300);
   later(()=>setShot("ff_top",false,{dur:1.3}),B.ccAt+5000)}
  const sunk=ffSunk(st);if(sunk.length){const nm=s=>s.id===ME?"you":shipName(s),lost=!ffLive(st).length,
    fx=sunk.find(s=>s.id===ME)||sunk.find(s=>s.kb===ME)||sunk[0];
@@ -425,7 +439,8 @@ function bzRows(st,R_){if(st.heat||st.hl){const h=document.createElement("div");
  const me=meShip(),rows=[...st.sh].filter(s=>!s.bye&&(!s.out||s.srd===st.rd)).sort((a,b)=>(b===me)-(a===me)||b.ok-a.ok||(a.ms<0)-(b.ms<0)||a.ms-b.ms);
  for(const s of rows){const d=document.createElement("div");d.className=(s.ok&&s.dl?"ok":"no")+" ffr";d.style.borderLeft=`4px solid ${colOf(s)}`;const a=document.createElement("span"),q=document.createElement("q"),b=document.createElement("em");
   a.append(`${s.id===ME?"You":shipName(s)}: `);q.textContent=s.txt?`“${s.txt}”`:"no answer";a.append(q,s.ok?" ✓":" ✗");
-  const tn=s.tg===ME?"you":shipNameId(s.tg);b.textContent=s.ok?`${ordN(s.rk)} → ${tn} · ${s.dl} dmg${s.mfd?" (×2 marked)":s.ls?" (×2)":""}${st.sh.some(t=>t.out&&t.srd===st.rd&&t.kb===s.id)?" · sank":""}${s.heal?` · +${s.heal} hull`:""}${s.ccr?" · close call, 1 hull left":""}`:(s.txt?"misfire":"no answer")+(s.brk?` · took ${s.self} heat damage`:"");
+  const tn=s.tg===ME?"you":shipNameId(s.tg);b.textContent=s.ok?`${ordN(s.rk)} → ${tn} · ${s.dl} dmg${s.mfd?" (×2 marked)":s.ls?" (×2)":""}${st.sh.some(t=>t.out&&t.srd===st.rd&&t.kb===s.id)?" · sank":""}${s.heal?` · +${s.heal} hull`:""}${s.ccr?" · close call, 1 hull left":""}${s.ds?` · death shot, took ${s.ds}`:""}`:(s.txt?"misfire":"no answer")+(s.brk?` · took ${s.self} heat damage`:"");
+  if(s.red&&s.out&&s.srd===st.rd&&st.sh.some(y=>y.ds&&y.tg===s.id))b.textContent+=" · death shot fired";
   d.append(a,b);R_.append(d)}}
 
 // ---- the aim: five seconds over the circle from above. Move the pointer onto a ship (it lights up in its colour) and click it.
@@ -449,7 +464,7 @@ let BZLAST="",BZH="",BZRH="",BZMX=-1,BZMY=-1;
 const bzAiming=()=>{const me=meShip();return!!(ST&&ST.bz&&ST.ph==="cat"&&me&&!me.out&&!me.bye)};
 function bzAimStart(st){const me=meShip();panel("pConf");scoreLine(st);$('cKick').textContent=st.q.c;$('cCat').textContent=st.q.s||st.q.c;$('conf').innerHTML="";$('aim').hidden=true;BZH="";
  const L=ffLive(st).filter(s=>s.id!==ME);FFAIM=L.some(s=>s.id===BZLAST)?BZLAST:me?bzNextC(me):"";
- $('cHint').textContent=me&&!me.out?(me.mk&&me.mk.length?"Marked for death: hit a ship marked ×2 for double damage and 10 hull back.":"Aim: pick a ship from the list or click it. No pick keeps your last target."):"Watching the fight";bzHeatShow('cHeat',st);bzTop(.6);
+ {const rs=ffLive(st).find(s=>s.id!==ME&&s.mk&&s.mk.length);$('cHint').textContent=me&&!me.out?(me.mk&&me.mk.length?"Marked for death, this round only: hit a ship marked ×2 for double damage and 10 hull back. If you sink, every ship that hit you takes double its shot back.":rs?`${shipName(rs)} is marked for death: if it sinks this round, every ship that hit it takes double its shot back.`:"Aim: pick a ship from the list or click it. No pick keeps your last target."):"Watching the fight"}bzHeatShow('cHeat',st);bzTop(.6);
  WORDS.length=0;if(!me||me.out)word("AIM!",`round ${st.rd} · ${st.q.c}`,"red",30,1,.12);tone(392,.12,"triangle",.04);tone(523,.18,"triangle",.04,1,.1);
  // the target list pops up in the middle, as in free-for-all, and stays open for the whole aim
  myPick=0;if(me&&!me.out){ARC=null;later(()=>{if(ST===st||ST&&ST.ph==="cat"&&ST.rd===st.rd)aimOpen(ST)},250)}}
@@ -470,7 +485,7 @@ function bzPick(id){if(!bzAiming()||!ffLive(ST).some(s=>s.id===id&&s.id!==ME))re
 // the outline: the hull traced in the ship's colour at deck level, bright under the pointer, steady on your target
 let BZRED={};
 // a ship holding marks glows blood red on every screen (from the moment its close call is announced)
-function bzRedDraw(){if(!ST||!ST.bz||FIN||!CAM)return;for(const s of ffLive(ST)){const live=s.mk&&s.mk.length||ST.ph==="rev"&&s.mfd;if(!live||ST.ph==="rev"&&s.ccr&&!BZRED[s.id])continue;
+function bzRedDraw(){if(!ST||!ST.bz||FIN||!CAM)return;for(const s of ST.sh){if(s.bye||s.out&&s.srd!==ST.rd)continue;const live=ST.ph==="rev"?BZRED[s.id]:s.mk&&s.mk.length&&!s.out;if(!live)continue;
   const p=.55+.35*Math.sin(rt*4.2);bzOutline(s,p,2.2,"#b0141c");bzOutline(s,p*.6,4.5,"#6a0a10")}}
 function bzOutline(s,al,wd,col){const m=shipM(s.id);if(!m)return;const S2=sw(s.id),I=S2.info,y=I.DECK+.4,Q=[],u=S;
  for(const sd of[1,-1])for(let i=0;i<=16;i++){const t=i/16,z=sd>0?lerp(I.ZB,I.ZS,t):lerp(I.ZS,I.ZB,t),q=project(M.ap(m,[sd*(S2.HX(z,y)+.35),y,z]));if(!q)return;Q.push(q)}
